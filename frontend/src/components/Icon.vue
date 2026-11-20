@@ -1,0 +1,19 @@
+<script setup lang="ts">
+withDefaults(defineProps<{
+  name: 'arrow-up-right' | 'arrow-right' | 'arrow-left' | 'menu' | 'close' | 'phone' | 'upload' | 'ruler';
+  size?: number;
+}>(), { size: 18 });
+</script>
+
+<template>
+  <svg :width="size" :height="size" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path v-if="name === 'arrow-up-right'" d="M5 19 19 5M8 5h11v11" />
+    <path v-else-if="name === 'arrow-right'" d="M4 12h16m-6-6 6 6-6 6" />
+    <path v-else-if="name === 'arrow-left'" d="M20 12H4m6-6-6 6 6 6" />
+    <path v-else-if="name === 'menu'" d="M3 7h18M3 12h18M3 17h18" />
+    <path v-else-if="name === 'close'" d="M5 5l14 14M19 5 5 19" />
+    <path v-else-if="name === 'phone'" d="M6.5 3.5 9 6l-1.5 2.5a16 16 0 0 0 8 8L18 15l2.5 2.5-2 3c-.5.7-1.5 1-2.3.7C9.7 19 5 14.3 2.8 7.8c-.3-.8 0-1.8.7-2.3l3-2Z" />
+    <path v-else-if="name === 'upload'" d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4" />
+    <path v-else d="M4 7h16v10H4zM8 7v3m4-3v2m4-2v3" />
+  </svg>
+</template>

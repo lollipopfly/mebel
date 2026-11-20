@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/roboto-condensed/index.css';
+@import '@fontsource-variable/manrope/index.css';
+
+@theme {
+  --color-paper: #f2efe7;
+  --color-ink: #171b19;
+  --color-accent: #da5a2c;
+  --color-muted: #6c716c;
+  --font-display: 'Roboto Condensed Variable', sans-serif;
+  --font-body: 'Manrope Variable', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); }
+* { box-sizing: border-box; }
+::selection { background: #e6a17c; color: #171b19; }
+a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+.wrap { width: min(100% - 2.5rem, 1360px); margin-inline: auto; }
+.display { font-family: var(--font-display); font-stretch: condensed; letter-spacing: -.045em; line-height: .91; font-weight: 750; }
+.eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .68rem; font-weight: 800; }
+.pill { display: inline-flex; gap: .8rem; align-items: center; justify-content: center; min-height: 48px; padding: .8rem 1.25rem; border-radius: 100px; background: var(--color-accent); color: white; text-decoration: none; font-weight: 750; font-size: .82rem; border: 1px solid var(--color-accent); transition: transform .2s, background .2s; cursor: pointer; }
+.pill:hover { transform: translateY(-2px); background: #b9441e; }
+.pill.ghost { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
+.pill.ghost:hover { background: var(--color-ink); color: white; }
+@media (max-width: 639px) { .pill.hidden { display: none; } }
+.section { padding-block: clamp(4.5rem, 8vw, 9rem); }
+.section-title { font-size: clamp(3.4rem, 7.7vw, 8.8rem); max-width: 1100px; }
+.rich p { margin-block: 1.15rem; line-height: 1.75; }
+.rich h2 { font: 700 clamp(2rem,4vw,3.5rem)/1 var(--font-display); letter-spacing: -.035em; margin-top: 2.5rem; }
+@media (max-width: 700px) { .wrap { width: min(100% - 1.5rem, 1360px); } .section { padding-block: 4rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

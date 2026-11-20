@@ -1,0 +1,21 @@
+---
+import LeadForm from './LeadForm.vue';
+import ContactInfo from './ContactInfo.vue';
+interface Props {
+  path: string;
+  kind?: string;
+  projectId?: number;
+  phone: string;
+  hours: string;
+}
+const { path, kind, projectId, phone, hours } = Astro.props;
+---
+
+<section class="section bg-[#d9dfd4]" id="raschet">
+  <div class="wrap grid lg:grid-cols-[.85fr_1.15fr] gap-14 lg:gap-24">
+    <ContactInfo phone={phone} hours={hours} />
+    <div class="bg-paper rounded-[2rem] p-6 md:p-10">
+      <LeadForm client:visible sourcePath={path} kind={kind} projectId={projectId} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+frontend/node_modules/
+frontend/dist/
+frontend/.astro/
+frontend/.env
+backend/vendor/
+backend/.env
+backend/database/*.sqlite
+backend/storage/
+backend/bootstrap/cache/*.php
+.DS_Store
