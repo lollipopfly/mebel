@@ -6,6 +6,7 @@ import bodyCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wg
 import bodyLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import Header from '../components/Header.vue';
 import Footer from '../components/Footer.vue';
+import BackToTop from '../components/BackToTop.vue';
 import { ClientRouter } from 'astro:transitions';
 import type { Site } from '../lib/api';
 interface Props {
@@ -100,6 +101,7 @@ const analyticsEnabled =
       hours={String(brand.hours || '')}
       year={new Date().getFullYear()}
     />
+    <BackToTop client:load />
   </body>
 </html>
 <script>

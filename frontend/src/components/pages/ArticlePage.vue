@@ -6,7 +6,7 @@ defineProps<{ article: Article }>();
 <template>
   <article class="wrap max-w-[900px] pt-16 pb-24">
     <p class="eyebrow text-accent mb-5">Полезные материалы</p>
-    <h1 class="display text-[clamp(4rem,8vw,7rem)]">{{ article.title }}</h1>
+    <h1 class="display page-title">{{ article.title }}</h1>
     <p class="text-lg text-muted leading-8 mt-7">{{ article.summary }}</p>
     <p class="text-xs text-muted mt-5">
       {{ article.author }} · {{ article.published_at?.slice(0, 10) }}

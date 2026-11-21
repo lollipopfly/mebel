@@ -13,7 +13,7 @@ defineProps<{ page: Page; home: Record<string, unknown> }>();
           Саратов, города, посёлки, сёла и деревни всей области
         </p>
       </div>
-      <h1 class="display text-[clamp(4.5rem,9vw,10rem)] max-w-[1300px] mt-6">
+      <h1 class="display hero-title max-w-[1300px] mt-6">
         {{ home.hero_line_1 }}<br /><span class="text-accent">{{ home.hero_line_2 }}</span>
       </h1>
       <div class="flex flex-wrap items-end justify-between gap-7 mt-7">
