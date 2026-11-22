@@ -1,0 +1,106 @@
+---
+import type { FurnitureModel, Site } from '../../shared/api/content'
+import ContactSection from '../../features/leads/components/ContactSection.astro'
+import Base from '../../layouts/Base.astro'
+import { api, ApiError } from '../../shared/api/content'
+import Breadcrumbs from '../../shared/components/Breadcrumbs.astro'
+import DetailIntro from '../../shared/components/DetailIntro.astro'
+import DetailSpecs from '../../shared/components/DetailSpecs.astro'
+import ErrorPage from '../../shared/components/ErrorPage.astro'
+import Gallery from '../../shared/components/Gallery.vue'
+
+const path = `/modeli/${Astro.params.slug}/`
+
+if (Astro.url.pathname !== path)
+return Astro.redirect(path, 301)
+
+let site: Site | null = null
+let model: FurnitureModel | null = null
+let status: 200 | 404 | 503 = 200
+const pageNumber = Number(Astro.url.searchParams.get('page') || 1)
+
+try {
+  if (!Number.isInteger(pageNumber) || pageNumber < 1)
+    throw new ApiError(404, 'Некорректная страница')
+  site = await api.site()
+  model = await api.model(Astro.params.slug!)
+}
+ catch (error) {
+  status = error instanceof ApiError && error.status === 404
+? 404
+: 503
+
+  if (status === 404) {
+    try {
+      const moved = await api.redirect(path)
+
+      if (moved.target_path !== path && moved.target_path.startsWith('/'))
+        return Astro.redirect(moved.target_path, 301)
+    }
+ catch {
+      /* No redirect for an unknown URL. */
+    }
+  }
+}
+
+if (status !== 200)
+Astro.response.status = status
+const brand = site?.settings.brand || {}
+const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
+const direction
+  = model?.kind === 'kitchen'
+    ? { name: 'Кухни', path: '/kuhni/' }
+    : { name: 'Шкафы', path: '/shkafy/' }
+const crumbs = model
+  ? [
+{ name: 'Главная', path: '/' },
+direction,
+{ name: model.title, path },
+]
+  : []
+const schema = crumbs.length
+  ? [
+      {
+        '@type': 'BreadcrumbList',
+        'itemListElement': crumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          'position': index + 1,
+          'name': crumb.name,
+          'item': new URL(crumb.path, origin).toString(),
+        })),
+      },
+    ]
+  : [];
+---
+
+{status === 200 && site && model
+? (
+  <Base
+    title={model.seo_title || model.title}
+    description={model.seo_description || model.summary}
+    path={path}
+    site={site}
+    image={model.images?.[0]?.src || '/images/kitchen-hero.jpg'}
+    indexable={model.indexable}
+    schema={schema}
+  >
+    <Breadcrumbs items={crumbs} />
+    <section class="wrap grid gap-12 pt-12 pb-20 lg:grid-cols-[.8fr_1.2fr]">
+      <DetailIntro item={model} type="model" />
+      <Gallery client:visible images={model.images || []} />
+    </section>
+    <DetailSpecs item={model} type="model" />
+    <ContactSection
+      path={path}
+      kind={model.kind}
+      phone={String(brand.phone || '')}
+      hours={String(brand.hours || '')}
+    />
+  </Base>
+)
+: (
+  <ErrorPage status={status === 404
+? 404
+: 503}
+  />
+)}

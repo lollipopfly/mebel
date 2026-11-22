@@ -1,4 +1,4 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "compilerOptions": { "strict": true, "types": ["astro/client"] }
+  "compilerOptions": { "types": ["astro/client"], "strict": true }
 }

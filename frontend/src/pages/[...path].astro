@@ -1,42 +1,43 @@
 ---
-import Base from '../layouts/Base.astro';
-import Breadcrumbs from '../components/Breadcrumbs.vue';
-import CategoryContent from '../components/pages/CategoryContent.vue';
-import DetailIntro from '../components/pages/DetailIntro.vue';
-import DetailSpecs from '../components/pages/DetailSpecs.vue';
-import WorksPage from '../components/pages/WorksPage.vue';
-import BlogPage from '../components/pages/BlogPage.vue';
-import ArticlePage from '../components/pages/ArticlePage.vue';
-import InfoPage from '../components/pages/InfoPage.vue';
-import ContactSection from '../components/ContactSection.astro';
-import Gallery from '../components/Gallery.vue';
+import type { Article, FurnitureModel, Page, Project, ProjectPage, Site } from '../shared/api/content'
+import BlogPage from '../features/blog/components/BlogPage.astro'
+import CategoryContent from '../features/catalog/components/CategoryContent.astro'
+import InfoPage from '../features/info/components/InfoPage.astro'
+import ContactSection from '../features/leads/components/ContactSection.astro'
+import ModelGrid from '../features/models/components/ModelGrid.astro'
+import ProjectGrid from '../features/projects/components/ProjectGrid.astro'
+import WorksPage from '../features/projects/components/WorksPage.astro'
+import Base from '../layouts/Base.astro'
 import {
   api,
   ApiError,
-  type Page,
-  type Project,
-  type ProjectPage,
-  type FurnitureModel,
-  type Article,
-  type Site,
-} from '../lib/api';
 
-const raw = '/' + (Astro.params.path || '');
-const path = raw.endsWith('/') ? raw : raw + '/';
-if (Astro.url.pathname !== path) return Astro.redirect(path, 301);
-let site: Site | null = null;
-let page: Page | null = null;
-let project: Project | null = null;
-let article: Article | null = null;
-let model: FurnitureModel | null = null;
-let pages: Page[] = [];
-let projects: Project[] = [];
-let models: FurnitureModel[] = [];
-let articles: Article[] = [];
-let pager: ProjectPage | null = null;
-let pageKind = 'page';
-let status = 200;
-const pageNumber = Number(Astro.url.searchParams.get('page') || 1);
+
+
+
+
+
+} from '../shared/api/content'
+import Breadcrumbs from '../shared/components/Breadcrumbs.astro'
+import ErrorPage from '../shared/components/ErrorPage.astro'
+
+const raw = `/${Astro.params.path || ''}`
+const path = raw.endsWith('/')
+? raw
+: `${raw}/`
+
+if (Astro.url.pathname !== path)
+return Astro.redirect(path, 301)
+let site: Site | null = null
+let page: Page | null = null
+let pages: Page[] = []
+let projects: Project[] = []
+let models: FurnitureModel[] = []
+let articles: Article[] = []
+let pager: ProjectPage | null = null
+let pageKind = 'page'
+let status = 200
+const pageNumber = Number(Astro.url.searchParams.get('page') || 1)
 const infoPaths = new Set([
   '/o-nas/',
   '/zamer/',
@@ -45,147 +46,127 @@ const infoPaths = new Set([
   '/otzyvy/',
   '/privacy/',
   '/consent/',
-]);
+])
+
 try {
   if (!Number.isInteger(pageNumber) || pageNumber < 1)
-    throw new ApiError(404, 'Некорректная страница');
-  site = await api.site();
-  if (path.startsWith('/raboty/') && path !== '/raboty/') {
-    pageKind = 'project';
-    project = await api.project(path.split('/')[2]);
-  } else if (path.startsWith('/modeli/') && path !== '/modeli/') {
-    pageKind = 'model';
-    model = await api.model(path.split('/')[2]);
-  } else if (path.startsWith('/blog/') && path !== '/blog/') {
-    pageKind = 'article';
-    article = await api.article(path.split('/')[2]);
-  } else if (path === '/raboty/') {
-    pageKind = 'works';
-    pager = await api.projectsPage(pageNumber);
-    projects = pager.data;
-  } else if (path === '/blog/') {
-    pageKind = 'blog';
-    articles = await api.articles();
-  } else if (infoPaths.has(path)) {
-    pageKind = 'info';
-    page = await api.page(path);
-  } else {
-    pageKind = 'category';
-    page = await api.page(path);
+    throw new ApiError(404, 'Некорректная страница')
+  site = await api.site()
+  if (path === '/raboty/') {
+    pageKind = 'works'
+    pager = await api.projectsPage(pageNumber)
+    projects = pager.data
+  }
+ else if (path === '/blog/') {
+    pageKind = 'blog'
+    articles = await api.articles()
+  }
+ else if (infoPaths.has(path)) {
+    pageKind = 'info'
+    page = await api.page(path)
+  }
+ else {
+    pageKind = 'category'
+    page = await api.page(path)
     const result = await Promise.all([
       api.pages(),
       api.projectsPage(pageNumber, path),
       api.models(path),
-    ]);
-    pages = result[0];
-    pager = result[1];
-    projects = pager.data;
-    models = result[2];
+    ])
+
+    pages = result[0]
+    pager = result[1]
+    projects = pager.data
+    models = result[2]
   }
-} catch (e) {
-  status = e instanceof ApiError ? e.status : 503;
+}
+ catch (e) {
+  status = e instanceof ApiError
+? e.status
+: 503
+
   if (status === 404) {
     try {
-      const moved = await api.redirect(path);
+      const moved = await api.redirect(path)
+
       if (moved.target_path !== path && moved.target_path.startsWith('/'))
-        return Astro.redirect(moved.target_path, 301);
-    } catch {
+        return Astro.redirect(moved.target_path, 301)
+    }
+ catch {
       /* no redirect for an unknown URL */
     }
   }
 }
-if (status !== 200) Astro.response.status = status;
-const brand = site?.settings.brand || {};
-const terms = site?.settings.terms || {};
-const title =
-  page?.title ||
-  project?.seo_title ||
-  project?.title ||
-  model?.seo_title ||
-  model?.title ||
-  article?.seo_title ||
-  article?.title ||
-  (pageKind === 'works'
+if (status !== 200)
+Astro.response.status = status
+const brand = site?.settings.brand || {}
+const terms = site?.settings.terms || {}
+const title
+  = page?.title
+    || (pageKind === 'works'
     ? 'Наши работы — кухни и шкафы на заказ | Mebel'
-    : 'Полезные статьи о кухнях и шкафах | Mebel');
-const description =
-  page?.description ||
-  project?.seo_description ||
-  project?.summary ||
-  model?.seo_description ||
-  model?.summary ||
-  article?.seo_description ||
-  article?.summary ||
-  'Проекты мебели по размерам для Саратова и Саратовской области.';
-const cover =
-  page?.cover ||
-  project?.images?.[0]?.src ||
-  model?.images?.[0]?.src ||
-  article?.cover ||
-  '/images/kitchen-hero.jpg';
+    : 'Полезные статьи о кухнях и шкафах | Mebel')
+const description
+  = page?.description || 'Проекты мебели по размерам для Саратова и Саратовской области.'
+const cover = page?.cover || '/images/kitchen-hero.jpg'
 const indexable = page
-  ? page.indexable
-  : project?.indexable ||
-    model?.indexable ||
-    article?.indexable ||
-    ['works', 'blog'].includes(pageKind);
+? page.indexable
+: ['works', 'blog'].includes(pageKind)
 const siblings = pages.filter(
-  (p) =>
-    p.parent_path === (page?.template === 'direction' ? page.path : page?.parent_path) &&
-    p.path !== page?.path,
-);
-const crumbs = [{ name: 'Главная', path: '/' }];
-if (page?.parent_path && page.parent_path !== '/')
+  p =>
+    p.parent_path === (page?.template === 'direction'
+? page.path
+: page?.parent_path)
+&& p.path !== page?.path,
+)
+const crumbs = [
+{ name: 'Главная', path: '/' },
+]
+
+if (page?.parent_path && page.parent_path !== '/') {
   crumbs.push({
-    name: page.parent_path.startsWith('/kuhni') ? 'Кухни' : 'Шкафы',
+    name: page.parent_path.startsWith('/kuhni')
+? 'Кухни'
+: 'Шкафы',
     path: page.parent_path,
-  });
-if (page) crumbs.push({ name: page.h1, path: page.path });
-if (project) crumbs.push({ name: 'Наши работы', path: '/raboty/' }, { name: project.title, path });
-if (model)
-  crumbs.push(
-    {
-      name: model.kind === 'kitchen' ? 'Кухни' : 'Шкафы',
-      path: model.kind === 'kitchen' ? '/kuhni/' : '/shkafy/',
-    },
-    { name: model.title, path },
-  );
-if (article) crumbs.push({ name: 'Блог', path: '/blog/' }, { name: article.title, path });
-const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321';
-const canonicalPath = pageNumber > 1 && pager ? `${path}?page=${pageNumber}` : path;
-const schema =
-  crumbs.length > 1
+  })
+}
+if (page)
+crumbs.push({ name: page.h1, path: page.path })
+const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
+const canonicalPath = pageNumber > 1 && pager
+? `${path}?page=${pageNumber}`
+: path
+const schema
+  = crumbs.length > 1
     ? [
         {
           '@type': 'BreadcrumbList',
-          itemListElement: crumbs.map((c, i) => ({
+          'itemListElement': crumbs.map((c, i) => ({
             '@type': 'ListItem',
-            position: i + 1,
-            name: c.name,
-            item: new URL(c.path, origin).toString(),
+            'position': i + 1,
+            'name': c.name,
+            'item': new URL(c.path, origin).toString(),
           })),
         },
       ]
-    : [];
-if (page)
+    : []
+
+if (page) {
   schema.push({
     '@type': 'CollectionPage',
-    name: page.h1,
-    url: new URL(page.path, origin).toString(),
-  } as never);
-if (article)
-  schema.push({
-    '@type': 'BlogPosting',
-    headline: article.title,
-    datePublished: article.published_at,
-    dateModified: article.updated_at,
-    author: { '@type': 'Organization', name: article.author || 'Mebel' },
-  } as never);
+    'name': page.h1,
+    'url': new URL(page.path, origin).toString(),
+  } as never)
+}
 ---
 
-{status === 200 && site ? (
+{status === 200 && site
+? (
   <Base
-    title={pageNumber > 1 && pager ? `${title} — страница ${pageNumber}` : title}
+    title={pageNumber > 1 && pager
+? `${title} — страница ${pageNumber}`
+: title}
     description={description}
     path={canonicalPath}
     site={site}
@@ -201,30 +182,24 @@ if (article)
           path={path}
           cover={cover}
           siblings={siblings}
-          projects={projects}
           pager={pager}
-          models={models}
           faqs={site.faqs}
           delivery={String(terms.delivery || '')}
-        />
+        >
+          <ProjectGrid
+            slot="projects"
+            projects={projects}
+            title={page.template === 'direction'
+? 'Примеры и комплектации'
+: 'Подходящие проекты'}
+          />
+          <ModelGrid slot="models" models={models} />
+        </CategoryContent>
         <ContactSection
           path={path}
-          kind={path.startsWith('/kuhni') ? 'kitchen' : 'wardrobe'}
-          phone={String(brand.phone || '')}
-          hours={String(brand.hours || '')}
-        />
-      </>
-    )}
-    {pageKind === 'model' && model && (
-      <>
-        <section class="wrap pt-12 pb-20 grid lg:grid-cols-[.8fr_1.2fr] gap-12">
-          <DetailIntro item={model} type="model" />
-          <Gallery client:visible images={model.images || []} />
-        </section>
-        <DetailSpecs item={model} type="model" />
-        <ContactSection
-          path={path}
-          kind={model.kind}
+          kind={path.startsWith('/kuhni')
+? 'kitchen'
+: 'wardrobe'}
           phone={String(brand.phone || '')}
           hours={String(brand.hours || '')}
         />
@@ -240,27 +215,7 @@ if (article)
         />
       </>
     )}
-    {pageKind === 'project' && project && (
-      <>
-        <section
-          class="wrap pt-12 pb-16 grid lg:grid-cols-[.8fr_1.2fr] gap-12"
-          data-project-id={project.id}
-        >
-          <DetailIntro item={project} type="project" />
-          <Gallery client:visible images={project.images || []} />
-        </section>
-        <DetailSpecs item={project} type="project" />
-        <ContactSection
-          path={path}
-          kind={project.kind}
-          projectId={project.id}
-          phone={String(brand.phone || '')}
-          hours={String(brand.hours || '')}
-        />
-      </>
-    )}
     {pageKind === 'blog' && <BlogPage articles={articles} />}
-    {pageKind === 'article' && article && <ArticlePage article={article} />}
     {pageKind === 'info' && page && (
       <>
         <InfoPage page={page} path={path} brand={brand} reviews={site.reviews} />
@@ -274,34 +229,10 @@ if (article)
       </>
     )}
   </Base>
-) : (
-  <html lang="ru">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>{status===404?'Страница не найдена':'Сервис временно недоступен'}</title>
-      <meta name="robots" content="noindex" />
-      <style>
-        .status-title { font-size: 40px; }
-        @media (min-width: 768px) { .status-title { font-size: 60px; } }
-        @media (min-width: 1200px) { .status-title { font-size: 84px; } }
-      </style>
-    </head>
-    <body style="margin:0;background:#f2efe7;color:#171b19;font-family:Arial,sans-serif">
-      <main style="min-height:100vh;display:grid;place-items:center;padding:24px">
-        <div>
-          <p style="color:#da5a2c;font-weight:700">{status === 404 ? '404' : '503'}</p>
-          <h1 class="status-title" style="max-width:700px;line-height:1">
-            {status === 404 ? 'Страница не найдена' : 'Сервис временно недоступен'}
-          </h1>
-          <p>
-            {status === 404
-              ? 'Проверьте адрес или вернитесь на главную.'
-              : 'Попробуйте открыть страницу позже.'}
-          </p>
-          <a href="/">На главную</a>
-        </div>
-      </main>
-    </body>
-  </html>
+)
+: (
+  <ErrorPage status={status === 404
+? 404
+: 503}
+  />
 )}

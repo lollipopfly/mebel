@@ -1,0 +1,35 @@
+---
+import Icon from '../../../shared/components/Icon.astro'
+
+interface Props {
+  phone: string
+  hours: string
+}
+const { phone, hours } = Astro.props;
+---
+
+<div>
+  <p class="mb-5 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">
+    Предварительный расчёт
+  </p>
+  <h2 class="max-w-[1100px] font-display text-[32px] font-[750] leading-[.91] tracking-[-.045em] md:text-[52px] xl:text-[76px]">
+    Расскажите о вашей мебели
+  </h2>
+  <p class="mt-7 max-w-md text-sm leading-7">
+    Пришлите размеры, план или фото. Обсудим планировку, материалы и состав комплектации. После
+    замера уточним проект и итоговую цену.
+  </p>
+  <div class="mt-10 border-t border-ink/20 pt-7">
+    <p class="mb-2 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-muted">
+      Связаться напрямую
+    </p>
+    <a
+      href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+      class="inline-flex items-center gap-3 text-2xl font-bold"
+    >
+      <Icon name="phone" size={22} />
+      {phone}
+    </a>
+    <p class="mt-1 text-xs text-muted">{hours} · Саратов и область</p>
+  </div>
+</div>

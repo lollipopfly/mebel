@@ -1,22 +1,23 @@
 ---
-import '../styles/global.css';
-import displayCyrillic from '@fontsource-variable/roboto-condensed/files/roboto-condensed-cyrillic-wght-normal.woff2?url';
-import displayLatin from '@fontsource-variable/roboto-condensed/files/roboto-condensed-latin-wght-normal.woff2?url';
-import bodyCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
-import bodyLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
-import Header from '../components/Header.vue';
-import Footer from '../components/Footer.vue';
-import BackToTop from '../components/BackToTop.vue';
-import { ClientRouter } from 'astro:transitions';
-import type { Site } from '../lib/api';
+import type { Site } from '../shared/api/content'
+import bodyCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url'
+import bodyLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
+import displayCyrillic from '@fontsource-variable/roboto-condensed/files/roboto-condensed-cyrillic-wght-normal.woff2?url'
+import displayLatin from '@fontsource-variable/roboto-condensed/files/roboto-condensed-latin-wght-normal.woff2?url'
+import { ClientRouter } from 'astro:transitions'
+import BackToTop from '../shared/components/BackToTop.vue'
+import Footer from '../shared/components/Footer.astro'
+import Header from '../shared/components/Header.astro'
+import '../styles/global.css'
+
 interface Props {
-  title: string;
-  description: string;
-  path: string;
-  site: Site;
-  image?: string;
-  indexable?: boolean;
-  schema?: object[];
+  title: string
+  description: string
+  path: string
+  site: Site
+  image?: string
+  indexable?: boolean
+  schema?: object[]
 }
 const {
   title,
@@ -26,16 +27,16 @@ const {
   image = '/images/kitchen-hero.jpg',
   indexable = false,
   schema = [],
-} = Astro.props;
-const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321';
-const canonical = new URL(path, origin).toString();
-const ogImage = new URL(image, origin).toString();
-const brand = site.settings.brand || {};
-const globalIndexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
-const noindex = !globalIndexable || !indexable;
-const metrikaId = Number(import.meta.env.PUBLIC_METRIKA_ID || 0);
-const analyticsEnabled =
-  import.meta.env.PROD && import.meta.env.PUBLIC_ANALYTICS_ENABLED === 'true' && metrikaId > 0;
+} = Astro.props
+const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
+const canonical = new URL(path, origin).toString()
+const ogImage = new URL(image, origin).toString()
+const brand = site.settings.brand || {}
+const globalIndexable = import.meta.env.PUBLIC_INDEXABLE === 'true'
+const noindex = !globalIndexable || !indexable
+const metrikaId = Number(import.meta.env.PUBLIC_METRIKA_ID || 0)
+const analyticsEnabled
+  = import.meta.env.PROD && import.meta.env.PUBLIC_ANALYTICS_ENABLED === 'true' && metrikaId > 0;
 ---
 
 <!doctype html>
@@ -63,29 +64,31 @@ const analyticsEnabled =
         set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema })}
       />
     )}
-    {analyticsEnabled && <script is:inline define:vars={{ metrikaId }}>
-      (function (m, e, t, r, i, k, a) {
-        m[i] =
-          m[i] ||
-          function () {
-            (m[i].a = m[i].a || []).push(arguments);
-          };
-        m[i].l = 1 * new Date();
-        k = e.createElement(t);
-        a = e.getElementsByTagName(t)[0];
-        k.async = 1;
-        k.src = r;
-        a.parentNode.insertBefore(k, a);
-      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
-      ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
-    </script>}
+    {analyticsEnabled && (
+<script is:inline define:vars={{ metrikaId }}>
+(function (m, e, t, r, i, k, a) {
+  m[i]
+    = m[i]
+      || function (...args) {
+        (m[i].a = m[i].a || []).push(args)
+      }
+
+  m[i].l = 1 * new Date()
+  k = e.createElement(t)
+  a = e.getElementsByTagName(t)[0]
+  k.async = 1
+  k.src = r
+  a.parentNode.insertBefore(k, a)
+})(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym')
+
+ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true })
+</script>
+)}
   </head>
   <body>
     <Header
-      client:load
       brand={String(brand.name || 'Mebel')}
       phone={String(brand.phone || '+7 937 400-83-19')}
-      demo={Boolean(brand.demo)}
     />
     <main>
       <slot />
@@ -100,36 +103,5 @@ const analyticsEnabled =
   </body>
 </html>
 <script>
-  import { track } from '../lib/analytics';
-  const appWindow = window as Window & { __mebelAnalyticsBound?: boolean };
-  if (!appWindow.__mebelAnalyticsBound) {
-    appWindow.__mebelAnalyticsBound = true;
-    let previousUrl = location.href;
-    document.addEventListener('astro:page-load', () => {
-      const currentUrl = location.href;
-      const ym = (appWindow as Window & { ym?: (...args: unknown[]) => void }).ym;
-      const metrikaId = Number(import.meta.env.PUBLIC_METRIKA_ID || 0);
-      if (
-        currentUrl !== previousUrl &&
-        import.meta.env.PROD &&
-        import.meta.env.PUBLIC_ANALYTICS_ENABLED === 'true' &&
-        metrikaId &&
-        ym
-      ) {
-        ym(metrikaId, 'hit', currentUrl, { title: document.title, referer: previousUrl });
-      }
-      previousUrl = currentUrl;
-      const project = document.querySelector<HTMLElement>('[data-project-id]');
-      if (project) track('project_view', { project_id: Number(project.dataset.projectId) });
-    });
-    document.addEventListener('click', (event) => {
-      const target = event.target as Element | null;
-      const cta = target?.closest<HTMLElement>('[data-analytics="project_calculate_click"]');
-      if (cta)
-        track('project_calculate_click', {
-          project_id: Number(cta.dataset.projectId),
-          cta_placement: 'project_detail',
-        });
-    });
-  }
+  import '../shared/lib/analytics-client'
 </script>
