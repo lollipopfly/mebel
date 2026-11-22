@@ -81,15 +81,10 @@ const analyticsEnabled =
     </script>}
   </head>
   <body>
-    {brand.demo && (
-      <div class="bg-ink text-paper text-center text-[11px] tracking-widest py-1.5">
-        ТЕСТОВАЯ ВЕРСИЯ · ДАННЫЕ ДЛЯ СОГЛАСОВАНИЯ
-      </div>
-    )}
     <Header
       client:load
       brand={String(brand.name || 'Mebel')}
-      phone={String(brand.phone || '+7 (000) 000-00-00')}
+      phone={String(brand.phone || '+7 937 400-83-19')}
       demo={Boolean(brand.demo)}
     />
     <main>

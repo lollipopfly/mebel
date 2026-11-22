@@ -38,8 +38,12 @@ defineProps<{
         {{ paragraph }}
       </p>
       <p v-if="path === '/kontakty/'" class="font-display text-4xl font-bold">
-        {{ brand.phone
-        }}<span class="block text-sm font-body font-normal mt-3">{{ brand.hours }}</span>
+        <a
+          :href="`tel:${String(brand.phone || '').replace(/[^+\d]/g, '')}`"
+          class="hover:text-accent"
+          >{{ brand.phone }}</a
+        >
+        <span class="block text-sm font-body font-normal mt-3">{{ brand.hours }}</span>
       </p>
       <div v-if="path === '/otzyvy/'" class="grid gap-5">
         <blockquote v-for="review in reviews" :key="review.id" class="bg-paper p-7 rounded-2xl">

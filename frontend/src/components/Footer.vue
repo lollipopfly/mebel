@@ -1,5 +1,6 @@
 <script setup lang="ts">
 defineProps<{ brand: string; phone: string; hours: string; year: number }>();
+const phoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;
 </script>
 <template>
   <footer class="bg-ink text-paper pt-20 pb-10">
@@ -26,7 +27,8 @@ defineProps<{ brand: string; phone: string; hours: string; year: number }>();
       class="wrap border-t border-white/20 mt-20 pt-7 flex flex-wrap justify-between gap-5 text-xs text-stone-400"
     >
       <span>© {{ year }} {{ brand }}</span
-      ><span>{{ phone }} · {{ hours }}</span
+      ><span
+        ><a :href="phoneHref(phone)" class="hover:text-paper">{{ phone }}</a> · {{ hours }}</span
       ><span
         ><a href="/privacy/">Политика конфиденциальности</a> ·
         <a href="/consent/">Согласие</a></span
