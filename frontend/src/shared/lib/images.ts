@@ -6,5 +6,6 @@ export function srcsetFor(src: string): string | undefined {
       ? '&'
       : '?'}w=${w} ${w}w`).join(', ')
   }
+
   return undefined
 }

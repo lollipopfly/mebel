@@ -10,6 +10,7 @@ import ErrorPage from '../../shared/components/ErrorPage.astro'
 import Gallery from '../../shared/components/Gallery.vue'
 
 const path = `/modeli/${Astro.params.slug}/`
+
 if (Astro.url.pathname !== path)
 return Astro.redirect(path, 301)
 
@@ -28,9 +29,11 @@ try {
   status = error instanceof ApiError && error.status === 404
 ? 404
 : 503
+
   if (status === 404) {
     try {
       const moved = await api.redirect(path)
+
       if (moved.target_path !== path && moved.target_path.startsWith('/'))
         return Astro.redirect(moved.target_path, 301)
     }

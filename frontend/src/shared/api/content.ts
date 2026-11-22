@@ -97,6 +97,7 @@ const siteSchema = z.object({
     answer: z.string(),
   })),
 })
+
 export type Page = z.infer<typeof pageSchema>
 export type Project = z.infer<typeof projectSchema>
 export type ProjectPage = z.infer<typeof projectPageSchema>
@@ -110,8 +111,10 @@ export class ApiError extends Error {
   }
 }
 const base = import.meta.env.BACKEND_URL || 'http://127.0.0.1:8000'
+
 async function get<T>(path: string, schema: z.ZodType<T>): Promise<T> {
   let response: Response
+
   try {
     response = await fetch(new URL(`/api/v1/${path}`, base), {
       headers: { Accept: 'application/json' },
@@ -124,10 +127,13 @@ async function get<T>(path: string, schema: z.ZodType<T>): Promise<T> {
   if (!response.ok)
     throw new ApiError(503, 'Сервис временно недоступен')
   const parsed = schema.safeParse(await response.json())
+
   if (!parsed.success)
     throw new ApiError(503, 'Некорректный ответ сервера')
+
   return parsed.data
 }
+
 export const api = {
   site: () => get('site', siteSchema),
   pages: () => get('pages', z.array(pageSchema)),

@@ -8,7 +8,8 @@
     "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "prepare": "simple-git-hooks"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.11",
@@ -26,7 +27,15 @@
     "@tailwindcss/vite": "^4.3.5",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^1.7.0",
+    "lint-staged": "^17.6.2",
+    "simple-git-hooks": "^2.14.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "cd frontend && npx lint-staged"
+  },
+  "lint-staged": {
+    "**/*.{astro,vue,js,mjs,cjs,ts}": "eslint --fix"
   }
 }

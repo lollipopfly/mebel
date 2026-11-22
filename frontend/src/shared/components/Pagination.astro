@@ -18,6 +18,7 @@ current + 2,
 ]
   .filter(page => page >= 1 && page <= last)
   .sort((a, b) => a - b)
+
 function href(page: number) {
   return page === 1
 ? path

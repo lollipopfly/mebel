@@ -14,25 +14,31 @@ const files = ref<File[]>([])
 const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
 const error = ref('')
 const requestId = ref<string | null>(null)
+
 onMounted(() => track('form_open'))
 const started = ref(false)
+
 function onFocus() {
   if (!started.value) {
     started.value = true
     track('form_start')
   }
 }
+
 function onFiles(event: Event) {
   files.value = Array.from((event.target as HTMLInputElement).files || [])
 }
+
 async function submit() {
   error.value = ''
   if (!consent.value) {
     error.value = 'Подтвердите согласие на обработку данных.'
+
     return
   }
   status.value = 'sending'
   const body = new FormData()
+
   requestId.value ||= crypto.randomUUID()
   body.set('request_id', requestId.value)
   body.set('contact', contact.value)
@@ -50,6 +56,7 @@ async function submit() {
   try {
     const response = await fetch('/api/lead', { method: 'POST', body })
     const result = await response.json()
+
     if (!response.ok || !result.accepted)
       throw new Error(result.message || 'Не удалось отправить заявку. Проверьте данные и попробуйте ещё раз.')
     status.value = 'success'
@@ -60,6 +67,7 @@ async function submit() {
     error.value = e instanceof Error
       ? e.message
       : 'Ошибка отправки'
+
     track('lead_submit_error')
   }
 }

@@ -6,6 +6,7 @@ interface Props {
   article: Article
 }
 const { article } = Astro.props
+
 function relatedLabel(link: string) {
   return link.startsWith('/kuhni')
     ? 'Посмотреть кухни'

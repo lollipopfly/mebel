@@ -9,6 +9,7 @@ const props = defineProps<{ images: { src: string, alt: string, caption?: string
 const slider = ref<HTMLElement | null>(null)
 const current = ref(0)
 let instance: ReturnType<typeof KeenSlider> | undefined
+
 onMounted(() => {
   if (slider.value && props.images.length > 1) {
     instance = new KeenSlider(slider.value, {
@@ -16,6 +17,7 @@ onMounted(() => {
     })
   }
 })
+
 onBeforeUnmount(() => instance?.destroy())
 </script>
 

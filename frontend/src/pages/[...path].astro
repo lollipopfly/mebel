@@ -25,6 +25,7 @@ const raw = `/${Astro.params.path || ''}`
 const path = raw.endsWith('/')
 ? raw
 : `${raw}/`
+
 if (Astro.url.pathname !== path)
 return Astro.redirect(path, 301)
 let site: Site | null = null
@@ -46,6 +47,7 @@ const infoPaths = new Set([
   '/privacy/',
   '/consent/',
 ])
+
 try {
   if (!Number.isInteger(pageNumber) || pageNumber < 1)
     throw new ApiError(404, 'Некорректная страница')
@@ -71,6 +73,7 @@ try {
       api.projectsPage(pageNumber, path),
       api.models(path),
     ])
+
     pages = result[0]
     pager = result[1]
     projects = pager.data
@@ -81,9 +84,11 @@ try {
   status = e instanceof ApiError
 ? e.status
 : 503
+
   if (status === 404) {
     try {
       const moved = await api.redirect(path)
+
       if (moved.target_path !== path && moved.target_path.startsWith('/'))
         return Astro.redirect(moved.target_path, 301)
     }
@@ -117,6 +122,7 @@ const siblings = pages.filter(
 const crumbs = [
 { name: 'Главная', path: '/' },
 ]
+
 if (page?.parent_path && page.parent_path !== '/') {
   crumbs.push({
     name: page.parent_path.startsWith('/kuhni')
@@ -145,6 +151,7 @@ const schema
         },
       ]
     : []
+
 if (page) {
   schema.push({
     '@type': 'CollectionPage',

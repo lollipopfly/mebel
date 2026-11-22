@@ -15,12 +15,13 @@ const terms = site.settings.terms || {}
 const brand = site.settings.brand || {}
 const kitchenPages = pages.filter(item => item.parent_path === '/kuhni/')
 const wardrobePages = pages.filter(item => item.parent_path === '/shkafy/')
-const kitchenProjects = projects.filter(item => item.kind === 'kitchen').slice(0, 3)
-const wardrobeProjects = projects.filter(item => item.kind === 'wardrobe').slice(0, 3)
-const featuredProjects = [
-...kitchenProjects,
-...wardrobeProjects,
-]
+const kitchenProjects = projects
+  .filter(item => item.kind === 'kitchen')
+  .slice(0, 3)
+const wardrobeProjects = projects
+  .filter(item => item.kind === 'wardrobe')
+  .slice(0, 3)
+const featuredProjects = [...kitchenProjects, ...wardrobeProjects]
 const reasons = [1, 2, 3].map(number => ({
   title: String(home[`reason_${number}_title`] || ''),
   body: String(home[`reason_${number}_body`] || ''),
@@ -44,25 +45,34 @@ const conditions = [
   ['Гарантия', terms.warranty],
 ]
 const projectHref = (project: Project) => `/raboty/${project.slug}/`
-const projectSize = (project: Project) => String(project.specs?.['Размеры'] || '')
+
+function projectSize(project: Project) {
+  return String(project.specs?.['Размеры'] || '')
+}
+
 function projectMaterial(project: Project) {
   return String(project.specs?.['Материалы и наполнение'] || '')
 }
+
 function projectPrice(project: Project) {
   return project.price
-? `${project.price.toLocaleString('ru-RU')} ₽`
-: 'По расчёту'
+    ? `${project.price.toLocaleString('ru-RU')} ₽`
+    : 'По расчёту'
 }
+
 function priceDate(project: Project) {
   return project.price_date
-? new Date(project.price_date).toLocaleDateString('ru-RU')
-: ''
+    ? new Date(project.price_date).toLocaleDateString('ru-RU')
+    : ''
 }
+
 function projectImage(project: Project) {
-  return project.images?.[0]?.src
+  return (
+    project.images?.[0]?.src
     || (project.kind === 'kitchen'
-? '/images/kitchen-hero.jpg'
-: '/images/wardrobe.jpg')
+      ? '/images/kitchen-hero.jpg'
+      : '/images/wardrobe.jpg')
+  )
 }
 ---
 
@@ -98,8 +108,12 @@ function projectImage(project: Project) {
       <div class="mt-10 grid gap-5 border-t border-ink/20 pt-5 sm:grid-cols-3">
         {reasons.map(reason => (
           <div>
-            <h2 class="font-display text-xl font-bold leading-tight">{reason.title}</h2>
-            <p class="mt-2 text-xs leading-5 text-muted-strong">{reason.body}</p>
+            <h2 class="font-display text-xl font-bold leading-tight">
+              {reason.title}
+            </h2>
+            <p class="mt-2 text-xs leading-5 text-muted-strong">
+              {reason.body}
+            </p>
           </div>
         ))}
       </div>
@@ -126,7 +140,9 @@ function projectImage(project: Project) {
   <div class="mx-auto max-w-[1320px] px-4 md:px-8">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[.14em] text-accent-strong">Направления</p>
+        <p class="text-xs font-bold uppercase tracking-[.14em] text-accent-strong">
+          Направления
+        </p>
         <h2
           id="directions-title"
           class="mt-3 font-display text-4xl font-bold leading-none md:text-6xl"
@@ -135,7 +151,8 @@ function projectImage(project: Project) {
         </h2>
       </div>
       <p class="max-w-[38ch] text-sm leading-6 text-muted-strong">
-        Начните с типа мебели. Планировку и комплектацию уточним по вашим размерам.
+        Начните с типа мебели. Планировку и комплектацию уточним по вашим
+        размерам.
       </p>
     </div>
     <div class="grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.85fr)]">
@@ -155,7 +172,9 @@ function projectImage(project: Project) {
         <div class="p-6 md:p-8">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <p class="text-xs font-bold text-accent-strong">Главное направление</p>
+              <p class="text-xs font-bold text-accent-strong">
+                Главное направление
+              </p>
               <h3 class="mt-2 font-display text-4xl font-bold leading-none md:text-5xl">
                 <a href="/kuhni/">Кухни на заказ</a>
               </h3>
@@ -223,7 +242,11 @@ function projectImage(project: Project) {
   </div>
 </section>
 
-<section id="proekty" class="bg-paper py-16 lg:py-20" aria-labelledby="projects-title">
+<section
+  id="proekty"
+  class="bg-paper py-16 lg:py-20"
+  aria-labelledby="projects-title"
+>
   <div class="mx-auto max-w-[1320px] px-4 md:px-8">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -261,9 +284,7 @@ function projectImage(project: Project) {
           </a>
           <div class="flex grow flex-col pt-4">
             <p class="text-xs font-bold text-accent-strong">
-              {project.kind === 'kitchen'
-? 'Кухня'
-: 'Шкаф'}
+              {project.kind === 'kitchen' ? 'Кухня' : 'Шкаф'}
             </p>
             <h3 class="mt-2 font-display text-2xl font-bold leading-tight md:text-3xl">
               <a href={projectHref(project)}>{project.title}</a>
@@ -272,14 +293,18 @@ function projectImage(project: Project) {
               {projectSize(project)} · {projectMaterial(project)}
             </p>
             <div class="mt-auto pt-5">
-              <p class="font-display text-2xl font-bold">{projectPrice(project)}</p>
+              <p class="font-display text-2xl font-bold">
+                {projectPrice(project)}
+              </p>
               {project.price_includes && (
                 <p class="mt-2 text-xs leading-5 text-muted-strong">
                   В стоимость входили: {project.price_includes}
                 </p>
               )}
               {project.price_type === 'historical' && priceDate(project) && (
-                <p class="mt-1 text-xs text-muted-strong">Цена проекта на {priceDate(project)}</p>
+                <p class="mt-1 text-xs text-muted-strong">
+                  Цена проекта на {priceDate(project)}
+                </p>
               )}
               <a
                 href={projectHref(project)}
@@ -320,8 +345,8 @@ function projectImage(project: Project) {
         Сначала состав проекта. Затем цена.
       </h2>
       <p class="mt-5 max-w-[62ch] text-sm leading-7 text-muted-strong">
-        {String(home.filling_body || '')} Для первого расчёта можно прислать размеры, план или фото
-        помещения.
+        {String(home.filling_body || '')} Для первого расчёта можно прислать
+        размеры, план или фото помещения.
       </p>
       <div class="mt-7 grid gap-5 sm:grid-cols-3">
         {materials.map(item => (
@@ -344,7 +369,10 @@ function projectImage(project: Project) {
   </div>
 </section>
 
-<section class="bg-ink py-16 text-paper lg:py-20" aria-labelledby="process-title">
+<section
+  class="bg-ink py-16 text-paper lg:py-20"
+  aria-labelledby="process-title"
+>
   <div class="mx-auto max-w-[1320px] px-4 md:px-8">
     <div class="grid gap-6 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
       <div>
@@ -359,8 +387,13 @@ function projectImage(project: Project) {
         </h2>
       </div>
       <div>
-        <p class="max-w-[65ch] text-sm leading-7 text-stone-200">{String(home.about_body || '')}</p>
-        <a href="/o-nas/" class="mt-4 inline-flex text-sm font-bold underline underline-offset-4">
+        <p class="max-w-[65ch] text-sm leading-7 text-stone-200">
+          {String(home.about_body || '')}
+        </p>
+        <a
+          href="/o-nas/"
+          class="mt-4 inline-flex text-sm font-bold underline underline-offset-4"
+        >
           О компании и изготовлении ↗
         </a>
       </div>
@@ -369,7 +402,9 @@ function projectImage(project: Project) {
       {steps.map((step, index) => (
         <li class="flex gap-4 border-b border-paper/20 pb-4">
           <span class="text-xs font-bold text-orange-300">0{index + 1}</span>
-          <span class="font-display text-xl font-bold leading-tight md:text-2xl">{step}</span>
+          <span class="font-display text-xl font-bold leading-tight md:text-2xl">
+            {step}
+          </span>
         </li>
       ))}
     </ol>
@@ -377,7 +412,9 @@ function projectImage(project: Project) {
       {conditions.map(([label, value]) => (
         <div>
           <h3 class="font-display text-xl font-bold">{label}</h3>
-          <p class="mt-2 text-xs leading-5 text-muted-strong">{String(value || '')}</p>
+          <p class="mt-2 text-xs leading-5 text-muted-strong">
+            {String(value || '')}
+          </p>
         </div>
       ))}
     </div>
@@ -386,7 +423,10 @@ function projectImage(project: Project) {
       <a href="/zamer/" class="font-bold underline underline-offset-4">
         Замер
       </a>
-      <a href="/dostavka-i-sborka/" class="font-bold underline underline-offset-4">
+      <a
+        href="/dostavka-i-sborka/"
+        class="font-bold underline underline-offset-4"
+      >
         Доставка и сборка
       </a>
     </div>
@@ -396,8 +436,13 @@ function projectImage(project: Project) {
 <section class="bg-paper py-16 lg:py-20" aria-labelledby="trust-title">
   <div class="mx-auto grid max-w-[1320px] gap-10 px-4 md:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-16">
     <div>
-      <p class="text-xs font-bold uppercase tracking-[.14em] text-accent-strong">Отзывы о работе</p>
-      <h2 id="trust-title" class="mt-3 font-display text-4xl font-bold leading-none md:text-6xl">
+      <p class="text-xs font-bold uppercase tracking-[.14em] text-accent-strong">
+        Отзывы о работе
+      </p>
+      <h2
+        id="trust-title"
+        class="mt-3 font-display text-4xl font-bold leading-none md:text-6xl"
+      >
         Что важно после установки
       </h2>
       <div class="mt-5 divide-y divide-ink/20 border-t border-ink/20">
@@ -411,7 +456,10 @@ function projectImage(project: Project) {
           </blockquote>
         ))}
       </div>
-      <a href="/otzyvy/" class="mt-4 inline-flex text-sm font-bold underline underline-offset-4">
+      <a
+        href="/otzyvy/"
+        class="mt-4 inline-flex text-sm font-bold underline underline-offset-4"
+      >
         Все отзывы ↗
       </a>
     </div>

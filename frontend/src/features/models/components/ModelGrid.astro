@@ -21,6 +21,7 @@ const { models } = Astro.props;
         {models.map((model) => {
           const href = `/modeli/${model.slug}/`
           const image = model.images?.[0]?.src || '/images/kitchen-hero.jpg'
+
           return (
             <article>
               <a

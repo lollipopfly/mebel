@@ -7,8 +7,10 @@ export function track(name: EventName, data: EventData = {}): void {
   window.dispatchEvent(new CustomEvent('mebel:analytics', {
     detail: { name, ...data },
   }))
+
   const id = Number(import.meta.env.PUBLIC_METRIKA_ID || 0)
   const ym = (window as Window & { ym?: (...args: unknown[]) => void }).ym
+
   if (import.meta.env.PROD && import.meta.env.PUBLIC_ANALYTICS_ENABLED === 'true' && id && ym) {
     ym(id, 'reachGoal', name, data)
   }

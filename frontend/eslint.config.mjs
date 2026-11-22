@@ -5,4 +5,14 @@ export default antfu({
   vue: true,
   typescript: true,
   ignores: ['dist/**', '.astro/**'],
+  rules: {
+    'style/padding-line-between-statements': [
+      'error',
+      { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
+      { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
+      { blankLine: 'always', prev: 'function', next: '*' },
+      { blankLine: 'always', prev: 'multiline-expression', next: '*' },
+      { blankLine: 'always', prev: '*', next: 'return' },
+    ],
+  },
 })

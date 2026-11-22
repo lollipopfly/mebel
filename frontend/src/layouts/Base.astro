@@ -72,6 +72,7 @@ const analyticsEnabled
       || function (...args) {
         (m[i].a = m[i].a || []).push(args)
       }
+
   m[i].l = 1 * new Date()
   k = e.createElement(t)
   a = e.getElementsByTagName(t)[0]
@@ -79,6 +80,7 @@ const analyticsEnabled
   k.src = r
   a.parentNode.insertBefore(k, a)
 })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym')
+
 ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true })
 </script>
 )}

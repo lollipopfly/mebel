@@ -12,9 +12,11 @@ if (!appWindow.__mebelAnalyticsBound) {
 
   const onPageLoad = () => {
     const currentUrl = location.href
+
     if (trackedUrl === currentUrl)
       return
     const metrikaId = Number(import.meta.env.PUBLIC_METRIKA_ID || 0)
+
     if (
       currentUrl !== previousUrl
       && import.meta.env.PROD
@@ -30,6 +32,7 @@ if (!appWindow.__mebelAnalyticsBound) {
     previousUrl = currentUrl
     trackedUrl = currentUrl
     const project = document.querySelector<HTMLElement>('[data-project-id]')
+
     if (project) {
       track('project_view', {
         project_id: Number(project.dataset.projectId),
@@ -41,6 +44,7 @@ if (!appWindow.__mebelAnalyticsBound) {
   document.addEventListener('click', (event) => {
     const target = event.target as Element | null
     const cta = target?.closest<HTMLElement>('[data-analytics="project_calculate_click"]')
+
     if (cta) {
       track('project_calculate_click', {
         project_id: Number(cta.dataset.projectId),
@@ -48,5 +52,6 @@ if (!appWindow.__mebelAnalyticsBound) {
       })
     }
   })
+
   onPageLoad()
 }
