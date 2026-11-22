@@ -10,7 +10,7 @@ defineProps<{ page: Page; cover: string }>();
       <p class="eyebrow text-accent mb-5">
         {{ page.template === 'direction' ? 'Направление' : 'По вашим размерам' }}
       </p>
-      <h1 class="display text-[clamp(4rem,6.4vw,7rem)]">{{ page.h1 }}</h1>
+      <h1 class="display page-title">{{ page.h1 }}</h1>
       <p class="text-sm leading-7 mt-7 max-w-xl">{{ page.intro }}</p>
       <a href="#raschet" class="pill mt-8">Рассчитать по размерам <Icon name="arrow-up-right" /></a>
     </div>

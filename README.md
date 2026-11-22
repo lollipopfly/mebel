@@ -1,4 +1,4 @@
-# Mebel — локальная тестовая версия
+# Mebel — Сайт мебельной производственной компании
 
 Коммерческий сайт мебели по размерам для Саратова и всей Саратовской области. Публичные страницы: Astro SSR + Vue 3 + Tailwind CSS. Контент, заявки и админка: Laravel 12 + Filament 5. Спецификация проекта находится в [docs/mebel-technical-specification-v1.md](docs/mebel-technical-specification-v1.md), схема реализации — в [docs/implementation.md](docs/implementation.md).
 

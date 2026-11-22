@@ -9,7 +9,7 @@ const isProject = (item: Project | FurnitureModel): item is Project => props.typ
       {{ type === 'project' ? 'Проект' : 'Модель' }} /
       {{ item.kind === 'kitchen' ? 'Кухня' : 'Шкаф' }}
     </p>
-    <h1 class="display text-[clamp(4rem,7vw,7rem)]">{{ item.title }}</h1>
+    <h1 class="display page-title">{{ item.title }}</h1>
     <p class="text-sm leading-7 mt-6">{{ item.summary }}</p>
     <p class="font-display text-4xl font-bold mt-9">
       {{ item.price ? `${item.price.toLocaleString('ru-RU')} ₽` : 'По расчёту' }}

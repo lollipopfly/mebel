@@ -1,28 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectGrid from '../components/ProjectGrid.vue';
-import FaqSection from '../components/FaqSection.vue';
-import ContactSection from '../components/ContactSection.astro';
-import HeroSection from '../components/home/HeroSection.vue';
-import ReasonsSection from '../components/home/ReasonsSection.vue';
-import DirectionsSection from '../components/home/DirectionsSection.vue';
-import MaterialsSection from '../components/home/MaterialsSection.vue';
-import FillingSection from '../components/home/FillingSection.vue';
-import AboutSection from '../components/home/AboutSection.vue';
-import TermsSection from '../components/home/TermsSection.vue';
-import ReviewsSection from '../components/home/ReviewsSection.vue';
-import RegionSection from '../components/home/RegionSection.vue';
+import HomeContent from '../components/home/HomeContent.astro';
 import { api } from '../lib/api';
+
 const data = await Promise.all([api.site(), api.page('/'), api.pages(), api.projects()]).catch(
   () => null,
 );
 if (!data) Astro.response.status = 503;
+
 const [site, page, pages, projects] = data || [null, null, [], []];
 const brand = site?.settings.brand || {};
-const terms = site?.settings.terms || {};
-const home = site?.settings.home || {};
-const kitchens = pages.filter((p) => p.parent_path === '/kuhni/');
-const wardrobes = pages.filter((p) => p.parent_path === '/shkafy/');
 const org = {
   '@type': 'Organization',
   '@id': new URL(
@@ -44,18 +31,7 @@ const org = {
     indexable={page.indexable}
     schema={[org]}
   >
-    <HeroSection page={page} home={home} />
-    <ReasonsSection home={home} />
-    <DirectionsSection home={home} kitchens={kitchens} wardrobes={wardrobes} />
-    <ProjectGrid projects={projects.slice(0, 6)} title={String(home.projects_title || '')} />
-    <MaterialsSection home={home} />
-    <FillingSection home={home} />
-    <AboutSection home={home} />
-    <TermsSection home={home} terms={terms} />
-    <ReviewsSection home={home} reviews={site.reviews} />
-    <RegionSection home={home} />
-    <FaqSection faqs={site.faqs.filter((f) => f.page_path === '/')} />
-    <ContactSection path="/" phone={String(brand.phone || '')} hours={String(brand.hours || '')} />
+    <HomeContent site={site} page={page} pages={pages} projects={projects} />
   </Base>
 ) : (
   <html lang="ru">

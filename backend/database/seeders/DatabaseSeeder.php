@@ -10,7 +10,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         foreach ([
-            'brand' => ['name'=>'Mebel','phone'=>'+7 (000) 000-00-00','hours'=>'Ежедневно, 9:00–20:00','region'=>'Саратов и вся Саратовская область','demo'=>true],
+            'brand' => ['name'=>'Mebel','phone'=>'+7 937 400-83-19','hours'=>'Ежедневно, 9:00–20:00','region'=>'Саратов и вся Саратовская область','demo'=>true],
             'terms' => ['lead_time'=>'30–45 рабочих дней','warranty'=>'24 месяца','payment'=>'50% при оформлении, 50% перед передачей','measurement'=>'При оформлении заказа стоимость замера входит в заказ; при отказе — 2 000 ₽','delivery'=>'Доставку, подъём и сборку согласуем по вашему адресу и включим в итоговую цену до оформления заказа'],
         ] as $key=>$value) Setting::firstOrCreate(['key'=>$key], ['value'=>$value,'is_demo'=>true]);
 
@@ -84,7 +84,12 @@ class DatabaseSeeder extends Seeder
             ['uglovoy-shkaf-spalnya','wardrobe','Угловой шкаф для спальни','1400 × 1400 × 2500 мм',99000,['/shkafy/','/shkafy/uglovye/'],'Угловое хранение, полки, штанги и ящики'],
             ['shkaf-uteplennaya-lodzhiya','wardrobe','Шкаф для утеплённой лоджии','1200 × 2300 × 500 мм',69000,['/shkafy/','/shkafy/na-balkon/'],'Корпусные секции для утеплённой лоджии, полки и распашные двери'],
         ];
-        foreach ($projects as $i=>[$slug,$kind,$title,$size,$price,$paths,$materials]) Project::firstOrCreate(['slug'=>$slug], ['kind'=>$kind,'title'=>$title,'summary'=>"Проект по размерам {$size}. {$materials}.",'story'=>'При проектировании учли размеры помещения, сценарии хранения и расположение мебели. Итоговая комплектация согласуется до изготовления.','category_paths'=>$paths,'specs'=>['Размеры'=>$size,'Материалы и наполнение'=>$materials],'images'=>[['src'=>$slug==='shkaf-uteplennaya-lodzhiya'?'/images/balcony.jpg':($kind==='kitchen'?'/images/kitchen-hero.jpg':'/images/wardrobe.jpg'),'alt'=>$title,'caption'=>'Общий вид мебели'],['src'=>$kind==='kitchen'?'/images/kitchen-detail.jpg':'/images/wardrobe-detail.jpg','alt'=>'Деталь проекта: '.($kind==='kitchen'?'выдвижное хранение кухни':'внутреннее наполнение шкафа'),'caption'=>'Детали хранения']],'price'=>$price,'price_type'=>'historical','price_date'=>'2026-11-09','price_includes'=>'Мебель, согласованная фурнитура, доставка и сборка для тестового примера','published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
+        foreach ($projects as $i=>[$slug,$kind,$title,$size,$price,$paths,$materials]) {
+            $project = Project::firstOrCreate(['slug'=>$slug], ['kind'=>$kind,'title'=>$title,'summary'=>"Проект по размерам {$size}. {$materials}.",'story'=>'При проектировании учли размеры помещения, сценарии хранения и расположение мебели. Итоговая комплектация согласуется до изготовления.','category_paths'=>$paths,'specs'=>['Размеры'=>$size,'Материалы и наполнение'=>$materials],'images'=>[['src'=>$slug==='shkaf-uteplennaya-lodzhiya'?'/images/balcony.jpg':($kind==='kitchen'?'/images/kitchen-hero.jpg':'/images/wardrobe.jpg'),'alt'=>$title,'caption'=>'Общий вид мебели'],['src'=>$kind==='kitchen'?'/images/kitchen-detail.jpg':'/images/wardrobe-detail.jpg','alt'=>'Деталь проекта: '.($kind==='kitchen'?'выдвижное хранение кухни':'внутреннее наполнение шкафа'),'caption'=>'Детали хранения']],'price'=>$price,'price_type'=>'historical','price_date'=>'2026-11-09','price_includes'=>'Мебель, согласованная фурнитура, доставка и сборка','published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
+            if ($project->is_demo && $project->price_includes === 'Мебель, согласованная фурнитура, доставка и сборка для тестового примера') {
+                $project->update(['price_includes' => 'Мебель, согласованная фурнитура, доставка и сборка']);
+            }
+        }
         foreach ([
             ['kuhnya-svetlye-fasady','Кухня со светлыми фасадами','kitchen',['/kuhni/','/kuhni/pryamye/'],'/images/kitchen-hero.jpg','Прямая композиция с закрытым хранением и местом для встроенной техники.'],
             ['shkaf-s-razdvizhnymi-dveryami','Шкаф с раздвижными дверями','wardrobe',['/shkafy/','/shkafy/kupe/'],'/images/wardrobe.jpg','Секции для одежды и белья с раздвижными дверями, которые не занимают проход.'],

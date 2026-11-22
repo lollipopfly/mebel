@@ -10,6 +10,7 @@ const directions = [
     title: 'Кухни',
     intro: 'kitchens_intro',
     label: 'Открыть кухни',
+    eyebrow: 'Планировка, техника, хранение',
   },
   {
     path: '/shkafy/',
@@ -18,6 +19,7 @@ const directions = [
     title: 'Шкафы',
     intro: 'wardrobes_intro',
     label: 'Открыть шкафы',
+    eyebrow: 'Хранение под ваше помещение',
   },
 ];
 </script>
@@ -26,7 +28,7 @@ const directions = [
     <div class="wrap">
       <p class="eyebrow text-accent mb-4">Два направления</p>
       <h2 class="display section-title mb-12">{{ home.directions_title }}</h2>
-      <div class="grid lg:grid-cols-2 gap-6">
+      <div class="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-8 lg:gap-10">
         <div
           v-for="(direction, i) in directions"
           :key="direction.path"
@@ -41,8 +43,9 @@ const directions = [
               loading="lazy"
               class="w-full h-full object-cover"
           /></a>
-          <div class="flex justify-between items-center mt-5">
-            <h3 class="display text-6xl">
+          <p class="eyebrow text-accent mt-6">{{ direction.eyebrow }}</p>
+          <div class="flex justify-between items-center mt-3">
+            <h3 class="display" :class="i === 0 ? 'text-6xl md:text-7xl' : 'text-5xl md:text-6xl'">
               <a :href="direction.path">{{ direction.title }}</a>
             </h3>
             <a
