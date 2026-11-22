@@ -1,0 +1,37 @@
+---
+interface Props {
+  delivery: string
+}
+const { delivery } = Astro.props
+const steps = [
+  'Расскажите о задаче и пришлите примерные размеры',
+  'Обсудим предварительную комплектацию и стоимость',
+  'Проверим помещение на замере',
+  'Согласуем проект, договор и итоговую цену',
+  'Изготовим, доставим и установим мебель',
+];
+---
+
+<section class="bg-[#e8e3d9] py-16 md:py-24 xl:py-32">
+  <div class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1360px] gap-14 max-[700px]:w-[calc(100%-1.5rem)] lg:grid-cols-2">
+    <div>
+      <p class="mb-4 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">
+        Порядок заказа
+      </p>
+      <h2 class="max-w-[1100px] font-display text-[32px] font-[750] leading-[.91] tracking-[-.045em] md:text-[52px] xl:text-[76px]">
+        От размеров до установки
+      </h2>
+    </div>
+    <div class="grid gap-4">
+      {steps.map((step, index) => (
+        <div class="flex gap-5 border-b border-ink/20 py-4">
+          <span class="text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">
+            0{index + 1}
+          </span>
+          <span class="text-sm font-semibold">{step}</span>
+        </div>
+      ))}
+      <p class="mt-5 text-xs text-muted">{delivery}</p>
+    </div>
+  </div>
+</section>

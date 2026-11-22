@@ -1,27 +1,35 @@
 ---
-import Base from '../layouts/Base.astro';
-import HomeContent from '../components/home/HomeContent.astro';
-import { api } from '../lib/api';
+import HomeContent from '../features/home/components/HomeContent.astro'
+import ContactSection from '../features/leads/components/ContactSection.astro'
+import Base from '../layouts/Base.astro'
+import { api } from '../shared/api/content'
 
-const data = await Promise.all([api.site(), api.page('/'), api.pages(), api.projects()]).catch(
+const data = await Promise.all([
+api.site(),
+api.page('/'),
+api.pages(),
+api.projects(),
+]).catch(
   () => null,
-);
-if (!data) Astro.response.status = 503;
+)
+if (!data)
+Astro.response.status = 503
 
-const [site, page, pages, projects] = data || [null, null, [], []];
-const brand = site?.settings.brand || {};
+const [site, page, pages, projects] = data || [null, null, [], []]
+const brand = site?.settings.brand || {}
 const org = {
   '@type': 'Organization',
   '@id': new URL(
     '/#organization',
     import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321',
   ).toString(),
-  name: String(brand.name || 'Mebel'),
-  url: import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321',
+  'name': String(brand.name || 'Mebel'),
+  'url': import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321',
 };
 ---
 
-{site && page ? (
+{site && page
+? (
   <Base
     title={page.title}
     description={page.description}
@@ -32,8 +40,10 @@ const org = {
     schema={[org]}
   >
     <HomeContent site={site} page={page} pages={pages} projects={projects} />
+    <ContactSection path="/" phone={String(brand.phone || '')} hours={String(brand.hours || '')} />
   </Base>
-) : (
+)
+: (
   <html lang="ru">
     <head>
       <meta charset="UTF-8" />

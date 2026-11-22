@@ -1,0 +1,54 @@
+---
+interface Props {
+  brand: string
+  phone: string
+  hours: string
+  year: number
+}
+const { brand, phone, hours, year } = Astro.props
+const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
+---
+
+<footer class="bg-ink pt-20 pb-10 text-paper">
+  <div class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1360px] gap-12 max-[700px]:w-[calc(100%-1.5rem)] md:grid-cols-[2fr_1fr_1fr]">
+    <div>
+      <a
+        href="/"
+        class="font-display text-5xl font-[750] leading-[.91] tracking-[-.045em] text-paper"
+      >
+        {brand}
+        <span class="text-accent">.</span>
+      </a>
+      <p class="mt-5 max-w-sm text-sm text-stone-400">
+        Кухни и шкафы по индивидуальным размерам для Саратова, городов, посёлков, сёл и деревень
+        всей области.
+      </p>
+    </div>
+    <nav aria-label="Разделы" class="grid gap-3 text-sm">
+      <a href="/kuhni/">Кухни</a>
+      <a href="/shkafy/">Шкафы</a>
+      <a href="/raboty/">Наши работы</a>
+      <a href="/blog/">Полезные статьи</a>
+    </nav>
+    <nav aria-label="Информация" class="grid gap-3 text-sm">
+      <a href="/o-nas/">О фабрике</a>
+      <a href="/zamer/">Замер</a>
+      <a href="/dostavka-i-sborka/">Доставка и сборка</a>
+      <a href="/kontakty/">Контакты</a>
+    </nav>
+  </div>
+  <div class="mx-auto mt-20 flex w-[calc(100%-2.5rem)] max-w-[1360px] flex-wrap justify-between gap-5 border-t border-white/20 pt-7 text-xs text-stone-400 max-[700px]:w-[calc(100%-1.5rem)]">
+    <span>
+      © {year} {brand}
+    </span>
+    <span>
+      <a href={phoneHref} class="hover:text-paper">
+        {phone}
+      </a>{' '}
+      · {hours}
+    </span>
+    <span>
+      <a href="/privacy/">Политика конфиденциальности</a> · <a href="/consent/">Согласие</a>
+    </span>
+  </div>
+</footer>

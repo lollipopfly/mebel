@@ -1,0 +1,94 @@
+---
+import type { Article, Site } from '../../shared/api/content'
+import ArticlePage from '../../features/blog/components/ArticlePage.astro'
+import Base from '../../layouts/Base.astro'
+import { api, ApiError } from '../../shared/api/content'
+import Breadcrumbs from '../../shared/components/Breadcrumbs.astro'
+import ErrorPage from '../../shared/components/ErrorPage.astro'
+
+const path = `/blog/${Astro.params.slug}/`
+if (Astro.url.pathname !== path)
+return Astro.redirect(path, 301)
+
+let site: Site | null = null
+let article: Article | null = null
+let status: 200 | 404 | 503 = 200
+const pageNumber = Number(Astro.url.searchParams.get('page') || 1)
+
+try {
+  if (!Number.isInteger(pageNumber) || pageNumber < 1)
+    throw new ApiError(404, 'Некорректная страница')
+  site = await api.site()
+  article = await api.article(Astro.params.slug!)
+}
+ catch (error) {
+  status = error instanceof ApiError && error.status === 404
+? 404
+: 503
+  if (status === 404) {
+    try {
+      const moved = await api.redirect(path)
+      if (moved.target_path !== path && moved.target_path.startsWith('/'))
+        return Astro.redirect(moved.target_path, 301)
+    }
+ catch {
+      /* No redirect for an unknown URL. */
+    }
+  }
+}
+
+if (status !== 200)
+Astro.response.status = status
+const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
+const crumbs = article
+  ? [
+      { name: 'Главная', path: '/' },
+      { name: 'Блог', path: '/blog/' },
+      { name: article.title, path },
+    ]
+  : []
+const schema: object[] = crumbs.length
+  ? [
+      {
+        '@type': 'BreadcrumbList',
+        'itemListElement': crumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          'position': index + 1,
+          'name': crumb.name,
+          'item': new URL(crumb.path, origin).toString(),
+        })),
+      },
+    ]
+  : []
+if (article) {
+  schema.push({
+    '@type': 'BlogPosting',
+    'headline': article.title,
+    'datePublished': article.published_at,
+    'dateModified': article.updated_at,
+    'author': { '@type': 'Organization', 'name': article.author || 'Mebel' },
+  })
+}
+---
+
+{status === 200 && site && article
+? (
+  <Base
+    title={article.seo_title || article.title}
+    description={article.seo_description || article.summary}
+    path={path}
+    site={site}
+    image={article.cover || '/images/kitchen-hero.jpg'}
+    indexable={article.indexable}
+    schema={schema}
+  >
+    <Breadcrumbs items={crumbs} />
+    <ArticlePage article={article} />
+  </Base>
+)
+: (
+  <ErrorPage status={status === 404
+? 404
+: 503}
+  />
+)}

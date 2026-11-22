@@ -1,0 +1,25 @@
+---
+import type { Project, ProjectPage } from '../../../shared/api/content'
+import Pagination from '../../../shared/components/Pagination.astro'
+import ProjectGrid from './ProjectGrid.astro'
+
+interface Props {
+  projects: Project[]
+  pager: ProjectPage | null
+  path: string
+}
+const { projects, pager, path } = Astro.props;
+---
+
+<section class="mx-auto w-[calc(100%-2.5rem)] max-w-[1360px] pt-16 pb-14 max-[700px]:w-[calc(100%-1.5rem)]">
+  <p class="mb-5 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">Портфолио</p>
+  <h1 class="max-w-[1100px] font-display text-[32px] font-[750] leading-[.91] tracking-[-.045em] md:text-[52px] xl:text-[76px]">
+    Наши работы
+  </h1>
+  <p class="mt-6 max-w-xl text-sm leading-7">
+    Кухни и шкафы по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость
+    тестовой комплектации.
+  </p>
+</section>
+<ProjectGrid projects={projects} title="Кухни и шкафы" />
+{pager && <Pagination path={path} current={pager.current_page} last={pager.last_page} />}

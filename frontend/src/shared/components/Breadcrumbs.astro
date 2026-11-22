@@ -1,0 +1,23 @@
+---
+interface Props {
+  items: { name: string, path: string }[]
+}
+const { items } = Astro.props;
+---
+
+<div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1360px] pt-5 max-[700px]:w-[calc(100%-1.5rem)]">
+  <nav aria-label="Хлебные крошки" class="flex flex-wrap gap-2 text-[11px] text-muted">
+    {items.map((item, index) => (
+      <span>
+        <a href={item.path} class="hover:text-accent">
+          {item.name}
+        </a>
+        {index < items.length - 1 && (
+          <span class="ml-2" aria-hidden="true">
+            /
+          </span>
+        )}
+      </span>
+    ))}
+  </nav>
+</div>

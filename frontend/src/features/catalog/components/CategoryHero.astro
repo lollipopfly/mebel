@@ -1,0 +1,43 @@
+---
+import type { Page } from '../../../shared/api/content'
+import Icon from '../../../shared/components/Icon.astro'
+import { srcsetFor } from '../../../shared/lib/images'
+
+interface Props {
+  page: Page
+  cover: string
+}
+const { page, cover } = Astro.props;
+---
+
+<section class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1360px] items-end gap-10 pt-12 pb-16 max-[700px]:w-[calc(100%-1.5rem)] lg:grid-cols-[1fr_.9fr]">
+  <div>
+    <p class="mb-5 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">
+      {page.template === 'direction'
+? 'Направление'
+: 'По вашим размерам'}
+    </p>
+    <h1 class="font-display text-4xl font-[750] leading-[.91] tracking-[-.045em] md:text-[56px] xl:text-[80px]">
+      {page.h1}
+    </h1>
+    <p class="mt-7 max-w-xl text-sm leading-7">{page.intro}</p>
+    <a
+      href="#raschet"
+      class="mt-8 inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-accent bg-accent px-5 py-3 text-[.82rem] font-bold text-white transition-colors hover:bg-accent-strong"
+    >
+      Рассчитать по размерам <Icon name="arrow-up-right" />
+    </a>
+  </div>
+  <div class="aspect-[1.15] overflow-hidden rounded-[1.7rem]">
+    <img
+      src={cover}
+      srcset={srcsetFor(cover)}
+      sizes="(max-width: 1023px) 100vw, 50vw"
+      alt={page.h1}
+      width="1200"
+      height="800"
+      fetchpriority="high"
+      class="h-full w-full object-cover"
+    />
+  </div>
+</section>

@@ -40,6 +40,15 @@ for (const path of links) {
 }
 const missing = await fetch(new URL('/unknown-local-audit/', root), { redirect: 'manual' });
 if (missing.status !== 404) errors.push(`unknown URL: HTTP ${missing.status}`);
+for (const [prefix, entries] of [['raboty', projects], ['modeli', models], ['blog', articles]]) {
+  if (!entries.length) continue;
+  const detailPath = `/${prefix}/${entries[0].slug}/`;
+  const extra = await fetch(new URL(`${detailPath}extra/`, root), { redirect: 'manual' });
+  if (extra.status !== 404) errors.push(`extra detail segment ${detailPath}: HTTP ${extra.status}`);
+  const noSlash = await fetch(new URL(detailPath.slice(0, -1), root), { redirect: 'manual' });
+  if (noSlash.status !== 301 || noSlash.headers.get('location') !== detailPath)
+    errors.push(`detail slash redirect ${detailPath} failed`);
+}
 const slash = await fetch(new URL('/kuhni', root), { redirect: 'manual' });
 if (slash.status !== 301 || slash.headers.get('location') !== '/kuhni/') errors.push('slash redirect failed');
 const robots = await fetch(new URL('/robots.txt', root));

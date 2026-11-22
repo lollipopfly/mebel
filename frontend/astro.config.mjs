@@ -1,14 +1,22 @@
-import { defineConfig } from 'astro/config';
-import node from '@astrojs/node';
-import vue from '@astrojs/vue';
-import tailwindcss from '@tailwindcss/vite';
+import node from '@astrojs/node'
+import vue from '@astrojs/vue'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'astro/config'
 
 export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   security: {
-    allowedDomains: [{ hostname: '127.0.0.1', protocol: 'http', port: '4321' }],
+    allowedDomains: [
+      { hostname: '127.0.0.1', protocol: 'http', port: '4321' },
+    ],
   },
-  integrations: [vue()],
-  vite: { plugins: [tailwindcss()] },
-});
+  integrations: [
+    vue(),
+  ],
+  vite: {
+    plugins: [
+      tailwindcss(),
+    ],
+  },
+})

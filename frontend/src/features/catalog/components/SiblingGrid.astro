@@ -1,0 +1,39 @@
+---
+import type { Page } from '../../../shared/api/content'
+import Icon from '../../../shared/components/Icon.astro'
+
+interface Props {
+  siblings: Page[]
+}
+const { siblings } = Astro.props;
+---
+
+{siblings.length > 0 && (
+  <section class="bg-ink py-16 text-paper md:py-24 xl:py-32">
+    <div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1360px] max-[700px]:w-[calc(100%-1.5rem)]">
+      <p class="mb-4 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">
+        Выберите решение
+      </p>
+      <h2 class="mb-10 max-w-[1100px] font-display text-[32px] font-[750] leading-[.91] tracking-[-.045em] md:text-[52px] xl:text-[76px]">
+        По форме и задаче
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {siblings.map((sibling, index) => (
+          <a
+            href={sibling.path}
+            class="group flex min-h-48 flex-col justify-between rounded-2xl bg-white/10 p-6 transition-colors hover:bg-accent"
+          >
+            <span class="text-xs text-stone-400">
+              0{index + 1} / {sibling.template === 'category'
+? 'Категория'
+: 'Направление'}
+            </span>
+            <span class="flex items-end justify-between gap-3 font-display text-3xl font-bold">
+              {sibling.h1.split(' на заказ')[0]} <Icon name="arrow-up-right" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

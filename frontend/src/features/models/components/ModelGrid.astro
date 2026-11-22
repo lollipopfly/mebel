@@ -1,0 +1,60 @@
+---
+import type { FurnitureModel } from '../../../shared/api/content'
+import { srcsetFor } from '../../../shared/lib/images'
+
+interface Props {
+  models: FurnitureModel[]
+}
+const { models } = Astro.props;
+---
+
+{models.length > 0 && (
+  <section class="py-16 md:py-24 xl:py-32">
+    <div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1360px] max-[700px]:w-[calc(100%-1.5rem)]">
+      <p class="mb-4 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">
+        Варианты мебели
+      </p>
+      <h2 class="mb-9 max-w-[1100px] font-display text-[32px] font-[750] leading-[.91] tracking-[-.045em] md:text-[52px] xl:text-[76px]">
+        Модели для обсуждения
+      </h2>
+      <div class="grid gap-7 md:grid-cols-2">
+        {models.map((model) => {
+          const href = `/modeli/${model.slug}/`
+          const image = model.images?.[0]?.src || '/images/kitchen-hero.jpg'
+          return (
+            <article>
+              <a
+                href={href}
+                class="block aspect-[1.5] overflow-hidden rounded-[1.5rem] bg-[#d2c7b6]"
+              >
+                <img
+                  src={image}
+                  srcset={srcsetFor(image)}
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  alt={model.images?.[0]?.alt || model.title}
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+              </a>
+              <div class="mt-5 flex justify-between gap-5">
+                <div>
+                  <h3 class="font-display text-3xl font-bold">
+                    <a href={href}>{model.title}</a>
+                  </h3>
+                  <p class="mt-2 text-sm text-muted">{model.summary}</p>
+                </div>
+                <span class="shrink-0 text-xs font-bold">
+                  {model.price
+? `${model.price.toLocaleString('ru-RU')} ₽`
+: 'По расчёту'}
+                </span>
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    </div>
+  </section>
+)}

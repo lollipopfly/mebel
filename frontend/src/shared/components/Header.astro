@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro'
+import MobileMenu from './MobileMenu.vue'
+
+interface Props {
+  brand: string
+  phone: string
+}
+const { brand, phone } = Astro.props
+const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
+---
+
+<header class="relative z-30 border-b border-ink/10 bg-paper">
+  <div class="mx-auto flex h-[76px] w-[calc(100%-2.5rem)] max-w-[1360px] items-center gap-8 max-[700px]:w-[calc(100%-1.5rem)]">
+    <a
+      href="/"
+      class="shrink-0 font-display text-[2.3rem] font-[750] leading-none tracking-[-.045em]"
+      aria-label={`${brand} — главная`}
+    >
+      {brand}
+      <span class="text-accent">.</span>
+    </a>
+    <nav
+      aria-label="Главное меню"
+      class="ml-auto hidden items-center gap-7 text-[13px] font-semibold lg:flex"
+    >
+      <a href="/kuhni/" class="hover:text-accent">
+        Кухни
+      </a>
+      <a href="/shkafy/" class="hover:text-accent">
+        Шкафы
+      </a>
+      <a href="/raboty/" class="hover:text-accent">
+        Наши работы
+      </a>
+      <a href="/o-nas/" class="hover:text-accent">
+        О фабрике
+      </a>
+      <a href="/kontakty/" class="hover:text-accent">
+        Контакты
+      </a>
+    </nav>
+    <div class="ml-auto hidden text-right md:block lg:ml-4">
+      <span class="block text-[10px] uppercase tracking-widest text-muted">
+        Саратов и вся область
+      </span>
+      <a href={phoneHref} class="text-[22px] font-bold hover:text-accent">
+        {phone}
+      </a>
+    </div>
+    <a
+      href="/#raschet"
+      class="hidden min-h-10 items-center justify-center gap-3 rounded-full border border-accent bg-accent px-4 py-2 text-[.82rem] font-bold text-white transition-colors hover:bg-accent-strong sm:inline-flex"
+    >
+      Рассчитать стоимость <Icon name="arrow-right" size={16} />
+    </a>
+    <MobileMenu client:load phone={phone} />
+  </div>
+</header>

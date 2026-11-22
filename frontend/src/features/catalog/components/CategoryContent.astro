@@ -1,0 +1,37 @@
+---
+import type { Page, ProjectPage, Site } from '../../../shared/api/content'
+import FaqSection from '../../../shared/components/FaqSection.astro'
+import Pagination from '../../../shared/components/Pagination.astro'
+import CategoryHero from './CategoryHero.astro'
+import CategoryMaterials from './CategoryMaterials.astro'
+import OrderSteps from './OrderSteps.astro'
+import SiblingGrid from './SiblingGrid.astro'
+
+interface Props {
+  page: Page
+  path: string
+  cover: string
+  siblings: Page[]
+  pager: ProjectPage | null
+  faqs: Site['faqs']
+  delivery: string
+}
+const { page, path, cover, siblings, pager, faqs, delivery } = Astro.props
+const selectedFaqs = [
+  ...(page.blocks?.question && page.blocks?.answer
+    ? [
+{ question: page.blocks.question, answer: page.blocks.answer },
+]
+    : []),
+  ...faqs.filter(faq => faq.page_path === '/').slice(0, 3),
+];
+---
+
+<CategoryHero page={page} cover={cover} />
+<SiblingGrid siblings={siblings} />
+<slot name="projects" />
+{pager && <Pagination path={path} current={pager.current_page} last={pager.last_page} />}
+<slot name="models" />
+<CategoryMaterials page={page} path={path} />
+<OrderSteps delivery={delivery} />
+<FaqSection faqs={selectedFaqs} />
