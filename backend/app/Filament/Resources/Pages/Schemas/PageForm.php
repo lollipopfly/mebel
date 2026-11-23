@@ -22,18 +22,22 @@ class PageForm
                 TextInput::make('template')->label('Шаблон')
                     ->required()
                     ->default('category'),
-                TextInput::make('title')->label('Заголовок')
+                TextInput::make('title')->label('SEO Title')
+                    ->helperText('Заголовок вкладки браузера и страницы в поиске. Не путайте с H1 на самой странице.')
                     ->required(),
-                TextInput::make('h1')
-                    ->required(),
-                Textarea::make('description')->label('Описание для поиска')
+                Textarea::make('description')->label('SEO Description')
+                    ->helperText('Описание для поисковых систем. Поисковик может использовать его в сниппете.')
                     ->required()
                     ->columnSpanFull(),
+                FileUpload::make('cover')->label('Обложка страницы и превью ссылки')
+                    ->helperText('На главной влияет только на превью ссылки; на внутренних страницах может показываться и в содержимом.')
+                    ->disk('public')->directory('pages')->image()->maxSize(10240),
+                TextInput::make('h1')->label('H1 — заголовок на странице')
+                    ->required(),
                 Textarea::make('intro')->label('Вступление')
                     ->columnSpanFull(),
                 KeyValue::make('blocks')->label('Содержимое блоков')
                     ->columnSpanFull(),
-                FileUpload::make('cover')->label('Обложка')->disk('public')->directory('pages')->image()->maxSize(10240),
                 TextInput::make('sort_order')->label('Порядок')
                     ->required()
                     ->numeric()
