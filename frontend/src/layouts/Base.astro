@@ -1,9 +1,7 @@
 ---
 import type { Site } from '../shared/api/content'
-import bodyCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url'
-import bodyLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
-import displayCyrillic from '@fontsource-variable/roboto-condensed/files/roboto-condensed-cyrillic-wght-normal.woff2?url'
-import displayLatin from '@fontsource-variable/roboto-condensed/files/roboto-condensed-latin-wght-normal.woff2?url'
+import bodyCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url'
+import bodyLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import { ClientRouter } from 'astro:transitions'
 import BackToTop from '../shared/components/BackToTop.vue'
 import Footer from '../shared/components/Footer.astro'
@@ -45,8 +43,6 @@ const analyticsEnabled
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ClientRouter />
-    <link rel="preload" href={displayCyrillic} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyCyrillic} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyLatin} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>

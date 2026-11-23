@@ -4,10 +4,8 @@ import ContactSection from '../../features/leads/components/ContactSection.astro
 import Base from '../../layouts/Base.astro'
 import { api, ApiError } from '../../shared/api/content'
 import Breadcrumbs from '../../shared/components/Breadcrumbs.astro'
-import DetailIntro from '../../shared/components/DetailIntro.astro'
-import DetailSpecs from '../../shared/components/DetailSpecs.astro'
+import DetailPage from '../../shared/components/DetailPage.astro'
 import ErrorPage from '../../shared/components/ErrorPage.astro'
-import Gallery from '../../shared/components/Gallery.vue'
 
 const path = `/raboty/${Astro.params.slug}/`
 
@@ -81,14 +79,7 @@ const schema = crumbs.length
     schema={schema}
   >
     <Breadcrumbs items={crumbs} />
-    <section
-      class="wrap grid gap-12 pt-12 pb-16 lg:grid-cols-[.8fr_1.2fr]"
-      data-project-id={project.id}
-    >
-      <DetailIntro item={project} type="project" />
-      <Gallery client:visible images={project.images || []} />
-    </section>
-    <DetailSpecs item={project} type="project" />
+    <DetailPage item={project} type="project" />
     <ContactSection
       path={path}
       kind={project.kind}

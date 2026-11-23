@@ -5,35 +5,23 @@ import Icon from '../../../shared/components/Icon.astro'
 interface Props {
   siblings: Page[]
 }
-const { siblings } = Astro.props;
+const { siblings } = Astro.props
 ---
 
 {siblings.length > 0 && (
-  <section class="bg-ink py-16 text-paper md:py-24 xl:py-32">
-    <div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1360px] max-[700px]:w-[calc(100%-1.5rem)]">
-      <p class="mb-4 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">
-        Выберите решение
-      </p>
-      <h2 class="mb-10 max-w-[1100px] font-display text-[32px] font-[750] leading-[.91] tracking-[-.045em] md:text-[52px] xl:text-[76px]">
-        По форме и задаче
-      </h2>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {siblings.map((sibling, index) => (
-          <a
-            href={sibling.path}
-            class="group flex min-h-48 flex-col justify-between rounded-2xl bg-white/10 p-6 transition-colors hover:bg-accent"
-          >
-            <span class="text-xs text-stone-400">
-              0{index + 1} / {sibling.template === 'category'
-? 'Категория'
-: 'Направление'}
-            </span>
-            <span class="flex items-end justify-between gap-3 font-display text-3xl font-bold">
-              {sibling.h1.split(' на заказ')[0]} <Icon name="arrow-up-right" />
-            </span>
-          </a>
+  <section class="px-4 pb-12 min-[810px]:px-7 min-[810px]:pb-16 min-[1200px]:px-10 min-[1200px]:pb-[88px]" aria-labelledby="catalog-categories-title">
+    <div class="mx-auto max-w-[1280px]">
+      <h2 id="catalog-categories-title" class="mb-6 font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]">По форме и задаче</h2>
+      <ul class="grid gap-3 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-3">
+        {siblings.map(sibling => (
+          <li>
+            <a href={sibling.path} class="flex h-full min-h-16 items-center justify-between gap-4 rounded-[18px] border border-line bg-surface px-5 py-4 text-lg font-medium hover:border-control-border hover:text-accent">
+              <span class="min-w-0 wrap-break-word">{sibling.h1.split(' на заказ')[0]}</span>
+              <span class="shrink-0 text-accent"><Icon name="arrow-up-right" size={16} /></span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 )}

@@ -1,43 +1,47 @@
 ---
 import type { Site } from '../../../shared/api/content'
+import ActionLink from '../../../shared/components/ActionLink.astro'
 
 interface Props {
   reviews: Site['reviews']
   isDemo: boolean
 }
-
 const { reviews, isDemo } = Astro.props
+const [first, ...others] = reviews.slice(0, 3)
 ---
 
-{reviews.length > 0 && (
-  <section class="border-t border-ink/10 bg-paper py-16 lg:py-20" aria-labelledby="home-testimonials-title">
-    <div class="mx-auto max-w-[1320px] px-4 md:px-8">
-      <p class="text-xs font-bold uppercase tracking-[.14em] text-accent-strong">
-        Отзывы
-      </p>
-      <h2 id="home-testimonials-title" class="mt-3 font-display text-4xl font-bold leading-none md:text-6xl">
-        Что говорят наши клиенты
-      </h2>
-
-      <div class="mt-8 grid gap-5 md:grid-cols-3">
-        {reviews.slice(0, 3).map(review => (
-          <figure class="flex h-full flex-col rounded-[1.5rem] bg-[#e9e4d9] p-6 md:p-8">
-            <svg aria-hidden="true" width="36" height="28" viewBox="0 0 36 28" class="text-accent-strong" fill="currentColor">
-              <path d="M0 28V16.8C0 7.5 5.6 1.4 14.6 0l1.9 4.3c-5 1.6-7.8 4.7-8.2 9h7.2V28H0zm20.5 0V16.8C20.5 7.5 26.1 1.4 35.1 0L37 4.3c-5 1.6-7.8 4.7-8.2 9H36V28H20.5z" transform="scale(0.9)" />
-            </svg>
-            <blockquote class="mt-5 flex-1 text-sm leading-7 text-muted-strong">
-              {review.body}
-            </blockquote>
-            <figcaption class="mt-6 border-t border-ink/20 pt-5">
-              <div class="font-display text-xl font-bold leading-tight">{review.author}</div>
-              <div class="mt-1 text-xs text-muted-strong">
-                {review.subject}{isDemo ? ' · тестовая запись' : ''}
-              </div>
-            </figcaption>
-          </figure>
-        ))}
+{first && (
+  <section class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]" aria-labelledby="home-testimonials-title">
+    <div class="mx-auto max-w-[1280px]">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">Отзывы / После установки</p>
+          <h2 id="home-testimonials-title" class="mt-4 font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]">Слова тех, кто уже заказал</h2>
+        </div>
+        <ActionLink href="/otzyvy/">Смотреть все отзывы</ActionLink>
       </div>
-      <a href="/otzyvy/" class="mt-6 inline-flex text-sm font-bold underline underline-offset-4 hover:text-accent-strong">Все отзывы ↗</a>
+      <div class="grid gap-5 min-[810px]:grid-cols-[1.15fr_.85fr] min-[1200px]:gap-6">
+        <figure class="flex flex-col justify-between rounded-[26px] bg-surface p-6 min-[810px]:min-h-[420px] min-[1200px]:p-10">
+          <span class="font-mono text-xs uppercase tracking-[.06em] text-accent">01 / Отзыв о заказе</span>
+          <blockquote class="my-10 max-w-[28ch] font-display text-[24px] font-[350] leading-[1.28] tracking-[-.03em] min-[810px]:text-[30px] min-[1200px]:text-[34px]">«{first.body}»</blockquote>
+          <figcaption class="flex flex-wrap justify-between gap-2 border-t border-line pt-5 text-sm">
+            <span class="font-medium">{first.author}</span>
+            <span class="text-muted">{first.subject}{isDemo ? ' · тестовая запись' : ''}</span>
+          </figcaption>
+        </figure>
+        <div class="grid gap-5">
+          {others.map((review, index) => (
+            <figure class="flex flex-col justify-between rounded-[18px] bg-surface-soft p-6">
+              <span class="font-mono text-xs text-accent">0{index + 2} / Отзыв о заказе</span>
+              <blockquote class="my-7 text-base leading-7 text-ink">«{review.body}»</blockquote>
+              <figcaption class="flex flex-wrap justify-between gap-2 border-t border-line pt-4 text-sm">
+                <span class="font-medium">{review.author}</span>
+                <span class="text-muted">{review.subject}{isDemo ? ' · тестовая запись' : ''}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 )}

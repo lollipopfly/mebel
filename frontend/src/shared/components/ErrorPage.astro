@@ -1,14 +1,15 @@
 ---
+import ActionLink from './ActionLink.astro'
+import PageHeading from './PageHeading.astro'
 import '../../styles/global.css'
 
 interface Props {
   status: 404 | 503
 }
-
 const { status } = Astro.props
-const title = status === 404
-? 'Страница не найдена'
-: 'Сервис временно недоступен';
+const isMissing = status === 404
+const title = isMissing ? 'Страница не найдена' : 'Сервис временно недоступен'
+const lead = isMissing ? 'Проверьте адрес или вернитесь на главную.' : 'Попробуйте открыть страницу позже.'
 ---
 
 <html lang="ru">
@@ -18,24 +19,14 @@ const title = status === 404
     <title>{title}</title>
     <meta name="robots" content="noindex" />
   </head>
-  <body class="bg-paper font-body text-ink">
-    <main class="grid min-h-screen place-items-center p-6">
-      <div>
-        <p class="font-bold text-accent">{status}</p>
-        <h1 class="mt-3 max-w-[700px] font-display text-[40px] font-bold leading-none md:text-[60px] xl:text-[84px]">
-          {title}
-        </h1>
-        <p class="mt-6">
-          {status === 404
-            ? 'Проверьте адрес или вернитесь на главную.'
-            : 'Попробуйте открыть страницу позже.'}
-        </p>
-        <a
-          class="mt-5 inline-block font-bold text-accent-strong underline underline-offset-4"
-          href="/"
-        >
-          На главную
-        </a>
+  <body>
+    <main class="grid min-h-dvh place-items-center px-4 py-12 min-[810px]:px-7">
+      <div class="w-full max-w-[850px] rounded-[26px] bg-surface px-5 py-12 min-[810px]:px-10 min-[810px]:py-16">
+        <PageHeading title={title} lead={lead} label={String(status)} centered>
+          <div class="mt-7 flex justify-center">
+            <ActionLink href="/" variant="primary">На главную</ActionLink>
+          </div>
+        </PageHeading>
       </div>
     </main>
   </body>
