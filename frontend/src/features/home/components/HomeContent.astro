@@ -2,6 +2,7 @@
 import type { Page, Project, Site } from '../../../shared/api/content'
 import FaqSection from '../../../shared/components/FaqSection.astro'
 import { srcsetFor } from '../../../shared/lib/images'
+import Testimonials from './Testimonials.astro'
 
 interface Props {
   site: Site
@@ -120,8 +121,10 @@ function projectImage(project: Project) {
     </div>
     <figure class="relative overflow-hidden rounded-[1.5rem] bg-[#d8c7b1]">
       <img
-        src="/images/kitchen-hero.jpg"
-        srcset={srcsetFor('/images/kitchen-hero.jpg')}
+        src="https://plus.unsplash.com/premium_photo-1683917067889-c88599491d5c?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        srcset={srcsetFor(
+          'https://plus.unsplash.com/premium_photo-1683917067889-c88599491d5c?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+        )}
         sizes="(min-width: 1024px) 46vw, 100vw"
         alt="Пример кухни по индивидуальным размерам"
         width="1536"
@@ -135,6 +138,8 @@ function projectImage(project: Project) {
     </figure>
   </div>
 </section>
+
+<Testimonials reviews={site.reviews} isDemo={Boolean(brand.demo)} />
 
 <section class="bg-[#e9e4d9] py-16 lg:py-20" aria-labelledby="directions-title">
   <div class="mx-auto max-w-[1320px] px-4 md:px-8">
@@ -433,41 +438,13 @@ function projectImage(project: Project) {
   </div>
 </section>
 
-<section class="bg-paper py-16 lg:py-20" aria-labelledby="trust-title">
-  <div class="mx-auto grid max-w-[1320px] gap-10 px-4 md:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-16">
-    <div>
-      <p class="text-xs font-bold uppercase tracking-[.14em] text-accent-strong">
-        Отзывы о работе
-      </p>
-      <h2
-        id="trust-title"
-        class="mt-3 font-display text-4xl font-bold leading-none md:text-6xl"
-      >
-        Что важно после установки
-      </h2>
-      <div class="mt-5 divide-y divide-ink/20 border-t border-ink/20">
-        {site.reviews.slice(0, 3).map(review => (
-          <blockquote class="py-4">
-            <p class="text-sm leading-6">«{review.body}»</p>
-            <footer class="mt-2 text-xs text-muted-strong">
-              {review.author} · {review.subject}
-              {brand.demo ? ' · тестовая запись' : ''}
-            </footer>
-          </blockquote>
-        ))}
-      </div>
-      <a
-        href="/otzyvy/"
-        class="mt-4 inline-flex text-sm font-bold underline underline-offset-4"
-      >
-        Все отзывы ↗
-      </a>
-    </div>
-    <aside class="rounded-[1.5rem] bg-[#d9dfd4] p-7 md:p-9">
+<section class="bg-paper py-16 lg:py-20" aria-labelledby="region-title">
+  <div class="mx-auto max-w-[1320px] px-4 md:px-8">
+    <div class="rounded-[1.5rem] bg-[#d9dfd4] p-7 md:p-9">
       <p class="text-xs font-bold uppercase tracking-[.14em] text-accent-strong">
         География работы
       </p>
-      <h2 class="mt-3 font-display text-4xl font-bold leading-none md:text-5xl">
+      <h2 id="region-title" class="mt-3 font-display text-4xl font-bold leading-none md:text-5xl">
         {String(home.region_title || '')}
       </h2>
       <p class="mt-5 text-sm leading-7">{String(home.region_body_1 || '')}</p>
@@ -478,7 +455,7 @@ function projectImage(project: Project) {
       >
         Как согласуем выезд и доставку ↗
       </a>
-    </aside>
+    </div>
   </div>
 </section>
 

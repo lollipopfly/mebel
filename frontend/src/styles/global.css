@@ -57,12 +57,6 @@ select {
 .page-title {
   font-size: 36px;
 }
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.68rem;
-  font-weight: 800;
-}
 .pill {
   display: inline-flex;
   gap: 0.8rem;

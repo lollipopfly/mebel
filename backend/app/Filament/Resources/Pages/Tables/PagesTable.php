@@ -24,8 +24,10 @@ class PagesTable
                 TextColumn::make('template')
                     ->searchable(),
                 TextColumn::make('title')
+                    ->label('SEO Title')
                     ->searchable(),
                 TextColumn::make('h1')
+                    ->label('H1 на странице')
                     ->searchable(),
                 TextColumn::make('cover')
                     ->searchable(),

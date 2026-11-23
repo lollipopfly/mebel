@@ -1,0 +1,43 @@
+---
+import type { Site } from '../../../shared/api/content'
+
+interface Props {
+  reviews: Site['reviews']
+  isDemo: boolean
+}
+
+const { reviews, isDemo } = Astro.props
+---
+
+{reviews.length > 0 && (
+  <section class="border-t border-ink/10 bg-paper py-16 lg:py-20" aria-labelledby="home-testimonials-title">
+    <div class="mx-auto max-w-[1320px] px-4 md:px-8">
+      <p class="text-xs font-bold uppercase tracking-[.14em] text-accent-strong">
+        Отзывы
+      </p>
+      <h2 id="home-testimonials-title" class="mt-3 font-display text-4xl font-bold leading-none md:text-6xl">
+        Что говорят наши клиенты
+      </h2>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {reviews.slice(0, 3).map(review => (
+          <figure class="flex h-full flex-col rounded-[1.5rem] bg-[#e9e4d9] p-6 md:p-8">
+            <svg aria-hidden="true" width="36" height="28" viewBox="0 0 36 28" class="text-accent-strong" fill="currentColor">
+              <path d="M0 28V16.8C0 7.5 5.6 1.4 14.6 0l1.9 4.3c-5 1.6-7.8 4.7-8.2 9h7.2V28H0zm20.5 0V16.8C20.5 7.5 26.1 1.4 35.1 0L37 4.3c-5 1.6-7.8 4.7-8.2 9H36V28H20.5z" transform="scale(0.9)" />
+            </svg>
+            <blockquote class="mt-5 flex-1 text-sm leading-7 text-muted-strong">
+              {review.body}
+            </blockquote>
+            <figcaption class="mt-6 border-t border-ink/20 pt-5">
+              <div class="font-display text-xl font-bold leading-tight">{review.author}</div>
+              <div class="mt-1 text-xs text-muted-strong">
+                {review.subject}{isDemo ? ' · тестовая запись' : ''}
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <a href="/otzyvy/" class="mt-6 inline-flex text-sm font-bold underline underline-offset-4 hover:text-accent-strong">Все отзывы ↗</a>
+    </div>
+  </section>
+)}
