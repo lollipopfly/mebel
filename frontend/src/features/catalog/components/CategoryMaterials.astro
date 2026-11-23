@@ -5,31 +5,28 @@ interface Props {
   page: Page
   path: string
 }
-const { page, path } = Astro.props;
+const { page, path } = Astro.props
 ---
 
-<section class="py-16 md:py-24 xl:py-32">
-  <div class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1360px] gap-16 max-[700px]:w-[calc(100%-1.5rem)] lg:grid-cols-2">
+<section class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]" aria-labelledby="catalog-materials-title">
+  <div class="mx-auto grid max-w-[1280px] gap-7 rounded-[26px] bg-surface p-5 min-[810px]:p-7 min-[1200px]:grid-cols-[.85fr_1.15fr] min-[1200px]:gap-16 min-[1200px]:p-10">
     <div>
-      <p class="mb-4 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">
-        Материалы и наполнение
-      </p>
-      <h2 class="max-w-[1100px] font-display text-[32px] font-[750] leading-[.91] tracking-[-.045em] md:text-[52px] xl:text-[76px]">
+      <p class="mb-4 font-mono text-xs tracking-[.06em] text-accent uppercase">Материалы и наполнение</p>
+      <h2 id="catalog-materials-title" class="font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] wrap-break-word min-[810px]:text-[40px] min-[1200px]:text-[48px]">
         {page.blocks?.title || 'Решение для вашего помещения'}
       </h2>
     </div>
-    <div class="text-sm leading-8">
+    <div class="max-w-[65ch] space-y-4 text-base leading-7 text-muted">
       <p>{page.blocks?.body || page.intro}</p>
-      <p class="mt-5">
+      <p>
         {path.startsWith('/kuhni')
           ? 'Сравним материалы фасадов, столешницу, фурнитуру и внутреннее наполнение. Каждую позицию покажем в расчёте.'
           : 'Сравним материалы корпуса и фасадов, тип дверей и наполнение. Каждую позицию покажем в расчёте.'}
       </p>
-      <h3 class="mt-9 font-display text-3xl font-bold">Как складывается цена</h3>
-      <p class="mt-3">
-        На стоимость влияют размеры, материалы, механизмы и состав работ. Цены в карточках относятся
-        к показанным тестовым комплектациям на указанную дату; ваш проект рассчитаем отдельно.
-      </p>
+      <div class="mt-6 border-t border-line pt-5">
+        <h3 class="mb-2 text-xl font-medium text-ink">Как складывается цена</h3>
+        <p>На стоимость влияют размеры, материалы, механизмы и состав работ. Стоимость вашего проекта зависит от выбранной комплектации.</p>
+      </div>
     </div>
   </div>
 </section>

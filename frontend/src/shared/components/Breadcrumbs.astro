@@ -2,22 +2,22 @@
 interface Props {
   items: { name: string, path: string }[]
 }
-const { items } = Astro.props;
+const { items } = Astro.props
 ---
 
-<div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1360px] pt-5 max-[700px]:w-[calc(100%-1.5rem)]">
-  <nav aria-label="Хлебные крошки" class="flex flex-wrap gap-2 text-[11px] text-muted">
-    {items.map((item, index) => (
-      <span>
-        <a href={item.path} class="hover:text-accent">
-          {item.name}
-        </a>
-        {index < items.length - 1 && (
-          <span class="ml-2" aria-hidden="true">
-            /
-          </span>
+<nav aria-label="Хлебные крошки" class="px-4 pt-4 min-[810px]:px-7 min-[1200px]:px-10">
+  <ol class="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-5 text-muted">
+    {items.map(({ name, path }, index) => (
+      <li class="flex min-w-0 items-center gap-2 wrap-break-word">
+        {index > 0 && <span aria-hidden="true">/</span>}
+        {path === Astro.url.pathname
+? (
+          <span aria-current="page" class="min-w-0 text-ink">{name}</span>
+        )
+: (
+          <a href={path} class="min-w-0 hover:text-accent hover:underline hover:underline-offset-4">{name}</a>
         )}
-      </span>
+      </li>
     ))}
-  </nav>
-</div>
+  </ol>
+</nav>

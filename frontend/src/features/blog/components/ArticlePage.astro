@@ -1,11 +1,14 @@
 ---
 import type { Article } from '../../../shared/api/content'
+import ActionLink from '../../../shared/components/ActionLink.astro'
+import PageHeading from '../../../shared/components/PageHeading.astro'
 import { srcsetFor } from '../../../shared/lib/images'
 
 interface Props {
   article: Article
 }
 const { article } = Astro.props
+const date = article.published_at?.slice(0, 10)
 
 function relatedLabel(link: string) {
   return link.startsWith('/kuhni')
@@ -16,39 +19,38 @@ function relatedLabel(link: string) {
 }
 ---
 
-<article class="mx-auto w-[calc(100%-2.5rem)] max-w-[900px] pt-16 pb-24 max-[700px]:w-[calc(100%-1.5rem)]">
-  <p class="mb-5 text-[.68rem] font-extrabold uppercase tracking-[.18em] text-accent">
-    Полезные материалы
-  </p>
-  <h1 class="font-display text-4xl font-[750] leading-[.91] tracking-[-.045em] md:text-[56px] xl:text-[80px]">
-    {article.title}
-  </h1>
-  <p class="mt-7 text-lg leading-8 text-muted">{article.summary}</p>
-  <p class="mt-5 text-xs text-muted">
-    {article.author} · {article.published_at?.slice(0, 10)}
-  </p>
-  <img
-    src={article.cover || '/images/kitchen-hero.jpg'}
-    srcset={srcsetFor(article.cover || '/images/kitchen-hero.jpg')}
-    sizes="(max-width: 767px) 100vw, 900px"
-    alt={article.title}
-    width="1200"
-    height="800"
-    loading="lazy"
-    class="mt-10 aspect-[1.6] w-full rounded-[1.6rem] object-cover"
-  />
-  <div
-    class="mt-12 text-sm [&_p]:my-[1.15rem] [&_p]:leading-[1.75] [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-[28px] [&_h2]:font-bold [&_h2]:leading-none [&_h2]:tracking-[-.035em] md:[&_h2]:text-4xl xl:[&_h2]:text-[44px]"
-    set:html={article.body}
-  />
-  <nav aria-label="Связанные разделы" class="mt-12 flex flex-wrap gap-3">
-    {(article.related_paths || []).map(link => (
-      <a
-        href={link}
-        class="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-ink bg-transparent px-5 py-3 text-[.82rem] font-bold text-ink transition-colors hover:bg-ink hover:text-white"
-      >
-        {relatedLabel(link)}
-      </a>
-    ))}
-  </nav>
+<article class="px-4 pt-8 pb-12 min-[810px]:px-7 min-[810px]:pt-12 min-[810px]:pb-16 min-[1200px]:px-10 min-[1200px]:pb-[88px]">
+  <header class="mx-auto max-w-[900px]">
+    <PageHeading title={article.title} lead={article.summary} centered>
+      {(article.author || date) && (
+        <p class="mt-5 flex flex-wrap justify-center gap-x-3 text-sm leading-5 text-muted">
+          {article.author && <span>{article.author}</span>}
+          {date && <time datetime={date}>{date.split('-').reverse().join('.')}</time>}
+        </p>
+      )}
+    </PageHeading>
+  </header>
+  {article.cover && (
+    <img
+      src={article.cover}
+      srcset={srcsetFor(article.cover)}
+      sizes="(min-width: 1080px) 1024px, 100vw"
+      alt={article.title}
+      width="1200"
+      height="675"
+      fetchpriority="high"
+      class="mx-auto mt-8 aspect-video w-full max-w-[1024px] rounded-[18px] bg-surface-soft object-cover min-[810px]:mt-10 min-[810px]:rounded-[26px]"
+    />
+  )}
+  <div class="mx-auto mt-8 max-w-[68ch] min-[810px]:mt-12">
+    <div
+      class="text-base leading-7 wrap-break-word [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-9 [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-[32px] [&_h2]:leading-[1.12] [&_h2]:font-[350] [&_h2]:tracking-[-.035em] min-[810px]:[&_h2]:text-[40px] [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-xl [&_h3]:font-medium [&_img]:my-5 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl [&_li]:my-2 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:ps-6 [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:ps-6"
+      set:html={article.body}
+    />
+    {Boolean(article.related_paths?.length) && (
+      <nav aria-label="Связанные разделы" class="mt-8 flex flex-wrap gap-3 border-t border-line pt-6">
+        {article.related_paths?.map(link => <ActionLink href={link}>{relatedLabel(link)}</ActionLink>)}
+      </nav>
+    )}
+  </div>
 </article>

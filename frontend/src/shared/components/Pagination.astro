@@ -29,7 +29,7 @@ function href(page: number) {
 {last > 1 && (
   <nav
     aria-label="Страницы каталога"
-    class="mx-auto flex w-[calc(100%-2.5rem)] max-w-[1360px] flex-wrap justify-center gap-2 py-10 max-[700px]:w-[calc(100%-1.5rem)]"
+    class="mx-auto flex max-w-[1280px] flex-wrap justify-center gap-2 px-4 pb-10 min-[810px]:px-7"
   >
     {visible.map((page, index) => (
       <>
@@ -44,8 +44,8 @@ function href(page: number) {
 ? 'page'
 : undefined}
           class:list={[
-            'grid size-11 place-items-center rounded-full border border-ink/20 text-sm font-bold',
-            { 'bg-ink text-paper': page === current },
+            'grid size-11 place-items-center rounded-full border text-sm font-semibold tabular-nums',
+            page === current ? 'border-accent bg-accent text-on-dark' : 'border-control-border bg-surface hover:border-accent hover:text-accent',
           ]}
         >
           {page}

@@ -1,23 +1,37 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/roboto-condensed/index.css';
-@import '@fontsource-variable/manrope/index.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';
 
 @theme {
-  --color-paper: #f2efe7;
-  --color-ink: #171b19;
-  --color-accent: #da5a2c;
-  --color-accent-strong: #a43d19;
-  --color-muted: #6c716c;
-  --color-muted-strong: #4d514b;
-  --font-display: 'Roboto Condensed Variable', sans-serif;
-  --font-body: 'Manrope Variable', sans-serif;
+  --color-canvas: #f3f0e9;
+  --color-surface: #fcfaf5;
+  --color-surface-soft: #ede7dd;
+  --color-ink: #24221e;
+  --color-muted: #625c52;
+  --color-line: #d9d0c4;
+  --color-control-border: #8b8071;
+  --color-accent: #a84426;
+  --color-accent-hover: #87341d;
+  --color-dark: #2f2c26;
+  --color-on-dark: #fcfaf5;
+  --color-on-dark-muted: #d4cabc;
+  --color-error: #a02e25;
+  --color-success: #35603e;
+  --color-paper: #f3f0e9;
+  --color-accent-strong: #a84426;
+  --color-muted-strong: #625c52;
+  --font-display: 'Inter Variable', sans-serif;
+  --font-body: 'Inter Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ease-gratto-quick: cubic-bezier(.2,.7,.2,1);
+  --ease-gratto-reveal: cubic-bezier(.22,1,.36,1);
 }
 html {
   scroll-behavior: smooth;
 }
 body {
   margin: 0;
-  background: var(--color-paper);
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-body);
 }
@@ -25,8 +39,8 @@ body {
   box-sizing: border-box;
 }
 ::selection {
-  background: #e6a17c;
-  color: #171b19;
+  background: #d8ac95;
+  color: var(--color-ink);
 }
 a,
 button,
@@ -36,8 +50,8 @@ select {
   -webkit-tap-highlight-color: transparent;
 }
 :focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 4px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 .wrap {
   width: min(100% - 2.5rem, 1360px);
@@ -45,10 +59,9 @@ select {
 }
 .display {
   font-family: var(--font-display);
-  font-stretch: condensed;
-  letter-spacing: -0.045em;
-  line-height: 0.91;
-  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  font-weight: 350;
 }
 .hero-title {
   font-size: 32px;

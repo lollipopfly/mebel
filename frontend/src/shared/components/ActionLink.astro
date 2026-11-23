@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href' | 'class'> {
+  href: string
+  variant?: 'primary' | 'secondary' | 'inverse'
+  className?: string
+}
+
+const { href, variant = 'secondary', className = '', ...attributes } = Astro.props
+const base = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border px-5 py-2.5 text-center text-sm font-semibold leading-5 transition-[background-color,border-color,color,transform] duration-[170ms] ease-gratto-quick motion-safe:active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-3 motion-reduce:transition-none'
+const variants = {
+  primary: 'border-accent bg-accent text-on-dark [@media(hover:hover)]:hover:border-accent-hover [@media(hover:hover)]:hover:bg-accent-hover active:bg-accent-hover',
+  secondary: 'border-control-border bg-surface text-ink [@media(hover:hover)]:hover:border-accent [@media(hover:hover)]:hover:bg-surface-soft active:bg-surface-soft',
+  inverse: 'border-on-dark bg-on-dark text-dark [@media(hover:hover)]:hover:border-on-dark-muted [@media(hover:hover)]:hover:bg-on-dark-muted active:bg-on-dark-muted',
+}
+const dot = variant === 'primary' ? 'bg-on-dark' : 'bg-accent'
+---
+
+<a {...attributes} href={href} class:list={[base, variants[variant], className]}>
+  <span aria-hidden="true" class:list={['size-1.5 shrink-0 rounded-full', dot]}></span>
+  <span><slot /></span>
+</a>

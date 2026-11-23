@@ -12,10 +12,10 @@ interface Props {
 const { path, kind, projectId, phone, hours } = Astro.props;
 ---
 
-<section class="section bg-[#d9dfd4]" id="raschet">
-  <div class="wrap grid lg:grid-cols-[.85fr_1.15fr] gap-14 lg:gap-24">
+<section class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]" id="raschet">
+  <div class="mx-auto grid max-w-[1280px] gap-8 rounded-[26px] bg-dark p-5 text-on-dark min-[810px]:p-7 min-[1200px]:grid-cols-[.85fr_1.15fr] min-[1200px]:gap-16 min-[1200px]:p-10">
     <ContactInfo phone={phone} hours={hours} />
-    <div class="bg-paper rounded-[2rem] p-6 md:p-10">
+    <div class="rounded-[18px] bg-surface p-5 text-ink min-[810px]:p-8">
       <LeadForm client:load sourcePath={path} kind={kind} projectId={projectId} />
     </div>
   </div>

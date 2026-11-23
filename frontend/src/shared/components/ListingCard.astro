@@ -1,0 +1,40 @@
+---
+import { srcsetFor } from '../lib/images'
+import Icon from './Icon.astro'
+
+interface Props {
+  href: string
+  title: string
+  image: string
+  alt?: string
+  sizes: string
+  wide?: boolean
+  article?: boolean
+  priority?: boolean
+}
+const { href, title, image, alt = '', sizes, wide = false, article = false, priority = false } = Astro.props
+const Heading = article ? 'h2' : 'h3'
+---
+
+<article class:list={['min-w-0 self-start', wide && 'min-[810px]:col-span-2']}>
+  <a href={href} class="group block overflow-hidden rounded-[18px] border border-line bg-surface hover:border-control-border focus-visible:outline-offset-3">
+    <img
+      src={image}
+      srcset={srcsetFor(image)}
+      sizes={sizes}
+      alt={alt}
+      width={1200}
+      height={article ? 675 : 900}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      class:list={['w-full bg-surface-soft object-cover', article ? 'aspect-video' : 'aspect-[4/3]']}
+    />
+    <div class="p-5 min-[1200px]:p-6">
+      <div class="flex items-start justify-between gap-3">
+        <Heading class="text-lg font-medium leading-tight tracking-[-.015em] wrap-break-word group-hover:text-accent min-[810px]:text-xl">{title}</Heading>
+        <span class="grid size-8 shrink-0 place-items-center rounded-full border border-line text-accent" aria-hidden="true"><Icon name="arrow-up-right" size={16} /></span>
+      </div>
+      <slot />
+    </div>
+  </a>
+</article>
