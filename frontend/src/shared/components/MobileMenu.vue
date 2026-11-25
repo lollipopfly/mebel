@@ -1,19 +1,3 @@
-<script setup lang="ts">
-import { nextTick, ref } from 'vue'
-import Icon from './Icon.vue'
-
-defineProps<{ phone: string }>()
-const open = ref(false)
-const trigger = ref<HTMLButtonElement | null>(null)
-const phoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
-
-async function closeMenu() {
-  open.value = false
-  await nextTick()
-  trigger.value?.focus()
-}
-</script>
-
 <template>
   <div class="ml-auto min-[1200px]:hidden" @keydown.esc="closeMenu">
     <button
@@ -51,3 +35,19 @@ async function closeMenu() {
     </Transition>
   </div>
 </template>
+
+<script setup lang="ts">
+import { nextTick, ref } from 'vue'
+import Icon from './Icon.vue'
+
+defineProps<{ phone: string }>()
+const open = ref(false)
+const trigger = ref<HTMLButtonElement | null>(null)
+const phoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
+
+async function closeMenu() {
+  open.value = false
+  await nextTick()
+  trigger.value?.focus()
+}
+</script>

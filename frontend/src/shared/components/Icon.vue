@@ -1,10 +1,3 @@
-<script setup lang="ts">
-withDefaults(defineProps<{
-  name: 'arrow-up-right' | 'arrow-right' | 'arrow-left' | 'menu' | 'close' | 'phone' | 'upload' | 'ruler'
-  size?: number
-}>(), { size: 18 })
-</script>
-
 <template>
   <svg :width="size" :height="size" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <path v-if="name === 'arrow-up-right'" d="M5 19 19 5M8 5h11v11" />
@@ -17,3 +10,10 @@ withDefaults(defineProps<{
     <path v-else d="M4 7h16v10H4zM8 7v3m4-3v2m4-2v3" />
   </svg>
 </template>
+
+<script setup lang="ts">
+withDefaults(defineProps<{
+  name: 'arrow-up-right' | 'arrow-right' | 'arrow-left' | 'menu' | 'close' | 'phone' | 'upload' | 'ruler'
+  size?: number
+}>(), { size: 18 })
+</script>

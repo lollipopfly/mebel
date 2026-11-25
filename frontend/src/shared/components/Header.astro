@@ -8,8 +8,8 @@ const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
 const path = Astro.url.pathname
 const links = [['/kuhni/', 'Кухни'], ['/shkafy/', 'Шкафы'], ['/raboty/', 'Наши работы'], ['/o-nas/', 'О фабрике'], ['/kontakty/', 'Контакты']]
 ---
-<header class="relative z-30 border-b border-line bg-canvas">
-  <div class="mx-auto flex h-[60px] max-w-[1360px] items-center gap-5 px-4 min-[810px]:h-16 min-[810px]:px-7 min-[1200px]:h-[72px] min-[1200px]:px-10">
+<header class="fixed inset-x-0 top-0 z-30 h-[60px] border-b border-line bg-canvas min-[810px]:h-16 min-[1200px]:h-[72px]">
+  <div class="mx-auto flex h-full max-w-[1360px] items-center gap-5 px-4 min-[810px]:px-7 min-[1200px]:px-10">
     <a href="/" class="shrink-0 text-[26px] font-semibold leading-none tracking-[-.06em] text-ink min-[810px]:text-[30px]" aria-label={`${brand} — главная`}>{brand}<span class="text-accent">.</span></a>
     <nav aria-label="Главное меню" class="ml-auto hidden items-center gap-6 text-sm font-medium min-[1200px]:flex">
       {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined} class:list={['border-b-2 py-2 transition-colors hover:text-accent', path === href ? 'border-accent text-accent' : 'border-transparent text-ink']}>{label}</a>)}

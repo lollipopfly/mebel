@@ -1,0 +1,88 @@
+---
+import ActionLink from '../../../shared/components/ActionLink.astro'
+
+interface Props {
+  home: Record<string, unknown>
+  terms: Record<string, unknown>
+}
+
+const { home, terms } = Astro.props
+const steps = [
+  'Обращение и предварительный расчёт',
+  'Замер помещения',
+  'Проект и комплектация',
+  'Договор и оплата',
+  'Изготовление',
+  'Доставка и установка',
+]
+const conditions = [
+  ['Замер', terms.measurement],
+  ['Срок изготовления', terms.lead_time],
+  ['Оплата', terms.payment],
+  ['Гарантия', terms.warranty],
+];
+---
+
+<section
+  class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]"
+  aria-labelledby="process-title"
+>
+  <div data-reveal class="mx-auto max-w-[1280px]">
+    <div class="grid gap-5 min-[1200px]:grid-cols-[.8fr_1.2fr] min-[1200px]:gap-16">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">
+          05 / От обращения до установки
+        </p>
+        <h2
+          id="process-title"
+          class="mt-4 max-w-[16ch] font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]"
+        >
+          Понятный путь к готовой мебели
+        </h2>
+      </div>
+      <div>
+        <p class="max-w-[52ch] text-base leading-7 text-muted">
+          {String(home.about_body || '')}
+        </p>
+        <ActionLink href="/o-nas/" className="mt-5">
+          Как мы работаем
+        </ActionLink>
+      </div>
+    </div>
+    <ol class="mt-10 grid border-t border-line min-[810px]:grid-cols-2 min-[1200px]:grid-cols-3">
+      {steps.map((step, index) => (
+        <li class="flex min-h-28 gap-5 border-b border-line py-5 min-[810px]:pr-8">
+          <span class="font-mono text-xs text-accent">0{index + 1}</span>
+          <span class="max-w-[19ch] text-lg font-medium leading-6 tracking-[-.02em]">
+            {step}
+          </span>
+        </li>
+      ))}
+    </ol>
+    <div class="mt-10 grid gap-6 rounded-[26px] bg-surface-soft p-5 min-[810px]:grid-cols-2 min-[810px]:p-7 min-[1200px]:grid-cols-4 min-[1200px]:p-10">
+      {conditions.map(([label, value]) => (
+        <div>
+          <h3 class="border-b border-line pb-3 text-base font-medium">
+            {label}
+          </h3>
+          <p class="mt-3 text-sm leading-6 text-muted">{String(value || '')}</p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2 text-sm leading-6 text-muted">
+      <p>{String(terms.delivery || '')}</p>
+      <a
+        href="/zamer/"
+        class="font-semibold underline underline-offset-4 hover:text-accent"
+      >
+        Замер
+      </a>
+      <a
+        href="/dostavka-i-sborka/"
+        class="font-semibold underline underline-offset-4 hover:text-accent"
+      >
+        Доставка и сборка
+      </a>
+    </div>
+  </div>
+</section>

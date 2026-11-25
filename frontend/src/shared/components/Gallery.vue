@@ -1,38 +1,3 @@
-<script setup lang="ts">
-import KeenSlider from 'keen-slider'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { srcsetFor } from '../lib/images'
-import Icon from './Icon.vue'
-import 'keen-slider/keen-slider.min.css'
-
-const props = defineProps<{ images: { src: string, alt: string, caption?: string }[] }>()
-const slider = ref<HTMLElement | null>(null)
-const current = ref(0)
-const ready = ref(false)
-let instance: ReturnType<typeof KeenSlider> | undefined
-
-onMounted(() => {
-  if (slider.value && props.images.length > 1) {
-    instance = new KeenSlider(slider.value, {
-      slideChanged(s) { current.value = s.track.details.rel },
-    })
-
-    ready.value = true
-  }
-})
-
-onBeforeUnmount(() => instance?.destroy())
-
-function select(index: number) {
-  if (!instance || index < 0 || index >= props.images.length)
-    return
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  instance.moveToIdx(index, false, reduceMotion ? { duration: 0 } : undefined)
-}
-</script>
-
 <template>
   <div v-if="images.length" class="min-w-0" role="group" aria-label="Галерея">
     <div ref="slider" class="keen-slider overflow-hidden rounded-[18px] bg-surface-soft">
@@ -84,3 +49,38 @@ function select(index: number) {
     Фото пока нет.
   </p>
 </template>
+
+<script setup lang="ts">
+import KeenSlider from 'keen-slider'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { srcsetFor } from '../lib/images'
+import Icon from './Icon.vue'
+import 'keen-slider/keen-slider.min.css'
+
+const props = defineProps<{ images: { src: string, alt: string, caption?: string }[] }>()
+const slider = ref<HTMLElement | null>(null)
+const current = ref(0)
+const ready = ref(false)
+let instance: ReturnType<typeof KeenSlider> | undefined
+
+onMounted(() => {
+  if (slider.value && props.images.length > 1) {
+    instance = new KeenSlider(slider.value, {
+      slideChanged(s) { current.value = s.track.details.rel },
+    })
+
+    ready.value = true
+  }
+})
+
+onBeforeUnmount(() => instance?.destroy())
+
+function select(index: number) {
+  if (!instance || index < 0 || index >= props.images.length)
+    return
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  instance.moveToIdx(index, false, reduceMotion ? { duration: 0 } : undefined)
+}
+</script>
