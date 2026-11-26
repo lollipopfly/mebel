@@ -1,8 +1,4 @@
 ---
-interface Props {
-  delivery: string
-}
-const { delivery } = Astro.props
 const steps = [
   'Расскажите о задаче и пришлите примерные размеры',
   'Обсудим предварительную комплектацию и стоимость',
@@ -27,7 +23,6 @@ const steps = [
           </li>
         ))}
       </ol>
-      {delivery && <p class="mt-5 text-sm leading-6 text-muted">{delivery}</p>}
     </div>
   </div>
 </section>

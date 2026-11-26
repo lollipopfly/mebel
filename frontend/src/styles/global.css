@@ -10,21 +10,25 @@
   --color-muted: #625c52;
   --color-line: #d9d0c4;
   --color-control-border: #8b8071;
-  --color-accent: #a84426;
-  --color-accent-hover: #87341d;
+  --color-brand: #f26a1b;
+  --color-brand-hover: #973a06;
+  --color-accent: #b5480a;
   --color-dark: #2f2c26;
   --color-on-dark: #fcfaf5;
   --color-on-dark-muted: #d4cabc;
   --color-error: #a02e25;
   --color-success: #35603e;
-  --color-paper: #f3f0e9;
-  --color-accent-strong: #a84426;
-  --color-muted-strong: #625c52;
+  --color-star: #c58a24;
   --font-display: 'Inter Variable', sans-serif;
   --font-body: 'Inter Variable', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --ease-gratto-quick: cubic-bezier(.2,.7,.2,1);
   --ease-gratto-reveal: cubic-bezier(.22,1,.36,1);
+}
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 }
 html {
   scroll-behavior: smooth;

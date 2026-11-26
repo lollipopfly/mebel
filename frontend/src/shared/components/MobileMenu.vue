@@ -28,7 +28,9 @@
       >
         <a class="flex min-h-11 items-center border-b border-line" href="/kuhni/">Кухни</a><a class="flex min-h-11 items-center border-b border-line" href="/shkafy/">Шкафы</a><a class="flex min-h-11 items-center border-b border-line" href="/raboty/">Наши работы</a>
         <a class="flex min-h-11 items-center border-b border-line" href="/o-nas/">О фабрике</a><a class="flex min-h-11 items-center border-b border-line" href="/kontakty/">Контакты</a>
-        <a href="/#raschet" class="mt-3 flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-accent bg-accent px-5 text-sm font-semibold text-on-dark transition-[background-color,transform] duration-[170ms] ease-gratto-quick motion-safe:active:translate-y-px [@media(hover:hover)]:hover:bg-accent-hover"><span aria-hidden="true" class="size-1.5 rounded-full bg-on-dark" />Рассчитать стоимость</a>
+        <Button href="/#raschet" styling="primary" size="md" class-name="mt-3 w-full">
+          Рассчитать стоимость
+        </Button>
         <span class="mt-3 text-sm text-muted"><a :href="phoneHref(phone)" class="font-semibold text-ink">{{ phone }}</a> · Саратов и
           область</span>
       </nav>
@@ -38,6 +40,7 @@
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
+import Button from './Button.vue'
 import Icon from './Icon.vue'
 
 defineProps<{ phone: string }>()

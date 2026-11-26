@@ -17,8 +17,13 @@ class ReviewsTable
             ->columns([
                 TextColumn::make('author')
                     ->searchable(),
+                TextColumn::make('city')
+                    ->searchable(),
                 TextColumn::make('subject')
                     ->searchable(),
+                TextColumn::make('rating')
+                    ->badge()
+                    ->sortable(),
                 TextColumn::make('project_id')
                     ->numeric()
                     ->sortable(),

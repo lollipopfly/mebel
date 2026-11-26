@@ -33,6 +33,13 @@ class PublicContentController extends Controller
         return $data;
     }
 
+    private function reviewData(Review $review): array
+    {
+        $data = $review->toArray();
+        $data['avatar'] = $this->mediaUrl($data['avatar']);
+        return $data;
+    }
+
     private function cached(string $key, callable $callback): JsonResponse
     {
         $version = Cache::get('public:version', '0');
@@ -64,7 +71,7 @@ class PublicContentController extends Controller
         abort_if(app()->isProduction() && Setting::query()->where('is_demo',true)->exists(), 503, 'Демонстрационные настройки не заменены');
         return $this->cached('site', fn () => [
             'settings'=>Setting::query()->pluck('value','key'),
-            'reviews'=>Review::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['id','author','subject','body','project_id','is_demo']),
+            'reviews'=>Review::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['id','author','city','avatar','rating','subject','body','project_id','is_demo'])->map(fn ($review) => $this->reviewData($review)),
             'faqs'=>Faq::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['page_path','question','answer']),
         ]);
     }

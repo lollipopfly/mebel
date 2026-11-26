@@ -7,11 +7,11 @@
     </p>
   </div>
   <form v-else class="grid gap-5" enctype="multipart/form-data" @submit.prevent="submit" @focusin="onFocus">
-    <div class="grid sm:grid-cols-2 gap-5">
+    <div class="grid gap-5 min-[810px]:grid-cols-2">
       <label class="grid gap-2 text-sm font-medium">Телефон для связи <span class="text-accent">*</span><input v-model="contact" required type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="h-14 rounded-xl border border-control-border bg-surface px-4 focus:border-accent"></label>
       <label class="grid gap-2 text-sm font-medium">Что рассчитываем<select v-model="kind" class="h-14 rounded-xl border border-control-border bg-surface px-4 focus:border-accent"><option value="consultation">Нужна консультация</option><option value="kitchen">Кухня</option><option value="wardrobe">Шкаф</option></select></label>
     </div>
-    <div class="grid sm:grid-cols-2 gap-5">
+    <div class="grid gap-5 min-[810px]:grid-cols-2">
       <label class="grid gap-2 text-sm font-medium">Населённый пункт<input v-model="locality" type="text" autocomplete="address-level2" placeholder="Город, село или деревня" class="h-14 rounded-xl border border-control-border bg-surface px-4 focus:border-accent"></label>
       <label class="grid gap-2 text-sm font-medium">Район области <span class="font-normal text-muted">необязательно</span><input v-model="district" type="text" placeholder="Если знаете" class="h-14 rounded-xl border border-control-border bg-surface px-4 focus:border-accent"></label>
     </div>
@@ -21,15 +21,15 @@
     <p v-if="error" role="alert" class="text-sm text-error">
       {{ error }}
     </p>
-    <button type="submit" :disabled="status === 'sending'" class="inline-flex min-h-12 min-w-48 items-center justify-center gap-2.5 rounded-full border border-accent bg-accent px-5 text-sm font-semibold text-on-dark transition-[background-color,border-color,transform] duration-[170ms] ease-gratto-quick motion-safe:active:translate-y-px motion-reduce:transition-none [@media(hover:hover)]:hover:border-accent-hover [@media(hover:hover)]:hover:bg-accent-hover disabled:cursor-wait disabled:opacity-60">
-      <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-on-dark" />
+    <Button type="submit" :disabled="status === 'sending'" class-name="min-w-48">
       {{ status === 'sending' ? 'Отправляем…' : 'Отправить заявку' }}
-    </button>
+    </Button>
   </form>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import Button from '../../../shared/components/Button.vue'
 import Icon from '../../../shared/components/Icon.vue'
 import { track } from '../../../shared/lib/analytics'
 

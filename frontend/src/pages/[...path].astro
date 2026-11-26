@@ -100,7 +100,6 @@ try {
 if (status !== 200)
 Astro.response.status = status
 const brand = site?.settings.brand || {}
-const terms = site?.settings.terms || {}
 const title
   = page?.title
     || (pageKind === 'works'
@@ -184,7 +183,6 @@ if (page) {
           siblings={siblings}
           pager={pager}
           faqs={site.faqs}
-          delivery={String(terms.delivery || '')}
         >
           <ProjectGrid
             slot="projects"

@@ -6,7 +6,7 @@ import FaqSection from '../../../shared/components/FaqSection.astro'
 // import DirectionsSection from "./DirectionsSection.astro";
 // import HeroSection from "./HeroSection.astro";
 // import MaterialsSection from "./MaterialsSection.astro";
-// import ProcessSection from "./ProcessSection.astro";
+import ProcessSection from './ProcessSection.astro'
 // import ProjectsSection from "./ProjectsSection.astro";
 // import RegionSection from "./RegionSection.astro";
 import Testimonials from './Testimonials.astro'
@@ -20,8 +20,7 @@ interface Props {
 
 // const { site, page, pages, projects } = Astro.props
 const { site } = Astro.props
-// const home = site.settings.home || {}
-// const terms = site.settings.terms || {}
+const home = site.settings.home || {}
 const brand = site.settings.brand || {};
 ---
 
@@ -31,7 +30,7 @@ const brand = site.settings.brand || {};
 <!-- <DirectionsSection home={home} pages={pages} /> -->
 <!-- <ProjectsSection projects={projects} /> -->
 <!-- <MaterialsSection home={home} /> -->
-<!-- <ProcessSection home={home} terms={terms} /> -->
+<ProcessSection home={home} />
 <Testimonials reviews={site.reviews} isDemo={Boolean(brand.demo)} />
 <!-- <RegionSection home={home} /> -->
 <FaqSection faqs={site.faqs.filter(item => item.page_path === '/')} />

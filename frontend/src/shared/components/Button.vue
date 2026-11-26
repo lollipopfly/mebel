@@ -1,0 +1,81 @@
+<template>
+  <component
+    :is="props.href ? 'a' : 'button'"
+    :href="props.disabled ? undefined : props.href"
+    :target="props.target"
+    :rel="props.target === '_blank' ? 'noopener noreferrer' : undefined"
+    :type="props.href ? undefined : props.type"
+    :disabled="props.href ? undefined : props.disabled"
+    :aria-disabled="props.disabled ? 'true' : undefined"
+    :tabindex="props.disabled ? -1 : undefined"
+    :aria-label="props.ariaLabel"
+    :title="props.title"
+    :class="[
+      baseClasses,
+      stylingClasses[props.styling],
+      sizeClasses[props.size],
+      props.className,
+    ]"
+  >
+    <span
+      v-if="props.showDot && props.size !== 'icon'"
+      aria-hidden="true"
+      class="h-1.5 w-1.5 shrink-0 rounded-full transition-[width,background-color] duration-[400ms] ease-gratto-reveal group-focus-visible:w-5 motion-reduce:transition-none [@media(hover:hover)]:group-hover:w-5"
+      :class="dotClasses[props.styling]"
+    />
+    <slot />
+  </component>
+</template>
+
+<script setup lang="ts">
+export type ButtonStyling = 'primary' | 'dark' | 'light' | 'outline'
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon'
+
+interface Props {
+  styling?: ButtonStyling
+  size?: ButtonSize
+  href?: string
+  target?: '_blank' | '_self'
+  type?: 'button' | 'submit' | 'reset'
+  disabled?: boolean
+  className?: string
+  ariaLabel?: string
+  title?: string
+  showDot?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  styling: 'primary',
+  size: 'md',
+  target: undefined,
+  type: 'button',
+  disabled: false,
+  className: '',
+  ariaLabel: undefined,
+  title: undefined,
+  showDot: true,
+})
+
+const baseClasses = 'group inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full border text-sm font-medium leading-none tracking-[-.01em] whitespace-nowrap no-underline transition-[background-color,border-color,color,transform] duration-[400ms] ease-gratto-reveal focus-visible:outline-2 focus-visible:outline-offset-3 motion-safe:active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none'
+
+const stylingClasses: Record<ButtonStyling, string> = {
+  primary: 'border-brand bg-brand text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark',
+  dark: 'border-dark bg-dark text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-brand [@media(hover:hover)]:hover:bg-brand',
+  light: 'border-transparent bg-white text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
+  outline: 'border-ink bg-transparent text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
+}
+
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: 'h-10 gap-2 pl-4 pr-5 text-[13px]',
+  md: 'h-12 gap-2.5 pl-5 pr-6 text-sm',
+  lg: 'h-14 gap-3 pl-6 pr-7 text-[15px]',
+  icon: 'size-12 gap-0 p-0',
+}
+
+const dotClasses: Record<ButtonStyling, string> = {
+  primary: 'bg-white group-focus-visible:bg-brand [@media(hover:hover)]:group-hover:bg-brand',
+  dark: 'bg-brand group-focus-visible:bg-white [@media(hover:hover)]:group-hover:bg-white',
+  light: 'bg-brand',
+  outline: 'bg-brand',
+}
+</script>

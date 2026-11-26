@@ -14,9 +14,8 @@ interface Props {
   siblings: Page[]
   pager: ProjectPage | null
   faqs: Site['faqs']
-  delivery: string
 }
-const { page, path, cover, siblings, pager, faqs, delivery } = Astro.props
+const { page, path, cover, siblings, pager, faqs } = Astro.props
 const selectedFaqs = [
   ...(page.blocks?.question && page.blocks?.answer
     ? [
@@ -33,5 +32,5 @@ const selectedFaqs = [
 {pager && <Pagination path={path} current={pager.current_page} last={pager.last_page} />}
 <slot name="models" />
 <CategoryMaterials page={page} path={path} />
-<OrderSteps delivery={delivery} />
+<OrderSteps />
 <FaqSection faqs={selectedFaqs} />

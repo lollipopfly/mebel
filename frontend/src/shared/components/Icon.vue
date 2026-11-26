@@ -3,6 +3,7 @@
     <path v-if="name === 'arrow-up-right'" d="M5 19 19 5M8 5h11v11" />
     <path v-else-if="name === 'arrow-right'" d="M4 12h16m-6-6 6 6-6 6" />
     <path v-else-if="name === 'arrow-left'" d="M20 12H4m6-6-6 6 6 6" />
+    <path v-else-if="name === 'arrow-up'" d="M12 19V5m-7 7 7-7 7 7" />
     <path v-else-if="name === 'menu'" d="M3 7h18M3 12h18M3 17h18" />
     <path v-else-if="name === 'close'" d="M5 5l14 14M19 5 5 19" />
     <path v-else-if="name === 'phone'" d="M6.5 3.5 9 6l-1.5 2.5a16 16 0 0 0 8 8L18 15l2.5 2.5-2 3c-.5.7-1.5 1-2.3.7C9.7 19 5 14.3 2.8 7.8c-.3-.8 0-1.8.7-2.3l3-2Z" />
@@ -13,7 +14,7 @@
 
 <script setup lang="ts">
 withDefaults(defineProps<{
-  name: 'arrow-up-right' | 'arrow-right' | 'arrow-left' | 'menu' | 'close' | 'phone' | 'upload' | 'ruler'
+  name: 'arrow-up' | 'arrow-up-right' | 'arrow-right' | 'arrow-left' | 'menu' | 'close' | 'phone' | 'upload' | 'ruler'
   size?: number
 }>(), { size: 18 })
 </script>
