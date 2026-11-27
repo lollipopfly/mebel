@@ -1,6 +1,6 @@
 <template>
   <div class="min-w-0">
-    <div class="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-surface-soft">
+    <div class="relative aspect-[4/3] overflow-hidden rounded-card bg-surface-soft">
       <img
         :src="images[active].src"
         :srcset="srcsetFor(images[active].src)"
@@ -24,7 +24,7 @@
         :class="fadeIn ? 'opacity-100' : 'opacity-0'"
       >
     </div>
-    <div class="mt-3 flex items-center gap-2">
+    <div class="mt-4 flex items-center gap-2">
       <button
         v-for="(image, index) in images"
         :key="image.src"
@@ -32,11 +32,11 @@
         :aria-label="`Показать фото: ${image.label}`"
         :aria-pressed="(incoming ?? active) === index"
         :disabled="loading"
-        class="rounded-lg border-2 p-0.5 transition-[border-color,transform] duration-[170ms] ease-gratto-quick motion-safe:active:scale-[.97] motion-reduce:transition-none disabled:opacity-60"
+        class="rounded-xl border-2 p-0 transition-[border-color,transform] duration-[170ms] ease-gratto-quick motion-safe:active:scale-[.97] motion-reduce:transition-none disabled:opacity-60"
         :class="(incoming ?? active) === index ? 'border-accent' : 'border-line [@media(hover:hover)]:hover:border-control-border'"
         @click="select(index)"
       >
-        <img :src="image.src" alt="" width="68" height="68" class="size-14 rounded-md object-cover min-[810px]:size-16">
+        <img :src="image.src" alt="" width="68" height="68" class="size-14 rounded-xl object-cover min-[810px]:size-16">
       </button>
       <span class="ml-auto font-mono text-xs tracking-[.06em] text-muted">Кухни / шкафы</span>
     </div>

@@ -9,17 +9,17 @@ const { home } = Astro.props;
 ---
 
 <section
-  class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]"
+  class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
   aria-labelledby="region-title"
 >
-  <div data-reveal class="mx-auto grid max-w-[1280px] gap-8 rounded-[26px] bg-surface-soft p-5 min-[810px]:p-7 min-[1200px]:grid-cols-[.9fr_1.1fr] min-[1200px]:gap-16 min-[1200px]:p-10">
+  <div data-reveal class="mx-auto grid max-w-[1280px] gap-8 rounded-panel bg-surface-soft p-6 min-[1200px]:grid-cols-[.9fr_1.1fr] min-[1200px]:gap-16 min-[1200px]:p-8">
     <div>
       <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">
         06 / География работы
       </p>
       <h2
         id="region-title"
-        class="mt-4 max-w-[14ch] font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]"
+        class="mt-4 max-w-[14ch] font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
       >
         {String(home.region_title || '')}
       </h2>

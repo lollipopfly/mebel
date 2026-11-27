@@ -1,26 +1,26 @@
 <template>
-  <div class="flex flex-col gap-3">
+  <div class="flex flex-col gap-4">
     <article
       v-for="(item, index) in props.faqs"
       :key="item.question"
-      class="cursor-pointer select-none overflow-hidden rounded-[18px] bg-white p-5 text-[#16151c] min-[810px]:px-7 min-[810px]:py-[26px]"
+      class="cursor-pointer select-none overflow-hidden rounded-card bg-white p-6 text-ink min-[810px]:px-6 min-[810px]:py-6"
       @click="toggle(index)"
     >
       <h3>
         <button
           type="button"
-          class="flex w-full items-center gap-5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          class="flex w-full items-center gap-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           :aria-expanded="isOpen(index)"
           :aria-controls="`faq-answer-${index}`"
           @click.stop="toggle(index)"
         >
-          <span class="min-w-0 flex-1 text-[18px] font-medium leading-[1.3] tracking-[-.01em]">
+          <span class="min-w-0 flex-1 text-lg font-medium leading-[1.3] tracking-[-.01em]">
             {{ item.question }}
           </span>
           <span class="relative size-5 shrink-0" aria-hidden="true">
-            <span class="absolute left-0.5 top-[9px] h-0.5 w-4 rounded-[2px] bg-current" />
+            <span class="absolute left-0.5 top-[9px] h-0.5 w-4 rounded-full bg-current" />
             <span
-              class="absolute left-[9px] top-0.5 h-4 w-0.5 rounded-[2px] bg-current transition-[rotate] duration-[400ms] ease-[cubic-bezier(.22,1.12,.36,1)] motion-reduce:transition-none"
+              class="absolute left-[9px] top-0.5 h-4 w-0.5 rounded-full bg-current transition-[rotate] duration-[400ms] ease-[cubic-bezier(.22,1.12,.36,1)] motion-reduce:transition-none"
               :class="isOpen(index) ? 'rotate-90' : 'rotate-0'"
             />
           </span>
@@ -34,7 +34,7 @@
         :class="isOpen(index) ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
       >
         <div class="min-h-0 overflow-hidden">
-          <p class="pr-10 pt-3.5 text-base font-normal leading-[1.6] text-[#5f5b55]">
+          <p class="pr-8 pt-4 text-base font-normal leading-[1.6] text-muted">
             {{ item.answer }}
           </p>
         </div>

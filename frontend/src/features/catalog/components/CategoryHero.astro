@@ -11,10 +11,10 @@ interface Props {
 const { page, cover } = Astro.props
 ---
 
-<section class="px-4 pt-6 pb-12 min-[810px]:px-7 min-[810px]:pt-8 min-[810px]:pb-16 min-[1200px]:px-10 min-[1200px]:pb-[88px]">
-  <div class="mx-auto grid max-w-[1280px] items-center gap-7 rounded-[26px] bg-surface p-5 min-[810px]:p-7 min-[1200px]:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] min-[1200px]:gap-10 min-[1200px]:p-10">
+<section class="px-4 pt-6 pb-12 min-[810px]:px-6 min-[810px]:pt-8 min-[810px]:pb-16 min-[1200px]:px-8 min-[1200px]:pb-24">
+  <div class="mx-auto grid max-w-[1280px] items-center gap-6 rounded-panel bg-surface p-6 min-[1200px]:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] min-[1200px]:gap-8 min-[1200px]:p-8">
     <PageHeading title={page.h1} lead={page.intro}>
-      <ActionLink href="#raschet" variant="primary" className="mt-7">Рассчитать по размерам</ActionLink>
+      <ActionLink href="#raschet" variant="primary" className="mt-6">Рассчитать по размерам</ActionLink>
     </PageHeading>
     <img
       src={cover}
@@ -24,7 +24,7 @@ const { page, cover } = Astro.props
       width="1200"
       height="900"
       fetchpriority="high"
-      class="aspect-[4/3] w-full rounded-[18px] bg-surface-soft object-cover"
+      class="aspect-[4/3] w-full rounded-card bg-surface-soft object-cover"
     />
   </div>
 </section>

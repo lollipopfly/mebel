@@ -20,8 +20,8 @@
           aria-roledescription="слайд"
           :aria-label="`${index + 1} из ${props.reviews.length}`"
         >
-          <figure class="flex min-h-[320px] w-full flex-col rounded-[28px] bg-white p-6 min-[810px]:p-7 min-[1200px]:min-h-[340px] min-[1200px]:p-8">
-            <div class="flex items-center gap-3.5">
+          <figure class="flex min-h-[320px] w-full flex-col rounded-panel bg-white p-6 min-[1200px]:min-h-[340px] min-[1200px]:p-8">
+            <div class="flex items-center gap-4">
               <div class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full bg-surface-soft text-base font-semibold text-ink ring-1 ring-line/80">
                 <img
                   v-if="review.avatar"
@@ -37,16 +37,16 @@
                 <span v-else aria-hidden="true">{{ initials(review.author) }}</span>
               </div>
               <figcaption class="min-w-0">
-                <p class="truncate text-[17px] font-semibold leading-6 text-ink">
+                <p class="truncate text-lg font-semibold leading-6 text-ink">
                   {{ review.author }}
                 </p>
-                <p class="mt-0.5 truncate text-sm leading-5 text-muted">
+                <p class="mt-0 truncate text-sm leading-5 text-muted">
                   {{ review.city || review.subject }}{{ props.isDemo ? ' · демо' : '' }}
                 </p>
               </figcaption>
             </div>
 
-            <div class="mt-7 flex items-center gap-1 text-star" role="img" :aria-label="`Оценка ${review.rating} из 5`">
+            <div class="mt-6 flex items-center gap-2 text-star" role="img" :aria-label="`Оценка ${review.rating} из 5`">
               <svg
                 v-for="star in 5"
                 :key="star"
@@ -62,7 +62,7 @@
               </svg>
             </div>
 
-            <blockquote class="mt-6 flex-1 text-[16px] leading-[1.65] text-ink min-[1200px]:text-[17px]">
+            <blockquote class="mt-6 flex-1 text-base leading-[1.65] text-ink min-[1200px]:text-lg">
               «{{ review.body }}»
             </blockquote>
           </figure>
@@ -84,7 +84,7 @@
       />
     </div>
 
-    <div class="mt-6 flex flex-wrap items-center justify-center gap-1 min-[1445px]:hidden" role="group" aria-label="Выбор отзыва">
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-2 min-[1445px]:hidden" role="group" aria-label="Выбор отзыва">
       <button
         v-for="(review, index) in props.reviews"
         :key="review.id"

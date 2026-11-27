@@ -8,17 +8,17 @@ const steps = [
 ];
 ---
 
-<section class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]" aria-labelledby="catalog-order-title">
-  <div class="mx-auto grid max-w-[1280px] gap-7 min-[1200px]:grid-cols-[.85fr_1.15fr] min-[1200px]:gap-16">
+<section class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24" aria-labelledby="catalog-order-title">
+  <div class="mx-auto grid max-w-[1280px] gap-6 min-[1200px]:grid-cols-[.85fr_1.15fr] min-[1200px]:gap-16">
     <div>
       <p class="mb-4 font-mono text-xs tracking-[.06em] text-accent uppercase">Порядок заказа</p>
-      <h2 id="catalog-order-title" class="max-w-[16ch] font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]">От размеров до установки</h2>
+      <h2 id="catalog-order-title" class="max-w-[16ch] font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl">От размеров до установки</h2>
     </div>
-    <div class="rounded-[26px] bg-surface-soft p-5 min-[810px]:p-7 min-[1200px]:p-10">
+    <div class="rounded-panel bg-surface-soft p-6 min-[1200px]:p-8">
       <ol class="border-t border-line">
         {steps.map((step, index) => (
-          <li class="grid grid-cols-[2rem_1fr] gap-3 border-b border-line py-4">
-            <span class="pt-0.5 font-mono text-xs text-accent" aria-hidden="true">0{index + 1}</span>
+          <li class="grid grid-cols-[2rem_1fr] gap-4 border-b border-line py-4">
+            <span class="pt-0 font-mono text-xs text-accent" aria-hidden="true">0{index + 1}</span>
             <span class="text-base leading-6">{step}</span>
           </li>
         ))}

@@ -23,15 +23,15 @@
         v-if="open"
         id="mobile-nav"
         aria-label="Мобильное меню"
-        class="absolute inset-x-0 top-full z-30 grid gap-1 border-t border-line bg-surface px-4 py-5 text-xl font-medium shadow-lg min-[810px]:px-7 min-[1200px]:hidden"
+        class="absolute inset-x-0 top-full z-30 grid gap-2 border-t border-line bg-surface px-4 py-6 text-xl font-medium shadow-lg min-[810px]:px-6 min-[1200px]:hidden"
         @click="open = false"
       >
         <a class="flex min-h-11 items-center border-b border-line" href="/kuhni/">Кухни</a><a class="flex min-h-11 items-center border-b border-line" href="/shkafy/">Шкафы</a><a class="flex min-h-11 items-center border-b border-line" href="/raboty/">Наши работы</a>
         <a class="flex min-h-11 items-center border-b border-line" href="/o-nas/">О фабрике</a><a class="flex min-h-11 items-center border-b border-line" href="/kontakty/">Контакты</a>
-        <Button href="/#raschet" styling="primary" size="md" class-name="mt-3 w-full">
+        <Button href="/#raschet" styling="primary" size="md" class-name="mt-4 w-full">
           Рассчитать стоимость
         </Button>
-        <span class="mt-3 text-sm text-muted"><a :href="phoneHref(phone)" class="font-semibold text-ink">{{ phone }}</a> · Саратов и
+        <span class="mt-4 text-sm text-muted"><a :href="phoneHref(phone)" class="font-semibold text-ink">{{ phone }}</a> · Саратов и
           область</span>
       </nav>
     </Transition>

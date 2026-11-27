@@ -5,8 +5,8 @@ interface Props {
 const { items } = Astro.props
 ---
 
-<nav aria-label="Хлебные крошки" class="px-4 pt-4 min-[810px]:px-7 min-[1200px]:px-10">
-  <ol class="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-5 text-muted">
+<nav aria-label="Хлебные крошки" class="px-4 pt-4 min-[810px]:px-6 min-[1200px]:px-8">
+  <ol class="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-2 gap-y-2 text-sm leading-5 text-muted">
     {items.map(({ name, path }, index) => (
       <li class="flex min-w-0 items-center gap-2 wrap-break-word">
         {index > 0 && <span aria-hidden="true">/</span>}

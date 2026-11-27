@@ -14,10 +14,10 @@ const materials = [1, 2, 3].map(number => ({
 ---
 
 <section
-  class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]"
+  class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
   aria-labelledby="materials-title"
 >
-  <div data-reveal class="mx-auto max-w-[1280px] rounded-[26px] bg-surface p-5 min-[810px]:p-7 min-[1200px]:grid min-[1200px]:grid-cols-[.95fr_1.05fr] min-[1200px]:items-center min-[1200px]:gap-16 min-[1200px]:p-10">
+  <div data-reveal class="mx-auto max-w-[1280px] rounded-panel bg-surface p-6 min-[1200px]:grid min-[1200px]:grid-cols-[.95fr_1.05fr] min-[1200px]:items-center min-[1200px]:gap-16 min-[1200px]:p-8">
     <img
       src="/images/kitchen-detail.jpg"
       srcset={srcsetFor('/images/kitchen-detail.jpg')}
@@ -26,7 +26,7 @@ const materials = [1, 2, 3].map(number => ({
       width="1536"
       height="1024"
       loading="lazy"
-      class="aspect-[4/3] w-full rounded-[18px] object-cover"
+      class="aspect-[4/3] w-full rounded-card object-cover"
     />
     <div class="mt-8 min-[1200px]:mt-0">
       <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">
@@ -34,17 +34,17 @@ const materials = [1, 2, 3].map(number => ({
       </p>
       <h2
         id="materials-title"
-        class="mt-4 max-w-[14ch] font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]"
+        class="mt-4 max-w-[14ch] font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
       >
         Каждая деталь влияет на результат
       </h2>
-      <p class="mt-5 max-w-[50ch] text-base leading-7 text-muted">
+      <p class="mt-6 max-w-[50ch] text-base leading-7 text-muted">
         {String(home.filling_body || '')} Для первого расчёта можно прислать
         размеры, план или фото помещения.
       </p>
-      <div class="mt-7 border-t border-line">
+      <div class="mt-6 border-t border-line">
         {materials.map((item, index) => (
-          <div class="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-b border-line py-4 min-[810px]:grid-cols-[3rem_minmax(0,.7fr)_minmax(0,1fr)] min-[810px]:gap-5">
+          <div class="grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-line py-4 min-[810px]:grid-cols-[3rem_minmax(0,.7fr)_minmax(0,1fr)] min-[810px]:gap-6">
             <span class="font-mono text-xs text-accent">0{index + 1}</span>
             <h3 class="text-base font-medium">{item.title}</h3>
             <p class="col-start-2 text-sm leading-6 text-muted min-[810px]:col-start-auto">
@@ -53,7 +53,7 @@ const materials = [1, 2, 3].map(number => ({
           </div>
         ))}
       </div>
-      <ActionLink href="#raschet" variant="primary" className="mt-7">
+      <ActionLink href="#raschet" variant="primary" className="mt-6">
         Получить предварительный расчёт
       </ActionLink>
     </div>

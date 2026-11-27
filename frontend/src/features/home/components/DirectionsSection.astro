@@ -14,18 +14,18 @@ const wardrobePages = pages.filter(item => item.parent_path === '/shkafy/');
 ---
 
 <section
-  class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]"
+  class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
   aria-labelledby="directions-title"
 >
   <div data-reveal class="mx-auto max-w-[1280px]">
-    <div class="mb-8 grid gap-5 min-[810px]:grid-cols-[1fr_.7fr] min-[810px]:items-end">
+    <div class="mb-8 grid gap-6 min-[810px]:grid-cols-[1fr_.7fr] min-[810px]:items-end">
       <div>
         <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">
           02 / Направления
         </p>
         <h2
           id="directions-title"
-          class="mt-4 font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]"
+          class="mt-4 font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
         >
           Для кухни. Для хранения. Для жизни.
         </h2>
@@ -35,8 +35,8 @@ const wardrobePages = pages.filter(item => item.parent_path === '/shkafy/');
         помещение.
       </p>
     </div>
-    <div class="grid gap-5 min-[810px]:grid-cols-[1.15fr_.85fr] min-[1200px]:gap-6">
-      <article class="overflow-hidden rounded-[18px] border border-transparent bg-surface transition-colors duration-[220ms] ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent">
+    <div class="grid gap-6 min-[810px]:grid-cols-[1.15fr_.85fr] min-[1200px]:gap-6">
+      <article class="overflow-hidden rounded-card border border-transparent bg-surface transition-colors duration-[220ms] ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent">
         <a
           href="/kuhni/"
           class="group block overflow-hidden"
@@ -53,22 +53,22 @@ const wardrobePages = pages.filter(item => item.parent_path === '/shkafy/');
             class="aspect-[4/3] w-full object-cover transition-transform duration-[280ms] ease-gratto-quick motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-visible:scale-[1.025] motion-reduce:transition-none"
           />
         </a>
-        <div class="p-5 min-[1200px]:p-8">
+        <div class="p-6 min-[1200px]:p-8">
           <span class="font-mono text-xs text-accent">01 / Кухни</span>
-          <h3 class="mt-3 font-display text-[30px] leading-[34px] tracking-[-.025em] min-[1200px]:text-[38px] min-[1200px]:leading-[42px]">
+          <h3 class="mt-4 font-display text-3xl leading-[34px] tracking-[-.025em] min-[1200px]:text-4xl min-[1200px]:leading-[42px]">
             Кухни на заказ
           </h3>
           <p class="mt-4 max-w-[52ch] text-sm leading-6 text-muted">
             {String(home.kitchens_intro || '')}
           </p>
-          <ActionLink href="/kuhni/" className="mt-5">
+          <ActionLink href="/kuhni/" className="mt-6">
             Смотреть кухни
           </ActionLink>
-          <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
+          <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-6">
             {kitchenPages.map(item => (
               <a
                 href={item.path}
-                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-3 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft hover:text-accent"
+                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-4 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft hover:text-accent"
               >
                 <span
                   aria-hidden="true"
@@ -80,7 +80,7 @@ const wardrobePages = pages.filter(item => item.parent_path === '/shkafy/');
           </div>
         </div>
       </article>
-      <article class="overflow-hidden rounded-[18px] border border-transparent bg-surface transition-colors duration-[220ms] ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent">
+      <article class="overflow-hidden rounded-card border border-transparent bg-surface transition-colors duration-[220ms] ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent">
         <a
           href="/shkafy/"
           class="group block overflow-hidden"
@@ -97,22 +97,22 @@ const wardrobePages = pages.filter(item => item.parent_path === '/shkafy/');
             class="aspect-[4/3] w-full object-cover transition-transform duration-[280ms] ease-gratto-quick motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-visible:scale-[1.025] motion-reduce:transition-none"
           />
         </a>
-        <div class="p-5 min-[1200px]:p-8">
+        <div class="p-6 min-[1200px]:p-8">
           <span class="font-mono text-xs text-accent">02 / Шкафы</span>
-          <h3 class="mt-3 font-display text-[30px] leading-[34px] tracking-[-.025em] min-[1200px]:text-[38px] min-[1200px]:leading-[42px]">
+          <h3 class="mt-4 font-display text-3xl leading-[34px] tracking-[-.025em] min-[1200px]:text-4xl min-[1200px]:leading-[42px]">
             Шкафы на заказ
           </h3>
           <p class="mt-4 max-w-[52ch] text-sm leading-6 text-muted">
             {String(home.wardrobes_intro || '')}
           </p>
-          <ActionLink href="/shkafy/" className="mt-5">
+          <ActionLink href="/shkafy/" className="mt-6">
             Смотреть шкафы
           </ActionLink>
-          <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
+          <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-6">
             {wardrobePages.map(item => (
               <a
                 href={item.path}
-                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-3 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft hover:text-accent"
+                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-4 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft hover:text-accent"
               >
                 <span
                   aria-hidden="true"

@@ -66,9 +66,9 @@ const stylingClasses: Record<ButtonStyling, string> = {
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-10 gap-2 pl-4 pr-5 text-[13px]',
-  md: 'h-12 gap-2.5 pl-5 pr-6 text-sm',
-  lg: 'h-14 gap-3 pl-6 pr-7 text-[15px]',
+  sm: 'h-10 gap-2 pl-4 pr-6 text-sm',
+  md: 'h-12 gap-2 pl-6 pr-6 text-sm',
+  lg: 'h-14 gap-4 pl-6 pr-6 text-base',
   icon: 'size-12 gap-0 p-0',
 }
 

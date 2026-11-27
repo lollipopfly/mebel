@@ -1,23 +1,23 @@
 <template>
-  <div v-if="status === 'success'" role="status" class="rounded-[18px] border border-line bg-surface-soft p-8">
-    <h3 class="font-display text-[30px] font-normal tracking-[-.025em]">
+  <div v-if="status === 'success'" role="status" class="rounded-card border border-line bg-surface-soft p-8">
+    <h3 class="font-display text-3xl font-normal tracking-[-.025em]">
       Заявка принята
     </h3><p class="mt-4 text-sm leading-7">
       Мы сохранили обращение. Условия и следующий шаг обсудим по указанному контакту.
     </p>
   </div>
-  <form v-else class="grid gap-5" enctype="multipart/form-data" @submit.prevent="submit" @focusin="onFocus">
-    <div class="grid gap-5 min-[810px]:grid-cols-2">
+  <form v-else class="grid gap-6" enctype="multipart/form-data" @submit.prevent="submit" @focusin="onFocus">
+    <div class="grid gap-6 min-[810px]:grid-cols-2">
       <label class="grid gap-2 text-sm font-medium">Телефон для связи <span class="text-accent">*</span><input v-model="contact" required type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" class="h-14 rounded-xl border border-control-border bg-surface px-4 focus:border-accent"></label>
       <label class="grid gap-2 text-sm font-medium">Что рассчитываем<select v-model="kind" class="h-14 rounded-xl border border-control-border bg-surface px-4 focus:border-accent"><option value="consultation">Нужна консультация</option><option value="kitchen">Кухня</option><option value="wardrobe">Шкаф</option></select></label>
     </div>
-    <div class="grid gap-5 min-[810px]:grid-cols-2">
+    <div class="grid gap-6 min-[810px]:grid-cols-2">
       <label class="grid gap-2 text-sm font-medium">Населённый пункт<input v-model="locality" type="text" autocomplete="address-level2" placeholder="Город, село или деревня" class="h-14 rounded-xl border border-control-border bg-surface px-4 focus:border-accent"></label>
       <label class="grid gap-2 text-sm font-medium">Район области <span class="font-normal text-muted">необязательно</span><input v-model="district" type="text" placeholder="Если знаете" class="h-14 rounded-xl border border-control-border bg-surface px-4 focus:border-accent"></label>
     </div>
     <label class="grid gap-2 text-sm font-medium">Расскажите о задаче <span class="font-normal text-muted">необязательно</span><textarea v-model="message" rows="4" placeholder="Размеры, планировка, материалы, пожелания по хранению" class="rounded-xl border border-control-border bg-surface p-4 focus:border-accent" /></label>
-    <label class="grid gap-2 text-sm font-medium"><span class="inline-flex items-center gap-2"><Icon name="upload" :size="18" />План, фото или эскиз <span class="font-normal text-muted">необязательно</span></span><input type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf" class="block w-full text-xs file:mr-4 file:rounded-xl file:border-0 file:bg-dark file:px-4 file:py-3 file:text-on-dark" @change="onFiles"><span class="text-xs font-normal text-muted">До 5 файлов, каждый до 10 МБ. JPG, PNG, WebP или PDF.</span></label>
-    <label class="flex items-start gap-3 text-xs leading-6"><input v-model="consent" type="checkbox" required class="mt-1 accent-accent"><span>Согласен на обработку данных для ответа на обращение. <a href="/privacy/" class="underline">Политика</a> и <a href="/consent/" class="underline">условия согласия</a>.</span></label>
+    <label class="grid gap-2 text-sm font-medium"><span class="inline-flex items-center gap-2"><Icon name="upload" :size="18" />План, фото или эскиз <span class="font-normal text-muted">необязательно</span></span><input type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf" class="block w-full text-xs file:mr-4 file:rounded-xl file:border-0 file:bg-dark file:px-4 file:py-4 file:text-on-dark" @change="onFiles"><span class="text-xs font-normal text-muted">До 5 файлов, каждый до 10 МБ. JPG, PNG, WebP или PDF.</span></label>
+    <label class="flex items-start gap-4 text-xs leading-6"><input v-model="consent" type="checkbox" required class="mt-2 accent-accent"><span>Согласен на обработку данных для ответа на обращение. <a href="/privacy/" class="underline">Политика</a> и <a href="/consent/" class="underline">условия согласия</a>.</span></label>
     <p v-if="error" role="alert" class="text-sm text-error">
       {{ error }}
     </p>
