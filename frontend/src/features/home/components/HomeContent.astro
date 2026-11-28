@@ -3,7 +3,7 @@ import type { Page, Project, Site } from '../../../shared/api/content'
 import FaqSection from '../../../shared/components/FaqSection.astro'
 // import ScrollRevealController from "../../../shared/components/ScrollRevealController.vue";
 // import ApproachSection from "./ApproachSection.astro";
-// import DirectionsSection from "./DirectionsSection.astro";
+import DirectionsSection from './DirectionsSection.astro'
 // import HeroSection from "./HeroSection.astro";
 // import MaterialsSection from "./MaterialsSection.astro";
 import ProcessSection from './ProcessSection.astro'
@@ -14,23 +14,20 @@ import Testimonials from './Testimonials.astro'
 interface Props {
   site: Site
   page: Page
-  pages: Page[]
   projects: Project[]
 }
 
-// const { site, page, pages, projects } = Astro.props
 const { site } = Astro.props
-const home = site.settings.home || {}
 const brand = site.settings.brand || {};
 ---
 
 <!-- <HeroSection page={page} /> -->
 <!-- <ScrollRevealController client:load /> -->
-<!-- <ApproachSection home={home} /> -->
-<!-- <DirectionsSection home={home} pages={pages} /> -->
+<!-- <ApproachSection /> -->
+<DirectionsSection />
 <!-- <ProjectsSection projects={projects} /> -->
-<!-- <MaterialsSection home={home} /> -->
-<ProcessSection home={home} />
+<!-- <MaterialsSection /> -->
+<ProcessSection />
 <Testimonials reviews={site.reviews} isDemo={Boolean(brand.demo)} />
-<!-- <RegionSection home={home} /> -->
+<!-- <RegionSection /> -->
 <FaqSection faqs={site.faqs.filter(item => item.page_path === '/')} />

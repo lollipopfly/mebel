@@ -7,6 +7,8 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
 class PageForm
@@ -36,7 +38,11 @@ class PageForm
                     ->required(),
                 Textarea::make('intro')->label('Вступление')
                     ->columnSpanFull(),
+                RichEditor::make('body')->label('Текст страницы')
+                    ->visible(fn (Get $get): bool => $get('template') === 'info')
+                    ->columnSpanFull(),
                 KeyValue::make('blocks')->label('Содержимое блоков')
+                    ->visible(fn (Get $get): bool => $get('template') !== 'info')
                     ->columnSpanFull(),
                 TextInput::make('sort_order')->label('Порядок')
                     ->required()

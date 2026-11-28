@@ -1,11 +1,5 @@
 ---
 import ActionLink from '../../../shared/components/ActionLink.astro'
-
-interface Props {
-  home: Record<string, unknown>
-}
-
-const { home } = Astro.props;
 ---
 
 <section
@@ -21,15 +15,19 @@ const { home } = Astro.props;
         id="region-title"
         class="mt-4 max-w-[14ch] font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
       >
-        {String(home.region_title || '')}
+        Вся Саратовская область
       </h2>
     </div>
     <div>
       <p class="text-base leading-7 text-muted">
-        {String(home.region_body_1 || '')}
+        Работаем в Саратове, городах, посёлках, сёлах и деревнях области.
+        Укажите населённый пункт в заявке — обсудим выезд на замер и логистику
+        по вашему адресу.
       </p>
       <p class="mt-4 text-base leading-7 text-muted">
-        {String(home.region_body_2 || '')}
+        Согласованная итоговая цена учитывает выбранную комплектацию и полный
+        состав работ. Для дальних выездов условия уточняем до оформления
+        заказа.
       </p>
       <ActionLink href="/dostavka-i-sborka/" className="mt-6">
         Выезд и доставка по области

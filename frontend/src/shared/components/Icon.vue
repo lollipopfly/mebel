@@ -8,13 +8,14 @@
     <path v-else-if="name === 'close'" d="M5 5l14 14M19 5 5 19" />
     <path v-else-if="name === 'phone'" d="M6.5 3.5 9 6l-1.5 2.5a16 16 0 0 0 8 8L18 15l2.5 2.5-2 3c-.5.7-1.5 1-2.3.7C9.7 19 5 14.3 2.8 7.8c-.3-.8 0-1.8.7-2.3l3-2Z" />
     <path v-else-if="name === 'upload'" d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4" />
+    <path v-else-if="name === 'check'" d="m5 12 4 4L19 6" />
     <path v-else d="M4 7h16v10H4zM8 7v3m4-3v2m4-2v3" />
   </svg>
 </template>
 
 <script setup lang="ts">
 withDefaults(defineProps<{
-  name: 'arrow-up' | 'arrow-up-right' | 'arrow-right' | 'arrow-left' | 'menu' | 'close' | 'phone' | 'upload' | 'ruler'
+  name: 'arrow-up' | 'arrow-up-right' | 'arrow-right' | 'arrow-left' | 'menu' | 'close' | 'phone' | 'upload' | 'ruler' | 'check'
   size?: number
 }>(), { size: 18 })
 </script>

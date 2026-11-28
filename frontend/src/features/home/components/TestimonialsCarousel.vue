@@ -97,7 +97,7 @@
       >
         <span
           class="h-1.5 rounded-full transition-[width,background-color] duration-200 ease-gratto-quick motion-reduce:transition-none"
-          :class="current === index ? 'w-6 bg-accent' : 'w-1.5 bg-control-border/60'"
+          :class="current === index ? 'w-6 bg-brand' : 'w-1.5 bg-control-border/60'"
         />
       </button>
       <span class="sr-only" aria-live="polite">

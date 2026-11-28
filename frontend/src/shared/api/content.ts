@@ -92,6 +92,14 @@ const reviewSchema = z.object({
   rating: z.number().int().min(1).max(5).optional().default(5),
   avatar: z.string().nullable().optional().default(null),
 })
+const honeypotSchema = z.object({
+  enabled: z.boolean(),
+  nameFieldName: z.string(),
+  unrandomizedNameFieldName: z.string(),
+  validFromFieldName: z.string(),
+  encryptedValidFrom: z.string(),
+  withCsp: z.boolean(),
+})
 const siteSchema = z.object({
   settings: z.record(z.string(), z.record(z.string(), z.unknown())),
   reviews: z.array(reviewSchema),
@@ -100,6 +108,7 @@ const siteSchema = z.object({
     question: z.string(),
     answer: z.string(),
   })),
+  honeypot: honeypotSchema,
 })
 
 export type Page = z.infer<typeof pageSchema>
@@ -108,6 +117,7 @@ export type ProjectPage = z.infer<typeof projectPageSchema>
 export type FurnitureModel = z.infer<typeof furnitureModelSchema>
 export type Article = z.infer<typeof articleSchema>
 export type Review = z.infer<typeof reviewSchema>
+export type HoneypotPayload = z.infer<typeof honeypotSchema>
 export type Site = z.infer<typeof siteSchema>
 
 export class ApiError extends Error {

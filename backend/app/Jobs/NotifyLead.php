@@ -1,6 +1,7 @@
 <?php
 namespace App\Jobs;
 
+use App\Mail\NewLeadNotification;
 use App\Models\Lead;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -21,8 +22,7 @@ class NotifyLead implements ShouldQueue
         $address = config('services.leads.email');
         if (!$address) { $lead->update(['notification_status'=>'not_configured']); return; }
         try {
-            Mail::raw("Новая заявка №{$lead->id}. Откройте закрытую админку для просмотра контакта и вложений.",
-                fn ($message) => $message->to($address)->subject("Mebel: заявка №{$lead->id}"));
+            Mail::to($address)->send(new NewLeadNotification($lead));
             $lead->update(['notification_status'=>'sent']);
         } catch (Throwable $e) {
             $lead->update(['notification_status'=>'failed']);

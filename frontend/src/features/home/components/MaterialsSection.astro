@@ -2,15 +2,20 @@
 import ActionLink from '../../../shared/components/ActionLink.astro'
 import { srcsetFor } from '../../../shared/lib/images'
 
-interface Props {
-  home: Record<string, unknown>
-}
-
-const { home } = Astro.props
-const materials = [1, 2, 3].map(number => ({
-  title: String(home[`material_${number}_title`] || ''),
-  body: String(home[`material_${number}_body`] || ''),
-}));
+const materials = [
+  {
+    title: 'Фасады',
+    body: 'МДФ даёт выбор покрытий и фактур. Для кухни сравним стойкость и уход; для шкафа — внешний вид и удобство открывания.',
+  },
+  {
+    title: 'Корпус и столешница',
+    body: 'Подбираем материалы под нагрузку и условия помещения. Цвет корпуса и кромку согласуем вместе с фасадами.',
+  },
+  {
+    title: 'Фурнитура',
+    body: 'Петли, направляющие и системы открывания влияют на доступ к вещам и ежедневное удобство. Покажем варианты в составе расчёта.',
+  },
+] as const;
 ---
 
 <section
@@ -39,8 +44,10 @@ const materials = [1, 2, 3].map(number => ({
         Каждая деталь влияет на результат
       </h2>
       <p class="mt-6 max-w-[50ch] text-base leading-7 text-muted">
-        {String(home.filling_body || '')} Для первого расчёта можно прислать
-        размеры, план или фото помещения.
+        Для кухни продумываем рабочие зоны, ящики для посуды и размещение
+        техники. Для шкафа — штанги, полки, секции для длинной одежды и обуви.
+        Начинаем с того, что вы храните каждый день. Для первого расчёта можно
+        прислать размеры, план или фото помещения.
       </p>
       <div class="mt-6 border-t border-line">
         {materials.map((item, index) => (

@@ -1,22 +1,70 @@
 ---
+import type { HoneypotPayload } from '../api/content'
+import LeadPopup from '../../features/leads/components/LeadPopup.vue'
 import Button from './Button.vue'
 import MobileMenu from './MobileMenu.vue'
 
-interface Props { brand: string, phone: string }
-const { brand, phone } = Astro.props
+interface Props {
+  brand: string
+  phone: string
+  honeypot: HoneypotPayload
+}
+const { brand, phone, honeypot } = Astro.props
 const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
 const path = Astro.url.pathname
-const links = [['/kuhni/', 'Кухни'], ['/shkafy/', 'Шкафы'], ['/raboty/', 'Наши работы'], ['/o-nas/', 'О фабрике'], ['/kontakty/', 'Контакты']]
+const links = [
+  ['/kuhni/', 'Кухни'],
+  ['/shkafy/', 'Шкафы'],
+  ['/raboty/', 'Наши работы'],
+  ['/o-nas/', 'О фабрике'],
+  ['/kontakty/', 'Контакты'],
+];
 ---
+
 <header class="fixed inset-x-0 top-0 z-30 h-[60px] border-b border-line bg-canvas min-[810px]:h-16 min-[1200px]:h-[72px]">
   <div class="mx-auto flex h-full max-w-[1360px] items-center gap-6 px-4 min-[810px]:px-6 min-[1200px]:px-8">
-    <a href="/" class="shrink-0 text-2xl font-semibold leading-none tracking-[-.06em] text-ink min-[810px]:text-3xl" aria-label={`${brand} — главная`}>{brand}<span class="text-accent">.</span></a>
-    <nav aria-label="Главное меню" class="ml-auto hidden items-center gap-6 text-sm font-medium min-[1200px]:flex">
-      {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined} class:list={['border-b-2 py-2 transition-colors hover:text-accent', path === href ? 'border-accent text-accent' : 'border-transparent text-ink']}>{label}</a>)}
+    <a
+      href="/"
+      class="shrink-0 text-2xl font-semibold leading-none tracking-[-.06em] text-ink min-[810px]:text-3xl"
+      aria-label={`${brand} — главная`}
+    >
+      {brand}
+      <span class="text-accent">.</span>
+    </a>
+    <nav
+      aria-label="Главное меню"
+      class="ml-auto hidden items-center gap-6 text-sm font-medium min-[1200px]:flex"
+    >
+      {links.map(([href, label]) => (
+        <a
+          href={href}
+          aria-current={path === href ? 'page' : undefined}
+          class:list={[
+            'border-b-2 py-2 transition-colors hover:text-accent',
+            path === href
+              ? 'border-accent text-accent'
+              : 'border-transparent text-ink',
+          ]}
+        >
+          {label}
+        </a>
+      ))}
     </nav>
-    <a href={phoneHref} class="ml-auto hidden whitespace-nowrap text-sm font-medium text-ink hover:text-accent min-[810px]:inline min-[1200px]:ml-6">{phone}</a>
-    <Button href={phoneHref} styling="outline" size="sm" className="ml-auto h-11 min-[810px]:hidden">Позвонить</Button>
-    <Button href="/#raschet" styling="primary" size="md" className="hidden min-[810px]:inline-flex">Рассчитать стоимость</Button>
+    <a
+      href={phoneHref}
+      class="ml-auto hidden whitespace-nowrap text-sm font-medium text-ink hover:text-accent min-[810px]:inline min-[1200px]:ml-6"
+    >
+      {phone}
+    </a>
+    <Button
+      href={phoneHref}
+      styling="outline"
+      size="sm"
+      className="ml-auto h-11 min-[810px]:hidden"
+    >
+      Позвонить
+    </Button>
+    <LeadPopup client:only="vue" sourcePath={path} honeypot={honeypot} />
     <MobileMenu client:load phone={phone} />
   </div>
 </header>

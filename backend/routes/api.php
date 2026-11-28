@@ -3,6 +3,7 @@
 use App\Http\Controllers\PublicContentController;
 use App\Http\Controllers\LeadController;
 use Illuminate\Support\Facades\Route;
+use Spatie\Honeypot\ProtectAgainstSpam;
 
 Route::prefix('v1')->group(function () {
     Route::get('/site', [PublicContentController::class, 'site']);
@@ -17,5 +18,6 @@ Route::prefix('v1')->group(function () {
     Route::get('/models/{slug}', [PublicContentController::class, 'model']);
     Route::get('/articles', [PublicContentController::class, 'articles']);
     Route::get('/articles/{slug}', [PublicContentController::class, 'article']);
-    Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/leads', [LeadController::class, 'store'])
+        ->middleware([ProtectAgainstSpam::class, 'throttle:10,1']);
 });

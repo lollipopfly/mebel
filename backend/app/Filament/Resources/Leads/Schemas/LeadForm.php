@@ -18,14 +18,16 @@ class LeadForm
             ->components([
                 TextInput::make('request_id')->label('Идентификатор заявки')
                     ->required(),
+                TextInput::make('name')->label('Имя'),
                 TextInput::make('contact')->label('Контакт')
                     ->required(),
+                TextInput::make('email')->label('E-mail')
+                    ->email(),
                 TextInput::make('contact_method')->label('Способ связи')
                     ->required()
                     ->default('phone'),
                 TextInput::make('kind')->label('Тип мебели'),
-                TextInput::make('locality')->label('Населённый пункт'),
-                TextInput::make('district')->label('Район'),
+                TextInput::make('form_intent')->label('Контекст формы'),
                 Textarea::make('message')->label('Сообщение')
                     ->columnSpanFull(),
                 TextInput::make('source_path')->label('Страница источника'),
@@ -46,6 +48,9 @@ class LeadForm
                     ->required()
                     ->default('new'),
                 TextInput::make('notification_status')->label('Статус уведомления')
+                    ->required()
+                    ->default('not_configured'),
+                TextInput::make('telegram_status')->label('Статус Telegram')
                     ->required()
                     ->default('not_configured'),
                 Toggle::make('consent')->label('Согласие')

@@ -82,6 +82,7 @@ const schema = crumbs.length
     <DetailPage item={project} type="project" />
     <ContactSection
       path={path}
+      honeypot={site.honeypot}
       kind={project.kind}
       projectId={project.id}
       phone={String(brand.phone || '')}

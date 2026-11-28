@@ -18,6 +18,7 @@
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "astro": "^7.4.8",
     "keen-slider": "^6.8.6",
+    "maska": "^3.2.2",
     "vue": "^3.5.45",
     "zod": "^4.6.7"
   },

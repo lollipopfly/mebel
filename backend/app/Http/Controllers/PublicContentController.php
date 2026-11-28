@@ -6,6 +6,7 @@ use App\Models\{Page, Project, Article, Review, Faq, Setting, Redirect, Furnitur
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Spatie\Honeypot\Honeypot;
 
 class PublicContentController extends Controller
 {
@@ -28,6 +29,7 @@ class PublicContentController extends Controller
     private function pageData(Page $page): array
     {
         $data = $page->toArray();
+        unset($data['body']);
         $data['cover'] = $this->mediaUrl($data['cover']);
         $data['blocks'] = (object) ($data['blocks'] ?? []);
         return $data;
@@ -69,11 +71,15 @@ class PublicContentController extends Controller
     public function site(): JsonResponse
     {
         abort_if(app()->isProduction() && Setting::query()->where('is_demo',true)->exists(), 503, 'Демонстрационные настройки не заменены');
-        return $this->cached('site', fn () => [
+        $response = $this->cached('site', fn () => [
             'settings'=>Setting::query()->pluck('value','key'),
             'reviews'=>Review::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['id','author','city','avatar','rating','subject','body','project_id','is_demo'])->map(fn ($review) => $this->reviewData($review)),
             'faqs'=>Faq::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['page_path','question','answer']),
         ]);
+        $data = $response->getData(true);
+        $data['honeypot'] = app(Honeypot::class)->toArray();
+
+        return response()->json($data)->header('Cache-Control', 'public, max-age=30');
     }
 
     public function pages(): JsonResponse

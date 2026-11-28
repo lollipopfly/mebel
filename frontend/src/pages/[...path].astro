@@ -195,6 +195,7 @@ if (page) {
         </CategoryContent>
         <ContactSection
           path={path}
+          honeypot={site.honeypot}
           kind={path.startsWith('/kuhni')
 ? 'kitchen'
 : 'wardrobe'}
@@ -208,6 +209,7 @@ if (page) {
         <WorksPage projects={projects} pager={pager} path={path} />
         <ContactSection
           path={path}
+          honeypot={site.honeypot}
           phone={String(brand.phone || '')}
           hours={String(brand.hours || '')}
         />
@@ -220,6 +222,7 @@ if (page) {
         {!['/privacy/', '/consent/', '/otzyvy/'].includes(path) && (
           <ContactSection
             path={path}
+            honeypot={site.honeypot}
             phone={String(brand.phone || '')}
             hours={String(brand.hours || '')}
           />

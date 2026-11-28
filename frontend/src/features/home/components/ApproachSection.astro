@@ -1,13 +1,18 @@
 ---
-interface Props {
-  home: Record<string, unknown>
-}
-
-const { home } = Astro.props
-const reasons = [1, 2, 3].map(number => ({
-  title: String(home[`reason_${number}_title`] || ''),
-  body: String(home[`reason_${number}_body`] || ''),
-}));
+const reasons = [
+  {
+    title: 'По вашим размерам',
+    body: 'Мебель встаёт в конкретное помещение: учитываем ниши, углы и расположение коммуникаций.',
+  },
+  {
+    title: 'Цена с составом',
+    body: 'Показываем, какие материалы, механизмы и работы включены в расчёт.',
+  },
+  {
+    title: 'Выбор комплектации',
+    body: 'Сравниваем фасады, столешницы, фурнитуру и наполнение под ваши привычки.',
+  },
+] as const;
 ---
 
 <section

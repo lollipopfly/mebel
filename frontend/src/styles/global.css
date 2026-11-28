@@ -10,6 +10,11 @@
   --color-muted: #625c52;
   --color-line: #d9d0c4;
   --color-control-border: #8b8071;
+  --color-form-surface: #fafaf7;
+  --color-field: #f2f1ec;
+  --color-field-border: #d9d7d0;
+  --color-control: #1d1d1b;
+  --color-placeholder: #8a8882;
   --color-brand: #f26a1b;
   --color-brand-hover: #973a06;
   --color-accent: #b5480a;

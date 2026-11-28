@@ -3,12 +3,18 @@
 namespace Tests\Feature;
 
 use App\Jobs\NotifyLead;
+use App\Jobs\NotifyLeadByTelegram;
+use App\Mail\NewLeadNotification;
 use App\Models\{Lead, Page, Project, FurnitureModel, Setting, User};
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request as ClientRequest;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use RuntimeException;
+use Spatie\Honeypot\Honeypot;
 use Tests\TestCase;
 
 class PublicContentAndLeadTest extends TestCase
@@ -28,15 +34,125 @@ class PublicContentAndLeadTest extends TestCase
     {
         config()->set('services.frontend.key','test-key');
         config()->set('services.leads.email',null);
-        $payload = ['request_id'=>'a49bc0a3-4388-442c-a953-cccf56f64c69','contact'=>'+7 000 000-00-00','contact_method'=>'phone','kind'=>'kitchen','locality'=>'Село Тестовое','source_path'=>'/kuhni/','consent'=>true,'consent_version'=>'2026-11-09'];
+        config()->set('honeypot.amount_of_seconds',0);
+        $payload = ['request_id'=>'a49bc0a3-4388-442c-a953-cccf56f64c69','name'=>'Тест','email'=>'test@example.test','contact'=>'+7 000 000-00-00','contact_method'=>'phone','kind'=>'kitchen','form_intent'=>'header_calc','source_path'=>'/kuhni/','consent'=>true,'consent_version'=>'2026-11-09'];
+        $honeypot = app(Honeypot::class)->toArray();
+        $payload[$honeypot['nameFieldName']] = '';
+        $payload[$honeypot['validFromFieldName']] = $honeypot['encryptedValidFrom'];
         $this->withHeader('X-Frontend-Key','test-key')->postJson('/api/v1/leads',$payload)->assertCreated()->assertJsonPath('accepted',true);
         $this->withHeader('X-Frontend-Key','test-key')->postJson('/api/v1/leads',$payload)->assertOk();
         $this->assertDatabaseCount('leads',1);
         $lead = Lead::firstOrFail();
+        $this->assertSame('header_calc', $lead->form_intent);
         config()->set('services.leads.email','owner@example.test');
-        Mail::shouldReceive('raw')->once()->andThrow(new RuntimeException('Mail service down'));
+        Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('Mail service down'));
         try { (new NotifyLead($lead->id))->handle(); } catch (RuntimeException) {}
         $this->assertDatabaseHas('leads',['id'=>$lead->id,'notification_status'=>'failed']);
+    }
+
+    public function test_email_notification_contains_all_lead_details(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        config()->set('services.leads.email', 'owner@example.test');
+        config()->set('services.frontend.url', 'https://mebel.example/');
+        Mail::fake();
+        $lead = Lead::create([
+            'request_id' => (string) Str::uuid(),
+            'name' => 'Иван',
+            'contact' => '+7 (927) 123-45-67',
+            'email' => 'client@example.test',
+            'contact_method' => 'phone',
+            'kind' => 'kitchen',
+            'form_intent' => 'home_3d',
+            'source_path' => '/kuhni/uglovye/',
+            'message' => "Нужна угловая кухня.\nСветлые фасады.",
+            'project_id' => Project::firstOrFail()->id,
+            'attachments' => ['leads/test/plan.pdf'],
+            'consent' => true,
+            'consent_version' => '2026-11-09',
+            'is_demo' => false,
+        ]);
+
+        (new NotifyLead($lead->id))->handle();
+
+        $this->assertDatabaseHas('leads', ['id' => $lead->id, 'notification_status' => 'sent']);
+        Mail::assertSent(NewLeadNotification::class);
+        $mail = Mail::sent(NewLeadNotification::class)->first();
+        $html = $mail->render();
+        $this->assertTrue($mail->hasTo('owner@example.test'));
+        $this->assertStringContainsString('Иван', $html);
+        $this->assertStringContainsString('+7 (927) 123-45-67', $html);
+        $this->assertStringContainsString('client@example.test', $html);
+        $this->assertStringContainsString('угловая', $html);
+        $this->assertStringContainsString('https://mebel.example/kuhni/uglovye/', $html);
+        $this->assertStringContainsString("/admin/leads/{$lead->id}/edit", $html);
+        $this->assertStringContainsString('plan.pdf', $html);
+        $this->assertStringContainsString('@media only screen and (max-width: 600px)', $html);
+    }
+
+    public function test_honeypot_blocks_missing_or_filled_fields(): void
+    {
+        config()->set('services.frontend.key', 'test-key');
+        config()->set('services.leads.email', null);
+        config()->set('honeypot.amount_of_seconds', 0);
+        $payload = [
+            'request_id' => 'b49bc0a3-4388-442c-a953-cccf56f64c69',
+            'contact' => '+7 000 000-00-00',
+            'contact_method' => 'phone',
+            'source_path' => '/',
+            'consent' => true,
+            'consent_version' => '2026-11-09',
+        ];
+
+        $this->withHeader('X-Frontend-Key', 'test-key')
+            ->postJson('/api/v1/leads', $payload)
+            ->assertStatus(422)
+            ->assertJsonPath('accepted', false);
+
+        $honeypot = app(Honeypot::class)->toArray();
+        $payload[$honeypot['nameFieldName']] = 'spam';
+        $payload[$honeypot['validFromFieldName']] = $honeypot['encryptedValidFrom'];
+
+        $this->withHeader('X-Frontend-Key', 'test-key')
+            ->postJson('/api/v1/leads', $payload)
+            ->assertStatus(422)
+            ->assertJsonPath('accepted', false);
+
+        $this->assertDatabaseCount('leads', 0);
+    }
+
+    public function test_telegram_notification_is_sent_as_safe_plain_text(): void
+    {
+        config()->set('services.telegram.enabled', true);
+        config()->set('services.telegram.bot_token', 'test-token');
+        config()->set('services.telegram.chat_id', '9870350');
+        Http::fake([
+            'api.telegram.org/*' => Http::response(['ok' => true]),
+        ]);
+        $lead = Lead::create([
+            'request_id' => (string) Str::uuid(),
+            'name' => 'Тест',
+            'contact' => '+7 (927) 123-45-67',
+            'contact_method' => 'phone',
+            'kind' => 'kitchen',
+            'form_intent' => 'home_3d',
+            'source_path' => '/',
+            'message' => '<b>Нужна кухня</b>',
+            'attachments' => [],
+            'consent' => true,
+            'consent_version' => '2026-11-09',
+            'telegram_status' => 'pending',
+            'is_demo' => true,
+        ]);
+
+        (new NotifyLeadByTelegram($lead->id))->handle();
+
+        $this->assertDatabaseHas('leads', ['id' => $lead->id, 'telegram_status' => 'sent']);
+        Http::assertSent(fn (ClientRequest $request): bool => str_contains($request->url(), '/sendMessage')
+            && $request['chat_id'] === '9870350'
+            && str_contains($request['text'], 'Новая заявка')
+            && str_contains($request['text'], '<b>Нужна кухня</b>')
+            && ! array_key_exists('parse_mode', $request->data()));
     }
 
     public function test_editorial_change_invalidates_cached_list_and_slug_history_is_direct(): void
@@ -95,14 +211,16 @@ class PublicContentAndLeadTest extends TestCase
         $this->assertNotContains('/shkafy/', $paths);
     }
 
-    public function test_home_copy_changes_without_stale_site_response(): void
+    public function test_brand_setting_changes_without_stale_site_response(): void
     {
         $this->seed(DatabaseSeeder::class);
         $this->getJson('/api/v1/site')->assertOk();
-        $home = Setting::where('key', 'home')->firstOrFail();
-        $copy = $home->value;
-        $copy['hero_line_1'] = 'Новая редакторская строка';
-        $home->update(['value' => $copy]);
-        $this->getJson('/api/v1/site')->assertOk()->assertJsonPath('settings.home.hero_line_1', 'Новая редакторская строка');
+        $brand = Setting::where('key', 'brand')->firstOrFail();
+        $value = $brand->value;
+        $value['name'] = 'Новое имя';
+        $brand->update(['value' => $value]);
+        $site = $this->getJson('/api/v1/site')->assertOk()->json();
+        $this->assertSame('Новое имя', $site['settings']['brand']['name']);
+        $this->assertArrayNotHasKey('home', $site['settings']);
     }
 }

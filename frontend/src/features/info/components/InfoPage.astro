@@ -11,13 +11,15 @@ interface Props {
   reviews: Site['reviews']
 }
 const { page, path, brand, reviews } = Astro.props
-const paragraphs = (page.blocks?.body || '').split('\n').map(paragraph => paragraph.trim()).filter(Boolean)
 const phone = String(brand.phone || '')
 const hours = String(brand.hours || '')
 const isContact = path === '/kontakty/'
 const isReviews = path === '/otzyvy/'
 const isLegal = path === '/privacy/' || path === '/consent/'
 const cover = isContact || isReviews || isLegal ? null : page.cover
+const body = String(page.blocks?.body || '').trim()
+const isRichBody = /<\/?[a-z][\s\S]*>/i.test(body)
+const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph.trim()).filter(Boolean)
 ---
 
 <section class="px-4 pt-8 pb-12 min-[810px]:px-6 min-[810px]:pt-12 min-[810px]:pb-16 min-[1200px]:px-8 min-[1200px]:pb-24">
@@ -44,9 +46,18 @@ const cover = isContact || isReviews || isLegal ? null : page.cover
         </div>
       )}
     </div>
-    {paragraphs.length > 0 && (
+    {body && (
       <div class:list={['mt-6 space-y-4 text-base leading-7 text-muted min-[810px]:mt-8', isLegal ? 'border-t border-line pt-6' : 'max-w-[68ch] rounded-card bg-surface p-6']}>
-        {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        {isRichBody
+? (
+          <div
+            class="[&_a]:font-medium [&_a]:text-accent [&_a]:underline [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:leading-tight [&_h2]:tracking-[-.025em] [&_h2]:text-ink [&_h2:first-child]:mt-0 [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-ink [&_li+_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p+p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6"
+            set:html={body}
+          />
+        )
+: (
+          paragraphs.map(paragraph => <p>{paragraph}</p>)
+        )}
       </div>
     )}
     {isReviews && (

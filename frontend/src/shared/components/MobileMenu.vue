@@ -28,7 +28,7 @@
       >
         <a class="flex min-h-11 items-center border-b border-line" href="/kuhni/">Кухни</a><a class="flex min-h-11 items-center border-b border-line" href="/shkafy/">Шкафы</a><a class="flex min-h-11 items-center border-b border-line" href="/raboty/">Наши работы</a>
         <a class="flex min-h-11 items-center border-b border-line" href="/o-nas/">О фабрике</a><a class="flex min-h-11 items-center border-b border-line" href="/kontakty/">Контакты</a>
-        <Button href="/#raschet" styling="primary" size="md" class-name="mt-4 w-full">
+        <Button type="button" styling="primary" size="md" class-name="mt-4 w-full" @click="openLeadPopup">
           Рассчитать стоимость
         </Button>
         <span class="mt-4 text-sm text-muted"><a :href="phoneHref(phone)" class="font-semibold text-ink">{{ phone }}</a> · Саратов и
@@ -47,6 +47,11 @@ defineProps<{ phone: string }>()
 const open = ref(false)
 const trigger = ref<HTMLButtonElement | null>(null)
 const phoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
+
+function openLeadPopup() {
+  open.value = false
+  window.dispatchEvent(new CustomEvent('mebel:open-lead-popup'))
+}
 
 async function closeMenu() {
   open.value = false

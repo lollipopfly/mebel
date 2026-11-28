@@ -86,12 +86,12 @@ frontend/src/
 - `Article`: `/blog/` и `/blog/{slug}/`; в демоверсии одна статья с ссылками на коммерческие разделы.
 - `Review`, `Faq`, `Setting`, `Lead`, `Redirect` отвечают за отзывы, вопросы, настройки, заявки и историю URL.
 
-Начальные данные создаёт `backend/database/seeders/DatabaseSeeder.php` через `firstOrCreate`, поэтому повторный сидинг сохраняет отредактированные записи. Главные тексты редактируются в настройке `home`, контакты — в `brand`, условия — в `terms`. Не переименовывайте ключи `home` без одновременного изменения шаблона. Тексты категорий и информационных страниц редактируются как `Page`. Изменения опубликованного контента должны появляться в SSR без пересборки Astro.
+Начальные данные создаёт `backend/database/seeders/DatabaseSeeder.php` через `firstOrCreate`, поэтому повторный сидинг сохраняет отредактированные записи. Тексты главной находятся в Astro-компонентах `frontend/src/features/home/components/`, контакты редактируются в настройке `brand`, условия — в `terms`. Тексты категорий и информационных страниц редактируются как `Page`. Изменения опубликованного контента должны появляться в SSR без пересборки Astro.
 
 ## Заявки и доступ
 
 - Браузер отправляет форму на `frontend/src/pages/api/lead.ts`. Этот серверный маршрут проверяет `Origin` и передаёт заявку Laravel с `X-Frontend-Key`; одинаковый `FRONTEND_API_KEY` задаётся в обоих `.env` и не должен попадать в клиентский код.
-- `backend/app/Http/Controllers/LeadController.php` проверяет поля, согласие, частоту запросов, до пяти JPG/PNG/WebP/PDF по 10 МБ и UUID повторной отправки. Запись сохраняется до постановки уведомления `NotifyLead` в очередь. Если почта не настроена или отправка не удалась, заявка остаётся в БД.
+- `backend/app/Http/Controllers/LeadController.php` проверяет поля, согласие, частоту запросов, до пяти JPG/PNG/WebP/PDF по 10 МБ и UUID повторной отправки. Запись сохраняется до постановки уведомлений `NotifyLead` и `NotifyLeadByTelegram` в очередь. Если канал не настроен или отправка не удалась, заявка остаётся в БД; состояния каналов хранятся в `notification_status` и `telegram_status`.
 - Вложения лежат на приватном диске Laravel. Их маршрут скачивания требует авторизованного администратора. Публичные изображения и вложения заявок нельзя смешивать.
 - Администраторов создаёт `php artisan mebel:create-admin email@example.com`; обычный пользователь не имеет доступа к Filament. Пароли и реальные контакты не записывайте в репозиторий.
 
@@ -125,7 +125,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 npm run dev
 ```
 
-Сайт: `http://127.0.0.1:4321/`; Filament: `http://127.0.0.1:8000/admin`. `frontend/.env` использует `BACKEND_URL`; два значения `FRONTEND_API_KEY` должны совпадать. Для production SSR локально: `npm run build`, затем `HOST=127.0.0.1 PORT=4321 node dist/server/entry.mjs` из `frontend/`. Для уведомлений: `php artisan queue:work --tries=3` из `backend/`; адрес получателя задаётся `LEAD_NOTIFICATION_EMAIL` и реальные `MAIL_*`.
+Сайт: `http://127.0.0.1:4321/`; Filament: `http://127.0.0.1:8000/admin`. `frontend/.env` использует `BACKEND_URL`; два значения `FRONTEND_API_KEY` должны совпадать. Для production SSR локально: `npm run build`, затем `HOST=127.0.0.1 PORT=4321 node dist/server/entry.mjs` из `frontend/`. Для уведомлений: `php artisan queue:work --tries=3` из `backend/`; email задаётся `LEAD_NOTIFICATION_EMAIL` и реальными `MAIL_*`, Telegram — `TELEGRAM_NOTIFICATIONS_ENABLED`, `TELEGRAM_BOT_TOKEN` и числовым `TELEGRAM_CHAT_ID`.
 
 Текущий локальный режим использует PHP из комплекта Herd через `php artisan serve`, без доменного прокси. `frontend/.env` направляет серверные запросы Astro к Laravel на `http://127.0.0.1:8000`; `PUBLIC_SITE_URL` указывает на `http://127.0.0.1:4321`. Проверку Origin на `/api/lead` сохраняйте. После изменения `.env` перезапускайте соответствующий процесс.
 

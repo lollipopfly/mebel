@@ -1,16 +1,48 @@
 ---
-import type { Page } from '../../../shared/api/content'
-import ActionLink from '../../../shared/components/ActionLink.astro'
-import { srcsetFor } from '../../../shared/lib/images'
+import { kitchenIntro, wardrobeIntro } from '../directionCopy'
+import DirectionCard from './DirectionCard.astro'
 
-interface Props {
-  home: Record<string, unknown>
-  pages: Page[]
-}
-
-const { home, pages } = Astro.props
-const kitchenPages = pages.filter(item => item.parent_path === '/kuhni/')
-const wardrobePages = pages.filter(item => item.parent_path === '/shkafy/');
+const kitchenLinks = [
+  { href: '/kuhni/uglovye/', label: 'Угловые кухни' },
+  { href: '/kuhni/pryamye/', label: 'Прямые кухни' },
+  { href: '/kuhni/malenkie/', label: 'Маленькие кухни' },
+] as const
+const wardrobeLinks = [
+  { href: '/shkafy/kupe/', label: 'Шкафы-купе' },
+  { href: '/shkafy/vstroennye/', label: 'Встроенные шкафы' },
+  { href: '/shkafy/raspashnye/', label: 'Распашные шкафы' },
+  { href: '/shkafy/uglovye/', label: 'Угловые шкафы' },
+  { href: '/shkafy/v-prihozhuyu/', label: 'Шкафы в прихожую' },
+  { href: '/shkafy/na-balkon/', label: 'Шкафы на балкон' },
+] as const
+const directions = [
+  {
+    href: '/kuhni/',
+    title: 'Кухни на заказ',
+    intro: kitchenIntro,
+    ctaLabel: 'Выбрать кухню',
+    imageSrc: '/images/kitchen-detail.jpg',
+    imageAlt: 'Кухня с рабочей поверхностью и местом для хранения',
+    imageWidth: 1536,
+    imageHeight: 1024,
+    imageSizes: '(min-width: 810px) 55vw, 100vw',
+    links: kitchenLinks,
+    linksLabel: 'Категории кухонь',
+  },
+  {
+    href: '/shkafy/',
+    title: 'Шкафы на заказ',
+    intro: wardrobeIntro,
+    ctaLabel: 'Выбрать шкаф',
+    imageSrc: '/images/wardrobe.jpg',
+    imageAlt: 'Шкаф по размерам помещения',
+    imageWidth: 1200,
+    imageHeight: 800,
+    imageSizes: '(min-width: 1200px) 45vw, (min-width: 810px) 55vw, 100vw',
+    links: wardrobeLinks,
+    linksLabel: 'Категории шкафов',
+  },
+] as const;
 ---
 
 <section
@@ -18,112 +50,22 @@ const wardrobePages = pages.filter(item => item.parent_path === '/shkafy/');
   aria-labelledby="directions-title"
 >
   <div data-reveal class="mx-auto max-w-[1280px]">
-    <div class="mb-8 grid gap-6 min-[810px]:grid-cols-[1fr_.7fr] min-[810px]:items-end">
-      <div>
-        <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">
-          02 / Направления
-        </p>
-        <h2
-          id="directions-title"
-          class="mt-4 font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
-        >
-          Для кухни. Для хранения. Для жизни.
-        </h2>
-      </div>
-      <p class="max-w-[38ch] text-base leading-7 text-muted">
-        Выберите направление, а конфигурацию и детали уточним под ваше
-        помещение.
+    <div class="mb-8 grid gap-6 min-[810px]:grid-cols-[1fr_.7fr] min-[810px]:items-center">
+      <h2
+        id="directions-title"
+        class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
+      >
+        Кухни и шкафы по индивидуальным размерам
+      </h2>
+
+      <p class="max-w-[38ch] text-base leading-7 text-muted min-[810px]:ml-auto">
+        Выберите кухню или шкаф. Конфигурацию, размеры и наполнение подберём под
+        ваше помещение и привычки.
       </p>
     </div>
-    <div class="grid gap-6 min-[810px]:grid-cols-[1.15fr_.85fr] min-[1200px]:gap-6">
-      <article class="overflow-hidden rounded-card border border-transparent bg-surface transition-colors duration-[220ms] ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent">
-        <a
-          href="/kuhni/"
-          class="group block overflow-hidden"
-          aria-label="Смотреть кухни на заказ"
-        >
-          <img
-            src="/images/kitchen-detail.jpg"
-            srcset={srcsetFor('/images/kitchen-detail.jpg')}
-            sizes="(min-width: 810px) 55vw, 100vw"
-            alt="Кухня с рабочей поверхностью и местом для хранения"
-            width="1536"
-            height="1024"
-            loading="lazy"
-            class="aspect-[4/3] w-full object-cover transition-transform duration-[280ms] ease-gratto-quick motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-visible:scale-[1.025] motion-reduce:transition-none"
-          />
-        </a>
-        <div class="p-6 min-[1200px]:p-8">
-          <span class="font-mono text-xs text-accent">01 / Кухни</span>
-          <h3 class="mt-4 font-display text-3xl leading-[34px] tracking-[-.025em] min-[1200px]:text-4xl min-[1200px]:leading-[42px]">
-            Кухни на заказ
-          </h3>
-          <p class="mt-4 max-w-[52ch] text-sm leading-6 text-muted">
-            {String(home.kitchens_intro || '')}
-          </p>
-          <ActionLink href="/kuhni/" className="mt-6">
-            Смотреть кухни
-          </ActionLink>
-          <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-6">
-            {kitchenPages.map(item => (
-              <a
-                href={item.path}
-                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-4 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft hover:text-accent"
-              >
-                <span
-                  aria-hidden="true"
-                  class="size-1.5 rounded-full bg-accent"
-                ></span>
-                {item.h1.split(' на заказ')[0]}
-              </a>
-            ))}
-          </div>
-        </div>
-      </article>
-      <article class="overflow-hidden rounded-card border border-transparent bg-surface transition-colors duration-[220ms] ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent">
-        <a
-          href="/shkafy/"
-          class="group block overflow-hidden"
-          aria-label="Смотреть шкафы на заказ"
-        >
-          <img
-            src="/images/wardrobe.jpg"
-            srcset={srcsetFor('/images/wardrobe.jpg')}
-            sizes="(min-width: 810px) 40vw, 100vw"
-            alt="Шкаф по размерам помещения"
-            width="1200"
-            height="800"
-            loading="lazy"
-            class="aspect-[4/3] w-full object-cover transition-transform duration-[280ms] ease-gratto-quick motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-visible:scale-[1.025] motion-reduce:transition-none"
-          />
-        </a>
-        <div class="p-6 min-[1200px]:p-8">
-          <span class="font-mono text-xs text-accent">02 / Шкафы</span>
-          <h3 class="mt-4 font-display text-3xl leading-[34px] tracking-[-.025em] min-[1200px]:text-4xl min-[1200px]:leading-[42px]">
-            Шкафы на заказ
-          </h3>
-          <p class="mt-4 max-w-[52ch] text-sm leading-6 text-muted">
-            {String(home.wardrobes_intro || '')}
-          </p>
-          <ActionLink href="/shkafy/" className="mt-6">
-            Смотреть шкафы
-          </ActionLink>
-          <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-6">
-            {wardrobePages.map(item => (
-              <a
-                href={item.path}
-                class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-4 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft hover:text-accent"
-              >
-                <span
-                  aria-hidden="true"
-                  class="size-1.5 rounded-full bg-accent"
-                ></span>
-                {item.h1.split(' на заказ')[0]}
-              </a>
-            ))}
-          </div>
-        </div>
-      </article>
+
+    <div class="grid gap-6 min-[1200px]:grid-cols-[1.1fr_.9fr]">
+      {directions.map(direction => <DirectionCard {...direction} />)}
     </div>
   </div>
 </section>
