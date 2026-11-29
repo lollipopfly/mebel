@@ -1,47 +1,43 @@
 ---
 import type { Site } from '../../../shared/api/content'
-import ActionLink from '../../../shared/components/ActionLink.astro'
+import Button from '../../../shared/components/Button.vue'
+import TestimonialsCarousel from './TestimonialsCarousel.vue'
 
 interface Props {
   reviews: Site['reviews']
   isDemo: boolean
 }
-const { reviews, isDemo } = Astro.props
-const [first, ...others] = reviews.slice(0, 3)
+const { reviews, isDemo } = Astro.props;
 ---
 
-{first && (
-  <section class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]" aria-labelledby="home-testimonials-title">
-    <div class="mx-auto max-w-[1280px]">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-5">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">Отзывы / После установки</p>
-          <h2 id="home-testimonials-title" class="mt-4 font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]">Слова тех, кто уже заказал</h2>
-        </div>
-        <ActionLink href="/otzyvy/">Смотреть все отзывы</ActionLink>
+{reviews.length > 0 && (
+  <section
+    class="px-4 py-16 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
+    aria-labelledby="home-testimonials-title"
+  >
+    <div
+      data-reveal
+      class="mx-auto grid max-w-[1280px] grid-cols-1 min-[810px]:grid-cols-[minmax(0,1fr)_auto] min-[810px]:items-end min-[810px]:gap-x-6"
+    >
+      <h2
+        id="home-testimonials-title"
+        class="max-w-[13ch] text-balance font-display text-3xl font-[350] leading-[1.08] tracking-[-.04em] min-[810px]:col-start-1 min-[810px]:row-start-1 min-[810px]:text-4xl min-[1200px]:text-5xl"
+      >
+        Слова тех, кто уже заказал
+      </h2>
+
+      <div class="mt-8 min-[810px]:col-span-2 min-[810px]:row-start-2 min-[810px]:mt-12">
+        <TestimonialsCarousel client:load reviews={reviews} isDemo={isDemo} />
       </div>
-      <div class="grid gap-5 min-[810px]:grid-cols-[1.15fr_.85fr] min-[1200px]:gap-6">
-        <figure class="flex flex-col justify-between rounded-[26px] bg-surface p-6 min-[810px]:min-h-[420px] min-[1200px]:p-10">
-          <span class="font-mono text-xs uppercase tracking-[.06em] text-accent">01 / Отзыв о заказе</span>
-          <blockquote class="my-10 max-w-[28ch] font-display text-[24px] font-[350] leading-[1.28] tracking-[-.03em] min-[810px]:text-[30px] min-[1200px]:text-[34px]">«{first.body}»</blockquote>
-          <figcaption class="flex flex-wrap justify-between gap-2 border-t border-line pt-5 text-sm">
-            <span class="font-medium">{first.author}</span>
-            <span class="text-muted">{first.subject}{isDemo ? ' · тестовая запись' : ''}</span>
-          </figcaption>
-        </figure>
-        <div class="grid gap-5">
-          {others.map((review, index) => (
-            <figure class="flex flex-col justify-between rounded-[18px] bg-surface-soft p-6">
-              <span class="font-mono text-xs text-accent">0{index + 2} / Отзыв о заказе</span>
-              <blockquote class="my-7 text-base leading-7 text-ink">«{review.body}»</blockquote>
-              <figcaption class="flex flex-wrap justify-between gap-2 border-t border-line pt-4 text-sm">
-                <span class="font-medium">{review.author}</span>
-                <span class="text-muted">{review.subject}{isDemo ? ' · тестовая запись' : ''}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
+
+      <Button
+        href="/otzyvy/"
+        styling="outline"
+        size="md"
+        className="mt-6 justify-self-center min-[810px]:col-start-2 min-[810px]:row-start-1 min-[810px]:mt-0 min-[810px]:justify-self-end"
+      >
+        Смотреть все отзывы
+      </Button>
     </div>
   </section>
 )}

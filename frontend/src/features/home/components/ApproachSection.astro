@@ -1,0 +1,49 @@
+---
+const reasons = [
+  {
+    title: 'По вашим размерам',
+    body: 'Мебель встаёт в конкретное помещение: учитываем ниши, углы и расположение коммуникаций.',
+  },
+  {
+    title: 'Цена с составом',
+    body: 'Показываем, какие материалы, механизмы и работы включены в расчёт.',
+  },
+  {
+    title: 'Выбор комплектации',
+    body: 'Сравниваем фасады, столешницы, фурнитуру и наполнение под ваши привычки.',
+  },
+] as const;
+---
+
+<section
+  class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
+  aria-labelledby="approach-title"
+>
+  <div data-reveal class="mx-auto grid max-w-[1280px] gap-8 min-[1200px]:grid-cols-[.8fr_1.2fr] min-[1200px]:gap-16">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">
+        01 / Наш подход
+      </p>
+      <h2
+        id="approach-title"
+        class="mt-4 max-w-[16ch] font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
+      >
+        Мебель начинается с вашего пространства
+      </h2>
+      <p class="mt-6 max-w-[38ch] text-base leading-7 text-muted">
+        От задачи и размеров — к продуманной комплектации и понятному расчёту.
+      </p>
+    </div>
+    <div class="border-t border-line">
+      {reasons.map((reason, index) => (
+        <article class="grid gap-4 border-b border-line py-6 min-[810px]:grid-cols-[3rem_minmax(0,.8fr)_minmax(0,1fr)] min-[810px]:gap-6 min-[810px]:py-8">
+          <span class="font-mono text-xs text-accent">0{index + 1}</span>
+          <h3 class="max-w-[16ch] font-display text-xl leading-7 tracking-[-.025em] min-[1200px]:leading-8">
+            {reason.title}
+          </h3>
+          <p class="max-w-[48ch] text-sm leading-6 text-muted">{reason.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

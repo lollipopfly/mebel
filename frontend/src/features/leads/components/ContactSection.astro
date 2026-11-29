@@ -1,22 +1,92 @@
 ---
-import ContactInfo from './ContactInfo.astro'
+import type { HoneypotPayload } from '../../../shared/api/content'
 import LeadForm from './LeadForm.vue'
 
 interface Props {
   path: string
+  honeypot: HoneypotPayload
   kind?: string
   projectId?: number
   phone: string
   hours: string
+  intent?: string
+  heading?: string
+  description?: string
+  successTitle?: string
+  successMessage?: string
 }
-const { path, kind, projectId, phone, hours } = Astro.props;
+
+const {
+  path,
+  honeypot,
+  kind,
+  projectId,
+  intent = 'calculation',
+  heading,
+  successTitle = 'Заявка принята',
+  successMessage = 'Свяжемся в рабочее время, уточним детали и подготовим тестовый 3D-проект.',
+} = Astro.props;
 ---
 
-<section class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]" id="raschet">
-  <div class="mx-auto grid max-w-[1280px] gap-8 rounded-[26px] bg-dark p-5 text-on-dark min-[810px]:p-7 min-[1200px]:grid-cols-[.85fr_1.15fr] min-[1200px]:gap-16 min-[1200px]:p-10">
-    <ContactInfo phone={phone} hours={hours} />
-    <div class="rounded-[18px] bg-surface p-5 text-ink min-[810px]:p-8">
-      <LeadForm client:load sourcePath={path} kind={kind} projectId={projectId} />
+<section
+  id="raschet"
+  aria-labelledby="calculation-title"
+  class="scroll-mt-[60px] px-4 py-9 min-[480px]:py-10 min-[680px]:px-5 min-[810px]:scroll-mt-16 min-[810px]:px-6 min-[810px]:py-12 min-[1200px]:scroll-mt-[72px] min-[1200px]:px-8 min-[1200px]:py-16"
+>
+  <div
+    data-reveal
+    class="relative isolate mx-auto grid max-w-[1280px] items-center gap-5 overflow-hidden rounded-panel bg-dark p-4 text-on-dark min-[480px]:p-5 min-[680px]:gap-6 min-[810px]:p-6 min-[1000px]:grid-cols-[.82fr_1.18fr] min-[1000px]:gap-8 min-[1200px]:gap-10 min-[1200px]:p-6"
+  >
+    <img
+      src="/images/form-kitchen.jpg"
+      sizes="(min-width: 1280px) 1280px, 100vw"
+      alt="Фон для формы получите бесплатный дизайн-проект"
+      aria-hidden="true"
+      width="1076"
+      height="614"
+      loading="lazy"
+      decoding="async"
+      class="pointer-events-none absolute inset-0 -z-20 size-full object-cover object-center"
+    />
+
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 bg-dark/60"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-dark/55 via-dark/15 to-transparent max-[999px]:bg-linear-to-b max-[999px]:from-dark/35 max-[999px]:via-dark/10 max-[999px]:to-dark/45"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 min-w-0">
+      <h2
+        id="calculation-title"
+        class="mt-3 max-w-[18ch] text-balance font-display text-[clamp(2rem,6vw,3rem)] font-bold leading-[1.12] tracking-[-.035em] min-[810px]:mt-4"
+      >
+        <slot name="heading">{heading}</slot>
+      </h2>
+    </div>
+
+    <div class="relative z-10 w-full rounded-[24px] bg-form-surface p-4 text-ink min-[480px]:p-5 min-[810px]:rounded-[28px] min-[810px]:p-7 min-[1000px]:max-w-[660px] min-[1000px]:justify-self-end min-[1200px]:p-8">
+      <LeadForm
+        client:load
+        sourcePath={path}
+        honeypot={honeypot}
+        kind={kind}
+        projectId={projectId}
+        intent={intent}
+        headingId="lead-form-title"
+        showName={true}
+        showKind={false}
+        showEmail={false}
+        showMessage={false}
+        showFiles={false}
+        keepHeightOnSuccess={true}
+        submitLabel="Получить 3D-проект"
+        successTitle={successTitle}
+        successMessage={successMessage}
+      />
     </div>
   </div>
 </section>

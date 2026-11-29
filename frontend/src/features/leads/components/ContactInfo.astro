@@ -9,27 +9,27 @@ const { phone, hours } = Astro.props;
 ---
 
 <div>
-  <p class="mb-5 font-mono text-xs uppercase tracking-[.06em] text-[#e4a68f]">
+  <p class="mb-6 font-mono text-xs uppercase tracking-[.06em] text-on-dark-muted">
     Предварительный расчёт
   </p>
-  <h2 class="font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]">
+  <h2 class="text-balance font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl">
     Расскажите о вашей мебели
   </h2>
-  <p class="mt-7 max-w-md text-base leading-7 text-on-dark-muted">
+  <p class="mt-6 max-w-md text-base leading-7 text-on-dark-muted">
     Пришлите размеры, план или фото. Обсудим планировку, материалы и состав комплектации. После
     замера уточним проект и итоговую цену.
   </p>
-  <div class="mt-10 border-t border-on-dark/25 pt-7">
+  <div class="mt-8 border-t border-on-dark/25 pt-6">
     <p class="mb-2 font-mono text-xs uppercase tracking-[.06em] text-on-dark-muted">
       Связаться напрямую
     </p>
     <a
       href={`tel:${phone.replace(/[^+\d]/g, '')}`}
-      class="inline-flex items-center gap-3 text-xl font-medium min-[810px]:text-2xl"
+      class="inline-flex items-center gap-4 text-xl font-medium min-[810px]:text-2xl"
     >
       <Icon name="phone" size={22} />
       {phone}
     </a>
-    <p class="mt-1 text-xs text-on-dark-muted">{hours} · Саратов и область</p>
+    <p class="mt-2 text-xs text-on-dark-muted">{hours} · Саратов и область</p>
   </div>
 </div>

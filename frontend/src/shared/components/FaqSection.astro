@@ -4,18 +4,32 @@ import FaqAccordion from './FaqAccordion.vue'
 interface Props {
   faqs: { question: string, answer: string }[]
 }
-const { faqs } = Astro.props
+
+const { faqs } = Astro.props;
 ---
 
 {faqs.length > 0 && (
-  <section class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]" aria-labelledby="faq-title">
-    <div class="mx-auto grid max-w-[1280px] gap-8 min-[1200px]:grid-cols-[.72fr_1.28fr] min-[1200px]:gap-16">
+  <section
+    class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
+    aria-labelledby="faq-title"
+  >
+    <div
+      data-reveal
+      class="mx-auto grid max-w-[1280px] gap-8 min-[1200px]:grid-cols-[.72fr_1.28fr] min-[1200px]:gap-16"
+    >
       <div>
-        <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">Вопросы и ответы / 07</p>
-        <h2 id="faq-title" class="mt-4 max-w-[14ch] font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]">Перед тем как начать</h2>
-        <p class="mt-5 max-w-[34ch] text-base leading-7 text-muted">Собрали ответы о расчёте, замере, изготовлении и доставке.</p>
+        <h2
+          id="faq-title"
+          class="max-w-[14ch] text-balance font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
+        >
+          Частые вопросы
+        </h2>
+        <p class="mt-6 max-w-[34ch] text-base leading-7 text-muted">
+          Собрали ответы о расчёте, замере, изготовлении и доставке.
+        </p>
       </div>
-      <div><FaqAccordion faqs={faqs} client:load /></div>
+
+      <FaqAccordion faqs={faqs} client:load />
     </div>
   </section>
 )}

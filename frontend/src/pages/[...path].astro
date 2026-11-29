@@ -100,7 +100,6 @@ try {
 if (status !== 200)
 Astro.response.status = status
 const brand = site?.settings.brand || {}
-const terms = site?.settings.terms || {}
 const title
   = page?.title
     || (pageKind === 'works'
@@ -184,7 +183,6 @@ if (page) {
           siblings={siblings}
           pager={pager}
           faqs={site.faqs}
-          delivery={String(terms.delivery || '')}
         >
           <ProjectGrid
             slot="projects"
@@ -197,6 +195,7 @@ if (page) {
         </CategoryContent>
         <ContactSection
           path={path}
+          honeypot={site.honeypot}
           kind={path.startsWith('/kuhni')
 ? 'kitchen'
 : 'wardrobe'}
@@ -210,6 +209,7 @@ if (page) {
         <WorksPage projects={projects} pager={pager} path={path} />
         <ContactSection
           path={path}
+          honeypot={site.honeypot}
           phone={String(brand.phone || '')}
           hours={String(brand.hours || '')}
         />
@@ -222,6 +222,7 @@ if (page) {
         {!['/privacy/', '/consent/', '/otzyvy/'].includes(path) && (
           <ContactSection
             path={path}
+            honeypot={site.honeypot}
             phone={String(brand.phone || '')}
             hours={String(brand.hours || '')}
           />

@@ -11,15 +11,15 @@ interface Props {
 const { projects, title, portfolio = false } = Astro.props
 ---
 
-<section class="px-4 py-12 min-[810px]:px-7 min-[810px]:py-16 min-[1200px]:px-10 min-[1200px]:py-[88px]" id="proekty" aria-labelledby="project-grid-title">
+<section class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24" id="proekty" aria-labelledby="project-grid-title">
   <div class="mx-auto max-w-[1280px]">
-    <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <h2 id="project-grid-title" class="font-display text-[32px] font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-[40px] min-[1200px]:text-[48px]">{title}</h2>
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <h2 id="project-grid-title" class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl">{title}</h2>
       {!portfolio && <ActionLink href="/raboty/">Все проекты</ActionLink>}
     </div>
     {projects.length > 0
 ? (
-      <div class="grid gap-4 min-[810px]:grid-cols-2 min-[810px]:gap-5 min-[1200px]:grid-cols-3 min-[1200px]:gap-6">
+      <div class="grid gap-4 min-[810px]:grid-cols-2 min-[810px]:gap-6 min-[1200px]:grid-cols-3 min-[1200px]:gap-6">
         {projects.map((project, index) => {
           const image = project.images?.[0]
           const wide = portfolio && index === 0 && projects.length > 1
@@ -38,7 +38,7 @@ const { projects, title, portfolio = false } = Astro.props
               {details && <p class="mt-2 text-sm leading-5 text-muted">{details}</p>}
               <p class="mt-4 text-sm font-semibold tabular-nums">{project.price ? `${project.price.toLocaleString('ru-RU')} ₽` : 'По расчёту'}</p>
               {project.price_type === 'historical' && project.price && project.price_date && (
-                <p class="mt-1 text-sm text-muted">Цена комплектации на <time datetime={project.price_date.slice(0, 10)}>{project.price_date.slice(0, 10).split('-').reverse().join('.')}</time></p>
+                <p class="mt-2 text-sm text-muted">Цена комплектации на <time datetime={project.price_date.slice(0, 10)}>{project.price_date.slice(0, 10).split('-').reverse().join('.')}</time></p>
               )}
             </ListingCard>
           )
@@ -46,7 +46,7 @@ const { projects, title, portfolio = false } = Astro.props
       </div>
     )
 : (
-      <p class="rounded-[18px] bg-surface p-5 text-muted">Подходящих проектов пока нет.</p>
+      <p class="rounded-card bg-surface p-6 text-muted">Подходящих проектов пока нет.</p>
     )}
   </div>
 </section>

@@ -6,6 +6,7 @@ export default antfu({
   typescript: true,
   ignores: ['dist/**', '.astro/**'],
   rules: {
+    'vue/block-order': ['error', { order: ['template', 'script', 'style'] }],
     'style/padding-line-between-statements': [
       'error',
       { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },

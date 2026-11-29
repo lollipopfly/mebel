@@ -1,19 +1,3 @@
-<script setup lang="ts">
-import { nextTick, ref } from 'vue'
-import Icon from './Icon.vue'
-
-defineProps<{ phone: string }>()
-const open = ref(false)
-const trigger = ref<HTMLButtonElement | null>(null)
-const phoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
-
-async function closeMenu() {
-  open.value = false
-  await nextTick()
-  trigger.value?.focus()
-}
-</script>
-
 <template>
   <div class="ml-auto min-[1200px]:hidden" @keydown.esc="closeMenu">
     <button
@@ -39,15 +23,39 @@ async function closeMenu() {
         v-if="open"
         id="mobile-nav"
         aria-label="Мобильное меню"
-        class="absolute inset-x-0 top-full z-30 grid gap-1 border-t border-line bg-surface px-4 py-5 text-xl font-medium shadow-lg min-[810px]:px-7 min-[1200px]:hidden"
+        class="absolute inset-x-0 top-full z-30 grid gap-2 border-t border-line bg-surface px-4 py-6 text-xl font-medium shadow-lg min-[810px]:px-6 min-[1200px]:hidden"
         @click="open = false"
       >
         <a class="flex min-h-11 items-center border-b border-line" href="/kuhni/">Кухни</a><a class="flex min-h-11 items-center border-b border-line" href="/shkafy/">Шкафы</a><a class="flex min-h-11 items-center border-b border-line" href="/raboty/">Наши работы</a>
         <a class="flex min-h-11 items-center border-b border-line" href="/o-nas/">О фабрике</a><a class="flex min-h-11 items-center border-b border-line" href="/kontakty/">Контакты</a>
-        <a href="/#raschet" class="mt-3 flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-accent bg-accent px-5 text-sm font-semibold text-on-dark transition-[background-color,transform] duration-[170ms] ease-gratto-quick motion-safe:active:translate-y-px [@media(hover:hover)]:hover:bg-accent-hover"><span aria-hidden="true" class="size-1.5 rounded-full bg-on-dark" />Рассчитать стоимость</a>
-        <span class="mt-3 text-sm text-muted"><a :href="phoneHref(phone)" class="font-semibold text-ink">{{ phone }}</a> · Саратов и
+        <Button type="button" styling="primary" size="md" class-name="mt-4 w-full" @click="openLeadPopup">
+          Рассчитать стоимость
+        </Button>
+        <span class="mt-4 text-sm text-muted"><a :href="phoneHref(phone)" class="font-semibold text-ink">{{ phone }}</a> · Саратов и
           область</span>
       </nav>
     </Transition>
   </div>
 </template>
+
+<script setup lang="ts">
+import { nextTick, ref } from 'vue'
+import Button from './Button.vue'
+import Icon from './Icon.vue'
+
+defineProps<{ phone: string }>()
+const open = ref(false)
+const trigger = ref<HTMLButtonElement | null>(null)
+const phoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
+
+function openLeadPopup() {
+  open.value = false
+  window.dispatchEvent(new CustomEvent('mebel:open-lead-popup'))
+}
+
+async function closeMenu() {
+  open.value = false
+  await nextTick()
+  trigger.value?.focus()
+}
+</script>

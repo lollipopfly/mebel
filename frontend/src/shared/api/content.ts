@@ -82,20 +82,33 @@ const articleSchema = z.object({
   updated_at: z.string(),
   indexable: z.boolean(),
 })
+const reviewSchema = z.object({
+  id: z.number(),
+  author: z.string(),
+  city: z.string().nullable().optional().default(null),
+  subject: z.string(),
+  body: z.string(),
+  project_id: z.number().nullable(),
+  rating: z.number().int().min(1).max(5).optional().default(5),
+  avatar: z.string().nullable().optional().default(null),
+})
+const honeypotSchema = z.object({
+  enabled: z.boolean(),
+  nameFieldName: z.string(),
+  unrandomizedNameFieldName: z.string(),
+  validFromFieldName: z.string(),
+  encryptedValidFrom: z.string(),
+  withCsp: z.boolean(),
+})
 const siteSchema = z.object({
   settings: z.record(z.string(), z.record(z.string(), z.unknown())),
-  reviews: z.array(z.object({
-    id: z.number(),
-    author: z.string(),
-    subject: z.string(),
-    body: z.string(),
-    project_id: z.number().nullable(),
-  })),
+  reviews: z.array(reviewSchema),
   faqs: z.array(z.object({
     page_path: z.string(),
     question: z.string(),
     answer: z.string(),
   })),
+  honeypot: honeypotSchema,
 })
 
 export type Page = z.infer<typeof pageSchema>
@@ -103,6 +116,8 @@ export type Project = z.infer<typeof projectSchema>
 export type ProjectPage = z.infer<typeof projectPageSchema>
 export type FurnitureModel = z.infer<typeof furnitureModelSchema>
 export type Article = z.infer<typeof articleSchema>
+export type Review = z.infer<typeof reviewSchema>
+export type HoneypotPayload = z.infer<typeof honeypotSchema>
 export type Site = z.infer<typeof siteSchema>
 
 export class ApiError extends Error {

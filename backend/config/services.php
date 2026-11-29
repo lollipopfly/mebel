@@ -5,7 +5,15 @@ return [
         'key' => env('FRONTEND_API_KEY'),
         'url' => env('FRONTEND_URL', 'http://127.0.0.1:4321/'),
     ],
-    'leads' => ['email' => env('LEAD_NOTIFICATION_EMAIL')],
+    'leads' => [
+        'email' => env('LEAD_NOTIFICATION_EMAIL'),
+        'timezone' => env('LEAD_NOTIFICATION_TIMEZONE', 'Europe/Moscow'),
+    ],
+    'telegram' => [
+        'enabled' => env('TELEGRAM_NOTIFICATIONS_ENABLED', false),
+        'bot_token' => env('TELEGRAM_BOT_TOKEN'),
+        'chat_id' => env('TELEGRAM_CHAT_ID'),
+    ],
 
     /*
     |--------------------------------------------------------------------------

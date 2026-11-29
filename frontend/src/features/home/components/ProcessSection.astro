@@ -1,0 +1,148 @@
+---
+import ProcessCard from './ProcessCard.astro'
+
+interface Step {
+  number: string
+  title: string
+  description: string
+  link?: {
+    href: string
+    label: string
+  }
+}
+
+const steps: Step[] = [
+  {
+    number: '01',
+    title: 'Обсудим задачу и оценим стоимость',
+    description:
+      'До выезда уточним пожелания и исходные данные. Подготовим предварительный расчёт стоимости.',
+  },
+  {
+    number: '02',
+    title: 'Приедем на замер',
+    description:
+      'Снимем размеры, проверим углы и коммуникации. Затем уточним конфигурацию и материалы.',
+    link: {
+      href: '/zamer/',
+      label: 'Как проходит замер',
+    },
+  },
+  {
+    number: '03',
+    title: 'Соберём проект и комплектацию',
+    description:
+      'Согласуем расположение секций, материалы, фурнитуру и наполнение.',
+  },
+  {
+    number: '04',
+    title: 'Подпишем договор и согласуем оплату',
+    description: 'Зафиксируем итоговую стоимость, сроки и порядок оплаты.',
+  },
+  {
+    number: '05',
+    title: 'Изготовим мебель по проекту',
+    description:
+      'Запустим производство после согласования проекта. Перед готовностью согласуем дату доставки.',
+  },
+  {
+    number: '06',
+    title: 'Доставим и установим мебель',
+    description:
+      'Привезём, поднимем, установим и проверим мебель вместе с вами.',
+    link: {
+      href: '/dostavka-i-sborka/',
+      label: 'Доставка и сборка',
+    },
+  },
+]
+const dotDigits: Record<string, string[]> = {
+  0: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+  1: ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  2: ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
+  3: ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+  4: ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  5: ['11111', '10000', '10000', '11110', '00001', '00001', '11110'],
+  6: ['01110', '10000', '10000', '11110', '10001', '10001', '01110'],
+  7: ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  8: ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  9: ['01110', '10001', '10001', '01111', '00001', '00001', '01110'],
+}
+
+function dotNumberPath(value: string) {
+  return value
+    .split('')
+    .flatMap((digit, digitIndex) =>
+      (dotDigits[digit] || []).flatMap((row, rowIndex) =>
+        row
+          .split('')
+          .flatMap((dot, columnIndex) => {
+            if (dot !== '1')
+              return []
+
+            const x = digitIndex * 28 + columnIndex * 4 + 1.5
+            const y = rowIndex * 4 + 1.5
+
+            return [`M${x - 1.45} ${y}a1.45 1.45 0 1 0 2.9 0a1.45 1.45 0 1 0-2.9 0`]
+          }),
+      ),
+    )
+    .join('')
+}
+---
+
+<section
+  class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
+  aria-labelledby="process-title"
+>
+  <div data-reveal class="mx-auto max-w-[1280px]">
+    <div class="grid gap-4 min-[810px]:gap-6 min-[1200px]:grid-cols-[.8fr_1.2fr] min-[1200px]:items-center min-[1200px]:gap-16">
+      <h2
+        id="process-title"
+        class="max-w-[16ch] text-balance font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
+      >
+        Понятный путь к готовой мебели
+      </h2>
+
+      <p class="w-full text-sm leading-6 text-muted min-[810px]:text-base min-[810px]:leading-7 min-[1200px]:ml-auto min-[1200px]:max-w-[52ch]">
+        Сначала уточняем помещение и задачу, затем согласуем проект,
+        комплектацию, стоимость и сроки. Все изменения фиксируем до запуска
+        производства.
+      </p>
+    </div>
+
+    <ol
+      class="mt-8 grid gap-4 min-[810px]:grid-cols-2 min-[810px]:gap-4 min-[1200px]:grid-cols-3"
+      aria-label="Порядок заказа"
+    >
+      {steps.map(step => (
+        <ProcessCard href={step.link?.href}>
+          <Fragment slot="number">
+            <span class="sr-only">{step.number}</span>
+            <div class="h-[27px] flex-none overflow-hidden transition-[height] duration-[500ms] ease-gratto-reveal group-focus-within:h-[11px] group-hover:h-[11px] motion-reduce:transition-none">
+              <div
+                class="origin-top-left text-brand transition-[color,transform] duration-[500ms] ease-gratto-reveal group-focus-within:scale-[.41] group-focus-within:text-white group-hover:scale-[.41] group-hover:text-white motion-reduce:transition-none"
+                aria-hidden="true"
+              >
+                <svg
+                  width="46"
+                  height="27"
+                  viewBox="0 0 46 27"
+                  fill="currentColor"
+                  class="block"
+                >
+                  <path d={dotNumberPath(step.number)} />
+                </svg>
+              </div>
+            </div>
+          </Fragment>
+          <Fragment slot="title">{step.title}</Fragment>
+          <Fragment slot="description">{step.description}</Fragment>
+          {step.link && (
+            <Fragment slot="action">{step.link.label}</Fragment>
+          )}
+        </ProcessCard>
+      ))}
+    </ol>
+  </div>
+</section>

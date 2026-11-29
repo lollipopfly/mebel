@@ -10,7 +10,7 @@ const { title, lead, label, centered = false } = Astro.props
 
 <div class:list={['min-w-0', centered && 'text-center']}>
   {label && <p class="mb-4 font-mono text-xs tracking-[.06em] text-accent uppercase">{label}</p>}
-  <h1 class:list={['font-display text-[40px] font-[350] leading-[1.08] tracking-[-.04em] wrap-break-word min-[810px]:text-[60px] min-[1200px]:text-[76px]', centered && 'text-balance']}>{title}</h1>
-  {lead && <p class:list={['mt-5 max-w-[52ch] text-[17px] leading-[1.55] text-muted min-[1200px]:text-lg', centered && 'mx-auto']}>{lead}</p>}
+  <h1 class:list={['font-display text-4xl font-[350] leading-[1.08] tracking-[-.04em] wrap-break-word min-[810px]:text-6xl min-[1200px]:text-7xl', centered && 'text-balance']}>{title}</h1>
+  {lead && <p class:list={['mt-6 max-w-[52ch] text-lg leading-[1.55] text-muted', centered && 'mx-auto']}>{lead}</p>}
   <slot />
 </div>

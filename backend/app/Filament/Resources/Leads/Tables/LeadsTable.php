@@ -17,15 +17,17 @@ class LeadsTable
             ->columns([
                 TextColumn::make('request_id')
                     ->searchable(),
+                TextColumn::make('name')
+                    ->searchable(),
                 TextColumn::make('contact')
+                    ->searchable(),
+                TextColumn::make('email')
                     ->searchable(),
                 TextColumn::make('contact_method')
                     ->searchable(),
                 TextColumn::make('kind')
                     ->searchable(),
-                TextColumn::make('locality')
-                    ->searchable(),
-                TextColumn::make('district')
+                TextColumn::make('form_intent')
                     ->searchable(),
                 TextColumn::make('source_path')
                     ->searchable(),
@@ -35,6 +37,8 @@ class LeadsTable
                 TextColumn::make('status')
                     ->searchable(),
                 TextColumn::make('notification_status')
+                    ->searchable(),
+                TextColumn::make('telegram_status')
                     ->searchable(),
                 IconColumn::make('consent')
                     ->boolean(),
