@@ -8,13 +8,12 @@ import ErrorPage from '../shared/components/ErrorPage.astro'
 const data = await Promise.all([
   api.site(),
   api.page('/'),
-  api.projects(),
 ]).catch(() => null)
 
 if (!data)
 Astro.response.status = 503
 
-const [site, page, projects] = data || [null, null, []]
+const [site, page] = data || [null, null]
 const brand = site?.settings.brand || {}
 const org = {
   '@type': 'Organization',
@@ -38,7 +37,7 @@ const org = {
     indexable={page.indexable}
     schema={[org]}
   >
-    <HomeContent site={site} page={page} projects={projects} />
+    <HomeContent site={site} page={page} />
     <ContactSection
       path="/"
       honeypot={site.honeypot}

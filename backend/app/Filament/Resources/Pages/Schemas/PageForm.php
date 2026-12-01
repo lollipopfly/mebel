@@ -37,6 +37,7 @@ class PageForm
                 TextInput::make('h1')->label('H1 — заголовок на странице')
                     ->required(),
                 Textarea::make('intro')->label('Вступление')
+                    ->visible(fn (Get $get): bool => $get('template') !== 'home')
                     ->columnSpanFull(),
                 RichEditor::make('body')->label('Текст страницы')
                     ->visible(fn (Get $get): bool => $get('template') === 'info')
