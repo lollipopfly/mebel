@@ -1,0 +1,53 @@
+---
+import Button from '../../../shared/components/Button.vue';
+---
+
+<section
+  class="bg-surface-soft px-4 py-12 lg:px-6 lg:py-16 xl:px-8 xl:py-24"
+  aria-labelledby="home-about-title"
+>
+  <div
+    data-reveal
+    class="mx-auto grid max-w-[1280px] items-start gap-8 lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:gap-x-12 lg:gap-y-8 xl:gap-x-16"
+  >
+    <div class="lg:col-start-1 lg:row-start-1">
+      <h2
+        id="home-about-title"
+        class="max-w-[13ch] text-balance font-display text-3xl font-[350] leading-[1.08] tracking-[-.04em] lg:text-4xl xl:text-5xl"
+      >
+        Собственное производство кухонь и шкафов
+      </h2>
+      <div class="mt-6 space-y-4 text-base leading-7 text-muted">
+        <p>
+          Делаем мебель по индивидуальным размерам для квартир и домов.
+          Учитываем планировку, коммуникации, технику и хранение.
+        </p>
+        <p>
+          Над заказами работают наши замерщики, дизайнеры и мастера в цехе.
+          Проектируем мебель и изготавливаем её на собственном оборудовании.
+        </p>
+      </div>
+    </div>
+
+    <figure class="overflow-hidden rounded-panel bg-surface lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <img
+        src="/images/about-us.jpg"
+        alt="Мастер подаёт мебельные панели в станок в производственном цехе"
+        width="3870"
+        height="2580"
+        loading="lazy"
+        decoding="async"
+        class="aspect-[3/2] w-full object-cover"
+      />
+    </figure>
+
+    <Button
+      href="/o-nas/"
+      styling="outline"
+      size="md"
+      className="justify-self-start lg:col-start-1 lg:row-start-2"
+    >
+      Познакомиться с компанией
+    </Button>
+  </div>
+</section>

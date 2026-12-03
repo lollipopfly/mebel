@@ -22,15 +22,15 @@ const isRichBody = /<\/?[a-z][\s\S]*>/i.test(body)
 const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph.trim()).filter(Boolean)
 ---
 
-<section class="px-4 pt-8 pb-12 min-[810px]:px-6 min-[810px]:pt-12 min-[810px]:pb-16 min-[1200px]:px-8 min-[1200px]:pb-24">
+<section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24">
   <div class:list={['mx-auto', isLegal ? 'max-w-[780px]' : 'max-w-[1280px]']}>
-    <div class:list={['grid items-center gap-6', (cover || (isContact && (phone || hours))) && 'rounded-panel bg-surface p-6 min-[1200px]:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] min-[1200px]:gap-8 min-[1200px]:p-8']}>
+    <div class:list={['grid items-center gap-6', (cover || (isContact && (phone || hours))) && 'rounded-panel bg-surface p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] xl:gap-8 xl:p-8']}>
       <PageHeading title={page.h1} lead={page.intro} />
       {cover && (
         <img
           src={cover}
           srcset={srcsetFor(cover)}
-          sizes="(min-width: 1360px) 535px, (min-width: 1200px) 42vw, 100vw"
+          sizes="(min-width: 1360px) 535px, (min-width: 1280px) 42vw, 100vw"
           alt="Мебель по индивидуальным размерам"
           width="1200"
           height="900"
@@ -40,14 +40,14 @@ const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph
       )}
       {isContact && (phone || hours) && (
         <div class="rounded-card bg-surface-soft p-6">
-          {phone && <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} class="inline-flex min-h-11 items-center text-2xl font-medium leading-tight tracking-[-.025em] hover:text-accent min-[810px]:text-3xl">{phone}</a>}
+          {phone && <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} class="inline-flex min-h-11 items-center text-2xl font-medium leading-tight tracking-[-.025em] hover:text-accent lg:text-3xl">{phone}</a>}
           {hours && <p class="mt-2 text-sm text-muted">{hours}</p>}
           <ActionLink href="#raschet" className="mt-6">Оставить заявку</ActionLink>
         </div>
       )}
     </div>
     {body && (
-      <div class:list={['mt-6 space-y-4 text-base leading-7 text-muted min-[810px]:mt-8', isLegal ? 'border-t border-line pt-6' : 'max-w-[68ch] rounded-card bg-surface p-6']}>
+      <div class:list={['mt-6 space-y-4 text-base leading-7 text-muted lg:mt-8', isLegal ? 'border-t border-line pt-6' : 'max-w-[68ch] rounded-card bg-surface p-6']}>
         {isRichBody
 ? (
           <div
@@ -63,7 +63,7 @@ const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph
     {isReviews && (
       reviews.length > 0
 ? (
-        <div class="mt-8 grid gap-4 min-[810px]:grid-cols-2 min-[810px]:gap-6 min-[1200px]:grid-cols-3">
+        <div class="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-6 xl:grid-cols-3">
           {reviews.map(review => (
             <figure class="flex flex-col justify-between gap-6 rounded-card border border-line bg-surface p-6">
               <blockquote class="text-lg leading-7">«{review.body}»</blockquote>

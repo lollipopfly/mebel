@@ -1,5 +1,5 @@
 <template>
-  <div class="ml-auto min-[1200px]:hidden" @keydown.esc="closeMenu">
+  <div class="ml-auto xl:hidden" @keydown.esc="closeMenu">
     <button
       ref="trigger"
       class="flex size-11 items-center justify-center rounded-full border border-control-border bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft"
@@ -23,7 +23,7 @@
         v-if="open"
         id="mobile-nav"
         aria-label="Мобильное меню"
-        class="absolute inset-x-0 top-full z-30 grid gap-2 border-t border-line bg-surface px-4 py-6 text-xl font-medium shadow-lg min-[810px]:px-6 min-[1200px]:hidden"
+        class="absolute inset-x-0 top-full z-30 grid gap-2 border-t border-line bg-surface px-4 py-6 text-xl font-medium shadow-lg lg:px-6 xl:hidden"
         @click="open = false"
       >
         <a class="flex min-h-11 items-center border-b border-line" href="/kuhni/">Кухни</a><a class="flex min-h-11 items-center border-b border-line" href="/shkafy/">Шкафы</a><a class="flex min-h-11 items-center border-b border-line" href="/raboty/">Наши работы</a>

@@ -3,8 +3,8 @@ interface Props { brand: string, phone: string, hours: string, year: number }
 const { brand, phone, hours, year } = Astro.props
 const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
 ---
-<footer class="bg-dark px-4 pt-12 pb-8 text-on-dark min-[810px]:px-6 min-[1200px]:px-8 min-[1200px]:pt-24">
-  <div class="mx-auto grid max-w-[1280px] gap-8 min-[810px]:grid-cols-[2fr_1fr_1fr]">
+<footer class="bg-dark px-4 pt-12 pb-8 text-on-dark lg:px-6 xl:px-8 xl:pt-24">
+  <div class="mx-auto grid max-w-[1280px] gap-8 lg:grid-cols-[2fr_1fr_1fr]">
     <div><a href="/" class="text-4xl font-semibold leading-none tracking-[-.06em]">{brand}<span class="text-brand">.</span></a><p class="mt-6 max-w-[36ch] text-sm leading-6 text-on-dark-muted">Кухни и шкафы по индивидуальным размерам для Саратова, городов, посёлков, сёл и деревень всей области.</p></div>
     <nav aria-label="Разделы" class="grid content-start gap-4 text-sm"><a class="hover:underline" href="/kuhni/">Кухни</a><a class="hover:underline" href="/shkafy/">Шкафы</a><a class="hover:underline" href="/raboty/">Наши работы</a><a class="hover:underline" href="/blog/">Полезные статьи</a></nav>
     <nav aria-label="Информация" class="grid content-start gap-4 text-sm"><a class="hover:underline" href="/o-nas/">О фабрике</a><a class="hover:underline" href="/zamer/">Замер</a><a class="hover:underline" href="/dostavka-i-sborka/">Доставка и сборка</a><a class="hover:underline" href="/kontakty/">Контакты</a></nav>

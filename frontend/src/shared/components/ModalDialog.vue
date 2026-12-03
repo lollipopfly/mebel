@@ -10,7 +10,7 @@
     >
       <div
         v-if="props.open"
-        class="fixed inset-0 z-[90] flex items-end justify-center min-[680px]:items-center min-[680px]:p-6"
+        class="fixed inset-0 z-[90] flex items-end justify-center md:items-center md:p-6"
       >
         <div
           class="absolute inset-0 bg-ink/55 backdrop-blur-[2px]"
@@ -24,7 +24,7 @@
           :aria-labelledby="props.labelledBy"
           :aria-describedby="props.describedBy"
           tabindex="-1"
-          class="relative max-h-[calc(100svh-1rem)] w-full max-w-[680px] overflow-y-auto rounded-t-panel bg-surface px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-6 text-ink shadow-2xl outline-none min-[680px]:max-h-[calc(100svh-3rem)] min-[680px]:rounded-panel min-[680px]:p-8"
+          class="relative max-h-[calc(100svh-16px)] w-full max-w-[680px] overflow-y-auto rounded-t-panel bg-surface px-5 pb-[calc(20px+env(safe-area-inset-bottom))] pt-6 text-ink shadow-2xl outline-none md:max-h-[calc(100svh-48px)] md:rounded-panel md:p-8"
           @click.stop
           @keydown="onKeydown"
         >

@@ -5,7 +5,7 @@
         <img
           :src="image.src"
           :srcset="srcsetFor(image.src)"
-          sizes="(min-width: 1360px) 778px, (min-width: 1200px) 60vw, 100vw"
+          sizes="(min-width: 1360px) 778px, (min-width: 1280px) 60vw, 100vw"
           :alt="image.alt"
           width="1200"
           height="900"
@@ -28,7 +28,7 @@
           :class="current === i ? 'border-accent' : 'border-line'"
           @click="select(i)"
         >
-          <img :src="image.src" :srcset="srcsetFor(image.src)" sizes="64px" alt="" width="64" height="64" loading="lazy" class="size-12 rounded-xl object-cover min-[810px]:size-14">
+          <img :src="image.src" :srcset="srcsetFor(image.src)" sizes="64px" alt="" width="64" height="64" loading="lazy" class="size-12 rounded-xl object-cover lg:size-14">
         </button>
       </div>
       <div class="flex shrink-0 items-center gap-2">

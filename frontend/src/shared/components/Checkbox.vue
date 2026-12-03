@@ -1,5 +1,5 @@
 <template>
-  <label :for="props.id" class="flex min-h-11 items-start gap-[10px] py-1 text-sm leading-[1.45] min-[680px]:items-center">
+  <label :for="props.id" class="flex min-h-11 items-start gap-[10px] py-1 text-sm leading-[1.45] md:items-center">
     <span
       class="relative flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border"
       :class="[

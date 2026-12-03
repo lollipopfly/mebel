@@ -11,13 +11,13 @@ const specs = Object.entries(item.specs || {})
 const priceDate = project?.price_date?.slice(0, 10)
 ---
 
-<section class="min-w-0 rounded-panel bg-surface p-6 min-[1200px]:p-8" aria-labelledby="detail-specs-title">
+<section class="min-w-0 rounded-panel bg-surface p-6 xl:p-8" aria-labelledby="detail-specs-title">
   <h2 id="detail-specs-title" class="font-display text-3xl font-[350] leading-tight tracking-[-.025em]">Комплектация</h2>
   {!project && <p class="mt-4 text-sm leading-6 text-muted">Размеры, материалы и наполнение уточняем по вашему плану и при замере. Итоговый состав фиксируем в расчёте.</p>}
   {specs.length > 0 && (
     <dl class="mt-6 border-t border-line">
       {specs.map(([key, value]) => (
-        <div class="grid gap-2 border-b border-line py-4 min-[480px]:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] min-[480px]:gap-4">
+        <div class="grid gap-2 border-b border-line py-4 sm:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] sm:gap-4">
           <dt class="text-sm leading-5 wrap-break-word text-muted">{key}</dt>
           <dd class="text-sm leading-5 font-medium wrap-break-word">{String(value)}</dd>
         </div>

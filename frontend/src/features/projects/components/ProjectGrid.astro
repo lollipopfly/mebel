@@ -11,15 +11,15 @@ interface Props {
 const { projects, title, portfolio = false } = Astro.props
 ---
 
-<section class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24" id="proekty" aria-labelledby="project-grid-title">
+<section class="px-4 py-12 lg:px-6 lg:py-16 xl:px-8 xl:py-24" id="proekty" aria-labelledby="project-grid-title">
   <div class="mx-auto max-w-[1280px]">
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <h2 id="project-grid-title" class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl">{title}</h2>
+      <h2 id="project-grid-title" class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl">{title}</h2>
       {!portfolio && <ActionLink href="/raboty/">Все проекты</ActionLink>}
     </div>
     {projects.length > 0
 ? (
-      <div class="grid gap-4 min-[810px]:grid-cols-2 min-[810px]:gap-6 min-[1200px]:grid-cols-3 min-[1200px]:gap-6">
+      <div class="grid gap-4 lg:grid-cols-2 lg:gap-6 xl:grid-cols-3 xl:gap-6">
         {projects.map((project, index) => {
           const image = project.images?.[0]
           const wide = portfolio && index === 0 && projects.length > 1
@@ -33,7 +33,7 @@ const { projects, title, portfolio = false } = Astro.props
               alt={image?.alt}
               wide={wide}
               priority={portfolio && index === 0}
-              sizes={wide ? '(min-width: 1360px) 845px, (min-width: 1200px) 64vw, 100vw' : '(min-width: 1360px) 410px, (min-width: 1200px) 32vw, (min-width: 810px) 50vw, 100vw'}
+              sizes={wide ? '(min-width: 1360px) 845px, (min-width: 1280px) 64vw, 100vw' : '(min-width: 1360px) 410px, (min-width: 1280px) 32vw, (min-width: 1024px) 50vw, 100vw'}
             >
               {details && <p class="mt-2 text-sm leading-5 text-muted">{details}</p>}
               <p class="mt-4 text-sm font-semibold tabular-nums">{project.price ? `${project.price.toLocaleString('ru-RU')} ₽` : 'По расчёту'}</p>

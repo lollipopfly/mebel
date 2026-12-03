@@ -1,6 +1,6 @@
 <template>
   <div
-    class="absolute top-1/2 z-10 hidden -translate-y-1/2 min-[1445px]:block"
+    class="absolute top-1/2 z-10 hidden -translate-y-1/2 2xl:block"
     :class="props.direction === 'previous' ? '-left-[71px]' : '-right-[71px]'"
   >
     <Button

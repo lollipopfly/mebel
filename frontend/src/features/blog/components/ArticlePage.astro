@@ -19,7 +19,7 @@ function relatedLabel(link: string) {
 }
 ---
 
-<article class="px-4 pt-8 pb-12 min-[810px]:px-6 min-[810px]:pt-12 min-[810px]:pb-16 min-[1200px]:px-8 min-[1200px]:pb-24">
+<article class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24">
   <header class="mx-auto max-w-[900px]">
     <PageHeading title={article.title} lead={article.summary} centered>
       {(article.author || date) && (
@@ -39,12 +39,12 @@ function relatedLabel(link: string) {
       width="1200"
       height="675"
       fetchpriority="high"
-      class="mx-auto mt-8 aspect-video w-full max-w-[1024px] rounded-card bg-surface-soft object-cover min-[810px]:mt-8 min-[810px]:rounded-panel"
+      class="mx-auto mt-8 aspect-video w-full max-w-[1024px] rounded-card bg-surface-soft object-cover lg:mt-8 lg:rounded-panel"
     />
   )}
-  <div class="mx-auto mt-8 max-w-[68ch] min-[810px]:mt-12">
+  <div class="mx-auto mt-8 max-w-[68ch] lg:mt-12">
     <div
-      class="text-base leading-7 wrap-break-word [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-8 [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:leading-[1.12] [&_h2]:font-[350] [&_h2]:tracking-[-.035em] min-[810px]:[&_h2]:text-4xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-xl [&_h3]:font-medium [&_img]:my-6 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl [&_li]:my-2 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:ps-6 [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:ps-6"
+      class="text-base leading-7 wrap-break-word [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-8 [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:leading-[1.12] [&_h2]:font-[350] [&_h2]:tracking-[-.035em] lg:[&_h2]:text-4xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-xl [&_h3]:font-medium [&_img]:my-6 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl [&_li]:my-2 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:ps-6 [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:ps-6"
       set:html={article.body}
     />
     {Boolean(article.related_paths?.length) && (

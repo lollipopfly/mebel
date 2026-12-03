@@ -5,7 +5,7 @@
     aria-label="Наверх"
     title="Наверх"
     :data-visible="visible ? '' : undefined"
-    class-name="fixed z-30 right-[calc(20px+env(safe-area-inset-right))] bottom-[calc(20px+env(safe-area-inset-bottom))] invisible translate-y-3 opacity-0 shadow-sm pointer-events-none data-[visible]:visible data-[visible]:translate-y-0 data-[visible]:opacity-100 data-[visible]:pointer-events-auto motion-safe:active:scale-[.97] min-[810px]:right-[calc(28px+env(safe-area-inset-right))] min-[810px]:bottom-[calc(28px+env(safe-area-inset-bottom))]"
+    class-name="fixed z-30 right-[calc(20px+env(safe-area-inset-right))] bottom-[calc(20px+env(safe-area-inset-bottom))] invisible translate-y-3 opacity-0 shadow-sm pointer-events-none data-[visible]:visible data-[visible]:translate-y-0 data-[visible]:opacity-100 data-[visible]:pointer-events-auto motion-safe:active:scale-[.97] lg:right-[calc(28px+env(safe-area-inset-right))] lg:bottom-[calc(28px+env(safe-area-inset-bottom))]"
     @click="scrollToTop"
   >
     <Icon name="arrow-up" :size="20" />

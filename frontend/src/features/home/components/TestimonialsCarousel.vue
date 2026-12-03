@@ -20,7 +20,7 @@
           aria-roledescription="слайд"
           :aria-label="`${index + 1} из ${props.reviews.length}`"
         >
-          <figure class="flex min-h-[320px] w-full flex-col rounded-panel bg-white p-6 min-[1200px]:min-h-[340px] min-[1200px]:p-8">
+          <figure class="flex min-h-[320px] w-full flex-col rounded-panel bg-white p-6 xl:min-h-[340px] xl:p-8">
             <div class="flex items-center gap-4">
               <div class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full bg-surface-soft text-base font-semibold text-ink ring-1 ring-line/80">
                 <img
@@ -62,7 +62,7 @@
               </svg>
             </div>
 
-            <blockquote class="mt-6 flex-1 text-base leading-[1.65] text-ink min-[1200px]:text-lg">
+            <blockquote class="mt-6 flex-1 text-base leading-[1.65] text-ink xl:text-lg">
               «{{ review.body }}»
             </blockquote>
           </figure>
@@ -84,7 +84,7 @@
       />
     </div>
 
-    <div class="mt-6 flex flex-wrap items-center justify-center gap-2 min-[1445px]:hidden" role="group" aria-label="Выбор отзыва">
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-2 2xl:hidden" role="group" aria-label="Выбор отзыва">
       <button
         v-for="(review, index) in props.reviews"
         :key="review.id"
@@ -137,13 +137,13 @@ onMounted(() => {
       spacing: 16,
     },
     breakpoints: {
-      '(min-width: 810px)': {
+      '(min-width: 1024px)': {
         slides: {
           perView: 2,
           spacing: 20,
         },
       },
-      '(min-width: 1200px)': {
+      '(min-width: 1280px)': {
         slides: {
           perView: 3,
           spacing: 24,

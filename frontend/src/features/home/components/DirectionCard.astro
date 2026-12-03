@@ -36,9 +36,9 @@ const {
 } = Astro.props;
 ---
 
-<article class="overflow-hidden rounded-card bg-surface p-2 transition-colors duration-[220ms] ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent min-[810px]:grid min-[810px]:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] min-[1200px]:block">
-  <div class="group/media relative overflow-hidden rounded-[calc(var(--radius-card)-0.5rem)] min-[810px]:h-full min-[1200px]:h-auto">
-    <a href={href} class="block min-[810px]:h-full min-[1200px]:h-auto" aria-label={ctaLabel}>
+<article class="overflow-hidden rounded-card bg-surface p-2 transition-colors duration-[220ms] ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] xl:block">
+  <div class="group/media relative overflow-hidden rounded-[calc(var(--radius-card)-8px)] lg:h-full xl:h-auto">
+    <a href={href} class="block lg:h-full xl:h-auto" aria-label={ctaLabel}>
       <img
         src={imageSrc}
         srcset={srcsetFor(imageSrc)}
@@ -47,20 +47,20 @@ const {
         width={imageWidth}
         height={imageHeight}
         loading="lazy"
-        class="aspect-[4/3] w-full object-cover transition-transform duration-[280ms] ease-gratto-quick motion-safe:group-hover/media:scale-[1.025] motion-safe:group-focus-within/media:scale-[1.025] motion-reduce:transition-none min-[810px]:h-full min-[810px]:aspect-auto min-[1200px]:h-auto min-[1200px]:aspect-[4/3]"
+        class="aspect-[4/3] w-full object-cover transition-transform duration-[280ms] ease-gratto-quick motion-safe:group-hover/media:scale-[1.025] motion-safe:group-focus-within/media:scale-[1.025] motion-reduce:transition-none lg:h-full lg:aspect-auto xl:h-auto xl:aspect-[4/3]"
       />
     </a>
     <Button
       href={href}
       styling="light"
       size="sm"
-      className="absolute left-4 top-4 z-10 h-11 shadow-md group-hover/media:border-dark group-hover/media:bg-dark group-hover/media:text-white group-focus-within/media:border-dark group-focus-within/media:bg-dark group-focus-within/media:text-white min-[1200px]:left-5 min-[1200px]:top-5"
+      className="absolute left-4 top-4 z-10 h-11 shadow-md group-hover/media:border-dark group-hover/media:bg-dark group-hover/media:text-white group-focus-within/media:border-dark group-focus-within/media:bg-dark group-focus-within/media:text-white xl:left-5 xl:top-5"
     >
       {ctaLabel}
     </Button>
   </div>
-  <div class="p-6 min-[1200px]:p-8">
-    <h3 class="mt-4 font-display text-3xl leading-[34px] tracking-[-.025em] min-[1200px]:text-4xl min-[1200px]:leading-[42px]">
+  <div class="p-6 xl:p-8">
+    <h3 class="mt-4 font-display text-3xl leading-[34px] tracking-[-.025em] xl:text-4xl xl:leading-[42px]">
       {title}
     </h3>
     <p class="mt-4 max-w-[52ch] text-sm leading-6 text-muted">{intro}</p>
@@ -71,7 +71,7 @@ const {
       {links.map(link => (
         <a
           href={link.href}
-          class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-4 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft hover:text-accent min-[810px]:min-h-10 min-[810px]:px-3.5"
+          class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-4 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft hover:text-accent lg:min-h-10 lg:px-3.5"
         >
           <span
             aria-hidden="true"

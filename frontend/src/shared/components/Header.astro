@@ -21,11 +21,11 @@ const links = [
 ];
 ---
 
-<header class="fixed inset-x-0 top-0 z-30 h-[60px] border-b border-line bg-canvas min-[810px]:h-16 min-[1200px]:h-[72px]">
-  <div class="mx-auto flex h-full max-w-[1360px] items-center gap-6 px-4 min-[810px]:px-6 min-[1200px]:px-8">
+<header class="fixed inset-x-0 top-0 z-30 h-[60px] border-b border-line bg-canvas lg:h-16 xl:h-[72px]">
+  <div class="mx-auto flex h-full max-w-[1360px] items-center gap-6 px-4 lg:px-6 xl:px-8">
     <a
       href="/"
-      class="shrink-0 text-2xl font-semibold leading-none tracking-[-.06em] text-ink min-[810px]:text-3xl"
+      class="shrink-0 text-2xl font-semibold leading-none tracking-[-.06em] text-ink lg:text-3xl"
       aria-label={`${brand} — главная`}
     >
       {brand}
@@ -33,7 +33,7 @@ const links = [
     </a>
     <nav
       aria-label="Главное меню"
-      class="ml-auto hidden items-center gap-6 text-sm font-medium min-[1200px]:flex"
+      class="ml-auto hidden items-center gap-6 text-sm font-medium xl:flex"
     >
       {links.map(([href, label]) => (
         <a
@@ -52,7 +52,7 @@ const links = [
     </nav>
     <a
       href={phoneHref}
-      class="ml-auto hidden whitespace-nowrap text-sm font-medium text-ink hover:text-accent min-[810px]:inline min-[1200px]:ml-6"
+      class="ml-auto hidden whitespace-nowrap text-sm font-medium text-ink hover:text-accent lg:inline xl:ml-6"
     >
       {phone}
     </a>
@@ -60,7 +60,7 @@ const links = [
       href={phoneHref}
       styling="outline"
       size="sm"
-      className="ml-auto h-11 min-[810px]:hidden"
+      className="ml-auto h-11 lg:hidden"
     >
       Позвонить
     </Button>

@@ -1,51 +1,78 @@
 ---
 import type { Page } from '../../../shared/api/content'
-import ActionLink from '../../../shared/components/ActionLink.astro'
-import HeroGallery from './HeroGallery.vue'
+import Button from '../../../shared/components/Button.vue'
+import { srcsetFor } from '../../../shared/lib/images'
 
 interface Props {
   page: Page
 }
 
-const { page } = Astro.props;
+const { page } = Astro.props
+const heroSrcset = srcsetFor('/images/hero-bg.jpg', {
+  widths: [640, 960, 1600, 2400],
+  originalWidth: 2752,
+});
 ---
 
 <section
-  class="px-4 pt-4 pb-8 min-[810px]:px-6 min-[810px]:pt-6 min-[1200px]:px-8 min-[1200px]:pb-12"
+  class="px-4 py-3 lg:px-6 lg:py-6 xl:px-8 xl:py-8"
   aria-labelledby="home-title"
 >
-  <div class="mx-auto max-w-[1280px] rounded-panel bg-surface px-6 pt-8 pb-6 motion-safe:translate-y-0 motion-safe:scale-100 motion-safe:opacity-100 motion-safe:transition-[opacity,translate,scale] motion-safe:duration-[1100ms] motion-safe:ease-gratto-reveal motion-safe:starting:translate-y-6 motion-safe:starting:scale-[.985] motion-safe:starting:opacity-0 min-[810px]:px-6 min-[810px]:pt-8 min-[1200px]:grid min-[1200px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] min-[1200px]:items-center min-[1200px]:gap-8 min-[1200px]:p-8">
-    <div class="min-w-0">
-      <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">
-        Мебель на заказ · Саратовская область
-      </p>
-      <h1
-        id="home-title"
-        class="mt-6 max-w-[11ch] font-display text-4xl font-[350] leading-[1.1] tracking-[-.04em] min-[810px]:text-6xl min-[810px]:leading-[1.05] min-[1200px]:text-7xl"
-      >
-        {page.h1}
-      </h1>
-      <p class="mt-6 max-w-[48ch] text-lg leading-[26px] text-muted min-[1200px]:leading-7">
-        {page.intro}
-      </p>
-      <div class="mt-8 flex flex-wrap gap-4">
-        <ActionLink href="#raschet" variant="primary">
-          Рассчитать мебель
-        </ActionLink>
-        <ActionLink href="#proekty">Посмотреть проекты</ActionLink>
-      </div>
-      <div class="mt-8 flex items-start gap-4 border-t border-line pt-6">
-        <span
-          class="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
-          aria-hidden="true"
-        ></span>
-        <p class="max-w-[38ch] text-sm leading-6 text-muted">
-          Продумываем планировку, материалы и наполнение под ваше пространство.
+  <div class="relative isolate mx-auto min-h-[420px] w-full max-w-[1880px] overflow-hidden rounded-panel bg-dark sm:min-h-0 lg:min-h-[600px] xl:min-h-[660px]">
+    <img
+      src="/images/hero-bg-1600.webp"
+      srcset={heroSrcset}
+      sizes="(min-width: 1944px) 1880px, (min-width: 1280px) calc(100vw - 64px), (min-width: 1024px) calc(100vw - 48px), calc(100vw - 32px)"
+      alt="Светлая кухня с матовыми фасадами, мраморной столешницей, островом и барными стульями"
+      width="2752"
+      height="1687"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="absolute inset-0 -z-20 size-full object-cover object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 bg-dark/40 lg:bg-transparent"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(24,22,19,.92)_0%,rgba(24,22,19,.72)_44%,rgba(24,22,19,.18)_76%,rgba(24,22,19,.08)_100%)]"
+    ></div>
+
+    <div class="mx-auto flex min-h-[420px] w-full max-w-[1360px] flex-col px-5 py-5 sm:min-h-0 sm:py-7 lg:min-h-[600px] lg:px-6 lg:pt-12 lg:pb-8 xl:min-h-[660px] xl:px-8 xl:pt-16 xl:pb-10">
+      <div class="my-auto max-w-[780px]">
+        <h1
+          id="home-title"
+          class="max-w-[12ch] text-balance font-display text-[36px] leading-[1.05] tracking-[-.04em] font-medium normal-case text-on-dark sm:text-4xl sm:leading-[1.02] sm:tracking-[-.04em] lg:max-w-[13ch] lg:text-5xl lg:leading-[.98] lg:tracking-[-.045em] xl:text-6xl"
+        >
+          {page.h1}
+        </h1>
+        <p class="mt-4 max-w-[54ch] text-base leading-6 text-on-dark/85 lg:mt-6 lg:text-lg lg:leading-8">
+          Проектируем и изготавливаем кухни и шкафы по вашим размерам. Замер,
+          доставка и сборка по Саратовской области.
         </p>
+        <div class="mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+          <Button
+            href="#raschet"
+            styling="primary"
+            size="lg"
+            animateDotOnMobile={false}
+            className="w-full sm:w-auto"
+          >
+            Получить 3D-проект бесплатно
+          </Button>
+          <Button
+            href="/raboty/"
+            styling="light"
+            size="lg"
+            animateDotOnMobile={false}
+            className="w-full sm:w-auto"
+          >
+            Посмотреть работы
+          </Button>
+        </div>
       </div>
-    </div>
-    <div class="mt-8 min-w-0 min-[1200px]:mt-0">
-      <HeroGallery client:load />
     </div>
   </div>
 </section>

@@ -28,37 +28,65 @@
   --font-display: 'Inter Variable', sans-serif;
   --font-body: 'Inter Variable', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --text-3xl: 2rem;
-  --text-4xl: 2.5rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
-  --text-7xl: 4.75rem;
-  --radius-card: 1.125rem;
-  --radius-panel: 1.5rem;
-  --ease-gratto-quick: cubic-bezier(.2,.7,.2,1);
-  --ease-gratto-reveal: cubic-bezier(.22,1,.36,1);
+  --spacing: 4px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 48px;
+  --text-6xl: 60px;
+  --text-7xl: 76px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
+  --radius: 4px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+  --container-md: 448px;
+  --ease-gratto-quick: cubic-bezier(.2, .7, .2, 1);
+  --ease-gratto-reveal: cubic-bezier(.22, 1, .36, 1);
 }
+
 @layer base {
   button:not(:disabled) {
     cursor: pointer;
   }
 }
+
 html {
   scroll-behavior: smooth;
 }
+
 body {
   margin: 0;
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-body);
 }
+
 * {
   box-sizing: border-box;
 }
+
 ::selection {
   background: var(--color-selection);
   color: var(--color-ink);
 }
+
 a,
 button,
 input,
@@ -66,14 +94,17 @@ textarea,
 select {
   -webkit-tap-highlight-color: transparent;
 }
+
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
