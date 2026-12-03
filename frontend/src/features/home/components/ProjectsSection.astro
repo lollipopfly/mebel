@@ -1,0 +1,115 @@
+---
+import type { Project } from '../../../shared/api/content'
+import ActionLink from '../../../shared/components/ActionLink.astro'
+import { srcsetFor } from '../../../shared/lib/images'
+
+interface Props {
+  projects: Project[]
+}
+
+const { projects } = Astro.props
+const featuredProjects = [
+  ...projects.filter(item => item.kind === 'kitchen').slice(0, 3),
+  ...projects.filter(item => item.kind === 'wardrobe').slice(0, 3),
+]
+const projectHref = (project: Project) => `/raboty/${project.slug}/`
+
+function projectImage(project: Project) {
+  return (
+    project.images?.[0]?.src
+    || (project.kind === 'kitchen'
+      ? '/images/kitchen-hero.jpg'
+      : '/images/wardrobe.jpg')
+  )
+}
+
+function projectPrice(project: Project) {
+  return project.price
+    ? `${project.price.toLocaleString('ru-RU')} ₽`
+    : 'По расчёту'
+}
+
+function priceDate(project: Project) {
+  return project.price_date
+    ? new Date(project.price_date).toLocaleDateString('ru-RU')
+    : ''
+}
+---
+
+<section
+  id="proekty"
+  class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
+  aria-labelledby="projects-title"
+>
+  <div data-reveal class="mx-auto max-w-[1280px]">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[.06em] text-accent">
+          03 / Проекты
+        </p>
+        <h2
+          id="projects-title"
+          class="mt-4 font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
+        >
+          Мебель в реальных интерьерах
+        </h2>
+      </div>
+      <ActionLink href="/raboty/">Смотреть все работы</ActionLink>
+    </div>
+    <div class="grid gap-x-6 gap-y-8 min-[810px]:grid-cols-2 min-[1200px]:grid-cols-3 min-[1200px]:gap-x-6">
+      {featuredProjects.map((project, index) => (
+        <article class:list={['min-w-0', index === 0 && 'min-[1200px]:col-span-2']}>
+          <a
+            href={projectHref(project)}
+            class="group block overflow-hidden rounded-card bg-surface-soft"
+          >
+            <img
+              src={projectImage(project)}
+              srcset={srcsetFor(projectImage(project))}
+              sizes={
+                index === 0
+                  ? '(min-width: 1200px) 63vw, (min-width: 810px) 46vw, 100vw'
+                  : '(min-width: 1200px) 31vw, (min-width: 810px) 46vw, 100vw'
+              }
+              alt={project.images?.[0]?.alt || project.title}
+              width="1200"
+              height="900"
+              loading="lazy"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-[280ms] ease-gratto-quick motion-safe:group-hover:scale-[1.025] motion-safe:group-focus-visible:scale-[1.025] motion-reduce:transition-none"
+            />
+          </a>
+          <div class="mt-4 flex items-start justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs text-accent">
+                {project.kind === 'kitchen' ? 'Кухня' : 'Шкаф'} / 0{index + 1}
+              </p>
+              <h3 class="mt-2 text-xl font-medium leading-6 tracking-[-.015em]">
+                <a href={projectHref(project)} class="hover:text-accent">
+                  {project.title}
+                </a>
+              </h3>
+            </div>
+            <p class="shrink-0 text-lg font-medium">{projectPrice(project)}</p>
+          </div>
+          <p class="mt-4 max-w-[64ch] text-sm leading-6 text-muted">
+            {String(project.specs?.['Размеры'] || '')} ·{' '}
+            {String(project.specs?.['Материалы и наполнение'] || '')}
+          </p>
+          {project.price_includes && (
+            <p class="mt-2 max-w-[64ch] text-xs leading-5 text-muted">
+              В стоимость входили: {project.price_includes}
+            </p>
+          )}
+          {project.price_type === 'historical' && priceDate(project) && (
+            <p class="mt-2 text-xs text-muted">
+              Цена проекта на {priceDate(project)}
+            </p>
+          )}
+          <ActionLink href={projectHref(project)} className="mt-4">
+            О проекте и расчёте
+          </ActionLink>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,9 +1,14 @@
 ---
 import type { Page, Site } from '../../../shared/api/content'
 import FaqSection from '../../../shared/components/FaqSection.astro'
+// import ScrollRevealController from "../../../shared/components/ScrollRevealController.vue";
+import AboutSection from './AboutSection.astro'
 import DirectionsSection from './DirectionsSection.astro'
+// import MaterialsSection from "./MaterialsSection.astro";
 import HeroSection from './HeroSection.astro'
 import ProcessSection from './ProcessSection.astro'
+// import ProjectsSection from "./ProjectsSection.astro";
+// import RegionSection from "./RegionSection.astro";
 import Testimonials from './Testimonials.astro'
 
 interface Props {
@@ -16,7 +21,12 @@ const brand = site.settings.brand || {};
 ---
 
 <HeroSection page={page} />
+<!-- <ScrollRevealController client:load /> -->
 <DirectionsSection />
+<!-- <ProjectsSection projects={projects} /> -->
+<AboutSection />
+<!-- <MaterialsSection /> -->
 <ProcessSection />
 <Testimonials reviews={site.reviews} isDemo={Boolean(brand.demo)} />
+<!-- <RegionSection /> -->
 <FaqSection faqs={site.faqs.filter(item => item.page_path === '/')} />
