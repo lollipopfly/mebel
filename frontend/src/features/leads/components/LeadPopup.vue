@@ -4,7 +4,7 @@
       type="button"
       styling="primary"
       size="md"
-      class-name="max-[809px]:hidden"
+      class-name="max-lg:hidden"
       @click="open = true"
     >
       Рассчитать стоимость

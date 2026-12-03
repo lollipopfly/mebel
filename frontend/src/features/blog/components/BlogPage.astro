@@ -9,14 +9,14 @@ interface Props {
 const { articles } = Astro.props
 ---
 
-<section class="px-4 pt-8 pb-12 min-[810px]:px-6 min-[810px]:pt-12 min-[810px]:pb-16 min-[1200px]:px-8 min-[1200px]:pt-16 min-[1200px]:pb-24">
+<section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pt-16 xl:pb-24">
   <div class="mx-auto max-w-[1280px]">
     <PageHeading title="О мебели и выборе" lead="Практические заметки о размерах, материалах и планировке." />
     {articles.length > 0
 ? (
-      <div class="mt-8 grid gap-4 border-t border-line pt-8 min-[810px]:mt-12 min-[810px]:grid-cols-2 min-[810px]:gap-6 min-[1200px]:gap-6">
+      <div class="mt-8 grid gap-4 border-t border-line pt-8 lg:mt-12 lg:grid-cols-2 lg:gap-6 xl:gap-6">
         {articles.map((article, index) => (
-          <ListingCard href={`/blog/${article.slug}/`} title={article.title} image={article.cover || '/images/kitchen-hero.jpg'} sizes="(min-width: 1360px) 628px, (min-width: 810px) 50vw, 100vw" article priority={index === 0}>
+          <ListingCard href={`/blog/${article.slug}/`} title={article.title} image={article.cover || '/images/kitchen-hero.jpg'} sizes="(min-width: 1360px) 628px, (min-width: 1024px) 50vw, 100vw" article priority={index === 0}>
             <p class="mt-2 max-w-[55ch] text-sm leading-6 text-muted">{article.summary}</p>
           </ListingCard>
         ))}

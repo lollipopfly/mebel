@@ -74,8 +74,8 @@ const stylingClasses: Record<ButtonStyling, string> = {
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'h-10 gap-2 pl-4 pr-6 text-sm',
-  md: 'h-11 gap-2 pl-6 pr-6 text-sm min-[810px]:h-12',
-  lg: 'h-12 gap-2 pl-6 pr-6 text-sm min-[810px]:h-14 min-[810px]:gap-4 min-[810px]:text-base',
+  md: 'h-11 gap-2 pl-6 pr-6 text-sm lg:h-12',
+  lg: 'h-12 gap-2 pl-6 pr-6 text-sm lg:h-14 lg:gap-4 lg:text-base',
   icon: 'size-12 gap-0 p-0',
 }
 
@@ -94,9 +94,9 @@ const dotAnimationClasses: Record<ButtonStyling, string> = {
 }
 
 const desktopDotAnimationClasses: Record<ButtonStyling, string> = {
-  primary: 'min-[810px]:group-focus-visible:w-5 min-[810px]:group-focus-visible:bg-brand min-[810px]:[@media(hover:hover)]:group-hover:w-5 min-[810px]:[@media(hover:hover)]:group-hover:bg-brand',
-  dark: 'min-[810px]:group-focus-visible:w-5 min-[810px]:group-focus-visible:bg-white min-[810px]:[@media(hover:hover)]:group-hover:w-5 min-[810px]:[@media(hover:hover)]:group-hover:bg-white',
-  light: 'min-[810px]:group-focus-visible:w-5 min-[810px]:[@media(hover:hover)]:group-hover:w-5',
-  outline: 'min-[810px]:group-focus-visible:w-5 min-[810px]:[@media(hover:hover)]:group-hover:w-5',
+  primary: 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-brand lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-brand',
+  dark: 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-white lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-white',
+  light: 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
+  outline: 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
 }
 </script>

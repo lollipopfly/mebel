@@ -3,7 +3,7 @@
     <article
       v-for="(item, index) in props.faqs"
       :key="item.question"
-      class="cursor-pointer select-none overflow-hidden rounded-card bg-white p-6 text-ink min-[810px]:px-6 min-[810px]:py-6"
+      class="cursor-pointer select-none overflow-hidden rounded-card bg-white p-6 text-ink lg:px-6 lg:py-6"
       @click="toggle(index)"
     >
       <h3>

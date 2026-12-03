@@ -8,11 +8,11 @@ interface Props {
 const { page, path } = Astro.props
 ---
 
-<section class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24" aria-labelledby="catalog-materials-title">
-  <div class="mx-auto grid max-w-[1280px] gap-6 rounded-panel bg-surface p-6 min-[1200px]:grid-cols-[.85fr_1.15fr] min-[1200px]:gap-16 min-[1200px]:p-8">
+<section class="px-4 py-12 lg:px-6 lg:py-16 xl:px-8 xl:py-24" aria-labelledby="catalog-materials-title">
+  <div class="mx-auto grid max-w-[1280px] gap-6 rounded-panel bg-surface p-6 xl:grid-cols-[.85fr_1.15fr] xl:gap-16 xl:p-8">
     <div>
       <p class="mb-4 font-mono text-xs tracking-[.06em] text-accent uppercase">Материалы и наполнение</p>
-      <h2 id="catalog-materials-title" class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] wrap-break-word min-[810px]:text-4xl min-[1200px]:text-5xl">
+      <h2 id="catalog-materials-title" class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] wrap-break-word lg:text-4xl xl:text-5xl">
         {page.blocks?.title || 'Решение для вашего помещения'}
       </h2>
     </div>

@@ -14,18 +14,18 @@ const interactive = Boolean(href);
   <CardTag
     href={href}
     class:list={[
-      'flex flex-col gap-6 rounded-card bg-white p-6 no-underline min-[810px]:min-h-[248px] min-[810px]:gap-16 min-[1200px]:min-h-[280px]',
+      'flex flex-col gap-6 rounded-card bg-white p-6 no-underline lg:min-h-[248px] lg:gap-16 xl:min-h-[280px]',
       interactive
-      && 'cursor-pointer transition-[background-color,color,min-height] duration-[500ms] ease-gratto-reveal focus-visible:bg-brand focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent min-[810px]:group-focus-within:min-h-[232px] min-[810px]:group-hover:min-h-[232px] min-[1200px]:group-focus-within:min-h-[264px] min-[1200px]:group-hover:min-h-[264px] motion-reduce:transition-none [@media(hover:hover)]:group-hover:bg-brand [@media(hover:hover)]:group-hover:text-white',
+      && 'cursor-pointer transition-[background-color,color,min-height] duration-[500ms] ease-gratto-reveal focus-visible:bg-brand focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent lg:group-focus-within:min-h-[232px] lg:group-hover:min-h-[232px] xl:group-focus-within:min-h-[264px] xl:group-hover:min-h-[264px] motion-reduce:transition-none [@media(hover:hover)]:group-hover:bg-brand [@media(hover:hover)]:group-hover:text-white',
     ]}
   >
     <slot name="number" />
 
     <div class="flex flex-col gap-2">
-      <h3 class="text-balance text-xl font-normal leading-[1.2] tracking-[-.02em] min-[810px]:min-h-[46px]">
+      <h3 class="text-balance text-xl font-normal leading-[1.2] tracking-[-.02em] lg:min-h-[46px]">
         <slot name="title" />
       </h3>
-      <p class="text-pretty text-sm leading-[1.55] tracking-[-.005em] text-muted transition-colors duration-[500ms] ease-gratto-reveal group-focus-within:text-white group-hover:text-white motion-reduce:transition-none min-[810px]:min-h-[66px]">
+      <p class="text-pretty text-sm leading-[1.55] tracking-[-.005em] text-muted transition-colors duration-[500ms] ease-gratto-reveal group-focus-within:text-white group-hover:text-white motion-reduce:transition-none lg:min-h-[66px]">
         <slot name="description" />
       </p>
       {interactive
@@ -37,7 +37,7 @@ const interactive = Boolean(href);
       )
 : (
         <span
-          class="mt-2 hidden min-h-5 min-[810px]:block"
+          class="mt-2 hidden min-h-5 lg:block"
           aria-hidden="true"
         />
       )}

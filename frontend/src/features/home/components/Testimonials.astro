@@ -12,21 +12,21 @@ const { reviews, isDemo } = Astro.props;
 
 {reviews.length > 0 && (
   <section
-    class="px-4 py-16 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
+    class="px-4 py-16 lg:px-6 lg:py-16 xl:px-8 xl:py-24"
     aria-labelledby="home-testimonials-title"
   >
     <div
       data-reveal
-      class="mx-auto grid max-w-[1280px] grid-cols-1 min-[810px]:grid-cols-[minmax(0,1fr)_auto] min-[810px]:items-end min-[810px]:gap-x-6"
+      class="mx-auto grid max-w-[1280px] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-x-6"
     >
       <h2
         id="home-testimonials-title"
-        class="max-w-[13ch] text-balance font-display text-3xl font-[350] leading-[1.08] tracking-[-.04em] min-[810px]:col-start-1 min-[810px]:row-start-1 min-[810px]:text-4xl min-[1200px]:text-5xl"
+        class="max-w-[13ch] text-balance font-display text-3xl font-[350] leading-[1.08] tracking-[-.04em] lg:col-start-1 lg:row-start-1 lg:text-4xl xl:text-5xl"
       >
         Слова тех, кто уже заказал
       </h2>
 
-      <div class="mt-8 min-[810px]:col-span-2 min-[810px]:row-start-2 min-[810px]:mt-12">
+      <div class="mt-8 lg:col-span-2 lg:row-start-2 lg:mt-12">
         <TestimonialsCarousel client:load reviews={reviews} isDemo={isDemo} />
       </div>
 
@@ -34,7 +34,7 @@ const { reviews, isDemo } = Astro.props;
         href="/otzyvy/"
         styling="outline"
         size="md"
-        className="mt-6 justify-self-center min-[810px]:col-start-2 min-[810px]:row-start-1 min-[810px]:mt-0 min-[810px]:justify-self-end"
+        className="mt-6 justify-self-center lg:col-start-2 lg:row-start-1 lg:mt-0 lg:justify-self-end"
       >
         Смотреть все отзывы
       </Button>

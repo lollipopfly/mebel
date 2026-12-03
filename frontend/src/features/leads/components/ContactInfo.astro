@@ -12,10 +12,10 @@ const { phone, hours } = Astro.props;
   <p class="mb-6 font-mono text-xs uppercase tracking-[.06em] text-on-dark-muted">
     Предварительный расчёт
   </p>
-  <h2 class="text-balance font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl">
+  <h2 class="text-balance font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl">
     Расскажите о вашей мебели
   </h2>
-  <p class="mt-6 max-w-md text-base leading-7 text-on-dark-muted">
+  <p class="mt-6 max-w-[448px] text-base leading-7 text-on-dark-muted">
     Пришлите размеры, план или фото. Обсудим планировку, материалы и состав комплектации. После
     замера уточним проект и итоговую цену.
   </p>
@@ -25,7 +25,7 @@ const { phone, hours } = Astro.props;
     </p>
     <a
       href={`tel:${phone.replace(/[^+\d]/g, '')}`}
-      class="inline-flex items-center gap-4 text-xl font-medium min-[810px]:text-2xl"
+      class="inline-flex items-center gap-4 text-xl font-medium lg:text-2xl"
     >
       <Icon name="phone" size={22} />
       {phone}

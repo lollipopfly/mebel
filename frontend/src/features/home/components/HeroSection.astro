@@ -1,60 +1,64 @@
 ---
 import type { Page } from '../../../shared/api/content'
 import Button from '../../../shared/components/Button.vue'
+import { srcsetFor } from '../../../shared/lib/images'
 
 interface Props {
   page: Page
 }
 
-const { page } = Astro.props;
+const { page } = Astro.props
+const heroSrcset = srcsetFor('/images/hero-bg.jpg', {
+  widths: [640, 960, 1600, 2400],
+  originalWidth: 2752,
+});
 ---
 
 <section
-  class="px-4 py-3 min-[810px]:px-6 min-[810px]:py-6 min-[1200px]:px-8 min-[1200px]:py-8"
+  class="px-4 py-3 lg:px-6 lg:py-6 xl:px-8 xl:py-8"
   aria-labelledby="home-title"
 >
-  <div class="relative isolate mx-auto min-h-[420px] w-full max-w-[1880px] overflow-hidden rounded-panel bg-dark min-[480px]:min-h-0 min-[810px]:min-h-[600px] min-[1200px]:min-h-[660px]">
+  <div class="relative isolate mx-auto min-h-[420px] w-full max-w-[1880px] overflow-hidden rounded-panel bg-dark sm:min-h-0 lg:min-h-[600px] xl:min-h-[660px]">
     <img
       src="/images/hero-bg-1600.webp"
-      srcset="/images/hero-bg-640.webp 640w, /images/hero-bg-960.webp 960w, /images/hero-bg-1600.webp 1600w, /images/hero-bg-2400.webp 2400w, /images/hero-bg.jpg 2752w"
-      sizes="(min-width: 1944px) 1880px, (min-width: 1200px) calc(100vw - 4rem), (min-width: 810px) calc(100vw - 3rem), calc(100vw - 2rem)"
-      alt=""
+      srcset={heroSrcset}
+      sizes="(min-width: 1944px) 1880px, (min-width: 1280px) calc(100vw - 64px), (min-width: 1024px) calc(100vw - 48px), calc(100vw - 32px)"
+      alt="Светлая кухня с матовыми фасадами, мраморной столешницей, островом и барными стульями"
       width="2752"
       height="1687"
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      aria-hidden="true"
       class="absolute inset-0 -z-20 size-full object-cover object-center"
     />
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 -z-10 bg-dark/40 min-[810px]:bg-transparent"
+      class="pointer-events-none absolute inset-0 -z-10 bg-dark/40 lg:bg-transparent"
     ></div>
     <div
       aria-hidden="true"
       class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(24,22,19,.92)_0%,rgba(24,22,19,.72)_44%,rgba(24,22,19,.18)_76%,rgba(24,22,19,.08)_100%)]"
     ></div>
 
-    <div class="mx-auto flex min-h-[420px] w-full max-w-[1360px] flex-col px-5 py-5 min-[480px]:min-h-0 min-[480px]:py-7 min-[810px]:min-h-[600px] min-[810px]:px-6 min-[810px]:pt-12 min-[810px]:pb-8 min-[1200px]:min-h-[660px] min-[1200px]:px-8 min-[1200px]:pt-16 min-[1200px]:pb-10">
+    <div class="mx-auto flex min-h-[420px] w-full max-w-[1360px] flex-col px-5 py-5 sm:min-h-0 sm:py-7 lg:min-h-[600px] lg:px-6 lg:pt-12 lg:pb-8 xl:min-h-[660px] xl:px-8 xl:pt-16 xl:pb-10">
       <div class="my-auto max-w-[780px]">
         <h1
           id="home-title"
-          class="max-w-[12ch] text-balance font-display text-[2.25rem] leading-[1.05] tracking-[-.04em] font-medium normal-case text-on-dark min-[480px]:text-4xl min-[480px]:leading-[1.02] min-[480px]:tracking-[-.04em] min-[810px]:max-w-[13ch] min-[810px]:text-5xl min-[810px]:leading-[.98] min-[810px]:tracking-[-.045em] min-[1200px]:text-6xl"
+          class="max-w-[12ch] text-balance font-display text-[36px] leading-[1.05] tracking-[-.04em] font-medium normal-case text-on-dark sm:text-4xl sm:leading-[1.02] sm:tracking-[-.04em] lg:max-w-[13ch] lg:text-5xl lg:leading-[.98] lg:tracking-[-.045em] xl:text-6xl"
         >
           {page.h1}
         </h1>
-        <p class="mt-4 max-w-[54ch] text-base leading-6 text-on-dark/85 min-[810px]:mt-6 min-[810px]:text-lg min-[810px]:leading-8">
+        <p class="mt-4 max-w-[54ch] text-base leading-6 text-on-dark/85 lg:mt-6 lg:text-lg lg:leading-8">
           Проектируем и изготавливаем кухни и шкафы по вашим размерам. Замер,
           доставка и сборка по Саратовской области.
         </p>
-        <div class="mt-5 flex flex-col gap-3 min-[480px]:mt-8 min-[480px]:flex-row min-[480px]:flex-wrap">
+        <div class="mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
           <Button
             href="#raschet"
             styling="primary"
             size="lg"
             animateDotOnMobile={false}
-            className="w-full min-[480px]:w-auto"
+            className="w-full sm:w-auto"
           >
             Получить 3D-проект бесплатно
           </Button>
@@ -63,7 +67,7 @@ const { page } = Astro.props;
             styling="light"
             size="lg"
             animateDotOnMobile={false}
-            className="w-full min-[480px]:w-auto"
+            className="w-full sm:w-auto"
           >
             Посмотреть работы
           </Button>

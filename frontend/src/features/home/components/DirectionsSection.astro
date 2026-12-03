@@ -25,7 +25,7 @@ const directions = [
     imageAlt: 'Кухня с рабочей поверхностью и местом для хранения',
     imageWidth: 1536,
     imageHeight: 1024,
-    imageSizes: '(min-width: 810px) 55vw, 100vw',
+    imageSizes: '(min-width: 1024px) 55vw, 100vw',
     links: kitchenLinks,
     linksLabel: 'Категории кухонь',
   },
@@ -38,7 +38,7 @@ const directions = [
     imageAlt: 'Шкаф по размерам помещения',
     imageWidth: 1200,
     imageHeight: 800,
-    imageSizes: '(min-width: 1200px) 45vw, (min-width: 810px) 55vw, 100vw',
+    imageSizes: '(min-width: 1280px) 45vw, (min-width: 1024px) 55vw, 100vw',
     links: wardrobeLinks,
     linksLabel: 'Категории шкафов',
   },
@@ -46,25 +46,25 @@ const directions = [
 ---
 
 <section
-  class="px-4 py-12 min-[810px]:px-6 min-[810px]:py-16 min-[1200px]:px-8 min-[1200px]:py-24"
+  class="px-4 py-12 lg:px-6 lg:py-16 xl:px-8 xl:py-24"
   aria-labelledby="directions-title"
 >
   <div data-reveal class="mx-auto max-w-[1280px]">
-    <div class="mb-8 grid gap-6 min-[810px]:grid-cols-[1fr_.7fr] min-[810px]:items-center">
+    <div class="mb-8 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:items-center">
       <h2
         id="directions-title"
-        class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] min-[810px]:text-4xl min-[1200px]:text-5xl"
+        class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl"
       >
         Кухни и шкафы по индивидуальным размерам
       </h2>
 
-      <p class="max-w-[38ch] text-base leading-7 text-muted min-[810px]:ml-auto">
+      <p class="max-w-[38ch] text-base leading-7 text-muted lg:ml-auto">
         Выберите кухню или шкаф. Конфигурацию, размеры и наполнение подберём под
         ваше помещение и привычки.
       </p>
     </div>
 
-    <div class="grid gap-6 min-[1200px]:grid-cols-[1.1fr_.9fr]">
+    <div class="grid gap-6 xl:grid-cols-[1.1fr_.9fr]">
       {directions.map(direction => <DirectionCard {...direction} />)}
     </div>
   </div>

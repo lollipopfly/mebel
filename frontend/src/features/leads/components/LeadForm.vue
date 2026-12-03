@@ -4,11 +4,11 @@
       v-if="status === 'success'"
       role="status"
       aria-live="polite"
-      class="rounded-[24px] bg-form-surface p-4 min-[480px]:p-5 min-[680px]:p-7 min-[810px]:rounded-[28px]" :class="[
+      class="rounded-[24px] bg-form-surface p-4 sm:p-5 md:p-7 lg:rounded-[28px]" :class="[
         props.keepHeightOnSuccess ? 'col-start-1 row-start-1 self-center' : '',
       ]"
     >
-      <h3 class="text-balance font-display text-[clamp(1.75rem,5vw,2rem)] font-normal leading-[1.15] tracking-[-.025em]">
+      <h3 class="text-balance font-display text-[clamp(28px,5vw,32px)] font-normal leading-[1.15] tracking-[-.025em]">
         {{ props.successTitle }}
       </h3>
       <p class="mt-4 max-w-[52ch] text-base leading-7 text-muted">
@@ -17,7 +17,7 @@
     </div>
 
     <form
-      class="grid gap-4 transition-opacity duration-200 motion-reduce:transition-none min-[680px]:gap-5 min-[1000px]:gap-[22px]" :class="[
+      class="grid gap-4 transition-opacity duration-200 motion-reduce:transition-none md:gap-5 lg:gap-[22px]" :class="[
         props.keepHeightOnSuccess ? 'col-start-1 row-start-1' : '',
         status === 'success'
           ? props.keepHeightOnSuccess
@@ -49,10 +49,10 @@
         >
       </div>
 
-      <div v-if="props.heading" class="grid gap-2 pb-2 pr-10 min-[680px]:pr-16">
+      <div v-if="props.heading" class="grid gap-2 pb-2 pr-10 md:pr-16">
         <h3
           :id="props.headingId"
-          class="text-balance font-display text-[clamp(1.4rem,4vw,1.625rem)] font-light leading-[1.1] tracking-[-.03em] text-[#1d1d1b]"
+          class="text-balance font-display text-[clamp(22.4px,4vw,26px)] font-light leading-[1.1] tracking-[-.03em] text-[#1d1d1b]"
         >
           {{ props.heading }}
         </h3>
@@ -61,7 +61,7 @@
         </p>
       </div>
 
-      <div class="grid gap-4 min-[680px]:gap-5 min-[1000px]:gap-[22px]">
+      <div class="grid gap-4 md:gap-5 lg:gap-[22px]">
         <Input
           v-if="props.showName"
           id="lead-name"
@@ -154,7 +154,7 @@
         {{ error }}
       </p>
 
-      <div class="flex flex-col gap-3 min-[680px]:flex-row min-[680px]:items-center min-[680px]:justify-between min-[680px]:gap-4">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
         <Checkbox
           id="lead-consent"
           v-model="consent"
@@ -171,7 +171,7 @@
           size="lg"
           styling="dark"
           :disabled="status === 'sending'"
-          class-name="w-full shrink-0 min-[680px]:w-auto min-[680px]:min-w-48"
+          class-name="w-full shrink-0 md:w-auto md:min-w-48"
         >
           {{ status === 'sending' ? 'Отправляем…' : props.submitLabel }}
         </Button>
