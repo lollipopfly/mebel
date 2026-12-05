@@ -10,6 +10,7 @@ use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
 
 class ProjectForm
@@ -20,7 +21,12 @@ class ProjectForm
             ->components([
                 TextInput::make('slug')->label('Адрес (slug)')
                     ->required(),
-                TextInput::make('kind')->label('Тип мебели')
+                Select::make('kind')->label('Тип мебели')
+                    ->options([
+                        'kitchen' => 'Кухня',
+                        'wardrobe' => 'Шкаф',
+                    ])
+                    ->native(false)
                     ->required(),
                 TextInput::make('title')->label('Заголовок')
                     ->required(),
@@ -52,6 +58,10 @@ class ProjectForm
                     ->columnSpanFull(),
                 Toggle::make('published')->label('Опубликовано')
                     ->required(),
+                Toggle::make('show_on_home')
+                    ->label('Показывать на главной')
+                    ->helperText('Рекомендуется 3 кухни и 3 шкафа, максимум 6 проектов.')
+                    ->default(false),
                 Toggle::make('indexable')->label('Разрешить индексацию')
                     ->required(),
                 Toggle::make('is_demo')->label('Демонстрационные данные')

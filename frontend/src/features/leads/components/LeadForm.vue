@@ -17,7 +17,7 @@
     </div>
 
     <form
-      class="grid gap-4 transition-opacity duration-200 motion-reduce:transition-none md:gap-5 lg:gap-[22px]" :class="[
+      class="grid gap-4 transition-opacity duration-short motion-reduce:transition-none md:gap-5 lg:gap-[22px]" :class="[
         props.keepHeightOnSuccess ? 'col-start-1 row-start-1' : '',
         status === 'success'
           ? props.keepHeightOnSuccess
@@ -168,7 +168,6 @@
 
         <Button
           type="submit"
-          size="lg"
           styling="dark"
           :disabled="status === 'sending'"
           class-name="w-full shrink-0 md:w-auto md:min-w-48"

@@ -1,0 +1,107 @@
+---
+import type { Project } from '../api/content'
+import { formatRuDateWithSuffix } from '../lib/dates'
+import { srcsetFor } from '../lib/images'
+import Button from './Button.vue'
+
+interface Props {
+  project: Project
+  sizes?: string
+  priority?: boolean
+  ctaPlacement?: string
+}
+
+const {
+  project,
+  sizes = '(min-width: 1280px) 416px, (min-width: 768px) 50vw, 100vw',
+  priority = false,
+  ctaPlacement = 'project_card',
+} = Astro.props
+const href = `/raboty/${project.slug}/`
+const image = project.images?.[0]
+const imageSrc = image?.src
+  || (project.kind === 'kitchen'
+    ? '/images/kitchen-hero.jpg'
+    : '/images/wardrobe.jpg')
+const kind = project.kind === 'kitchen' ? 'Кухня' : 'Шкаф'
+const dimensions = String(project.specs?.['Размеры'] || '')
+const materials = String(project.specs?.['Материалы и наполнение'] || project.summary)
+const price = project.price
+  ? `${project.price.toLocaleString('ru-RU')} ₽`
+  : 'По расчёту'
+const priceDateIso = project.price_type === 'historical'
+  ? project.price_date?.slice(0, 10) || ''
+  : ''
+const priceDate = formatRuDateWithSuffix(priceDateIso)
+---
+
+<article class="group relative isolate flex h-full min-w-0 flex-col rounded-[20px] bg-surface p-2">
+  <span
+    class="pointer-events-none absolute inset-0 -z-10 rounded-[20px] bg-dark opacity-0 transition-opacity duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:opacity-100"
+    aria-hidden="true"
+  ></span>
+  <a
+    href={href}
+    class="absolute inset-0 z-10 rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-3"
+    aria-label={`Открыть проект «${project.title}»`}
+  >
+  </a>
+
+  <div class="relative aspect-square overflow-hidden rounded-[14px] bg-surface-soft">
+    <img
+      src={imageSrc}
+      srcset={srcsetFor(imageSrc)}
+      sizes={sizes}
+      alt={image?.alt || project.title}
+      width="1200"
+      height="1200"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      class="size-full object-cover transition-transform duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:motion-safe:group-hover:scale-[1.025]"
+    />
+    <span class="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-2.5 py-[7px] font-mono text-xs uppercase leading-[1.2] tracking-[.1em] text-muted backdrop-blur-sm">
+      <span class="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
+      {kind}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col px-2 pb-2 pt-4">
+    <h3 class="wrap-break-word text-xl leading-[1.2] tracking-[-.02em] text-ink transition-colors duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-on-dark">{project.title}</h3>
+
+    <div class="mt-2 flex flex-col gap-1 text-xs leading-[1.45] text-muted transition-colors duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-on-dark-muted">
+      {dimensions && <p>{dimensions}</p>}
+      <p class="line-clamp-2">{materials}</p>
+    </div>
+
+    <div class="mt-auto pt-5">
+      <p class="text-xl leading-[1.2] tracking-[-.02em] tabular-nums text-ink transition-colors duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-on-dark">
+        {price}
+      </p>
+      {priceDate && (
+        <p class="mt-1 text-xs leading-[1.45] text-muted transition-colors duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-on-dark-muted">
+          Цена на <time datetime={priceDateIso}>{priceDate}</time>
+        </p>
+      )}
+
+      <div class="mt-4 flex items-center justify-between gap-4">
+        <Button
+          href={`${href}#raschet`}
+          styling="contrast"
+          size="md"
+          showDot={false}
+          ariaLabel={`Рассчитать похожий проект «${project.title}»`}
+          className="relative z-20"
+          data-analytics="project_calculate_click"
+          data-project-analytics-id={project.id}
+          data-cta-placement={ctaPlacement}
+        >
+          Рассчитать
+        </Button>
+        <span class="inline-flex min-h-11 items-center gap-2 text-xs leading-[1.45] text-muted transition-colors duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-on-dark-muted">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand transition-[width] duration-short ease-gratto-quick group-focus-within:w-[18px] motion-reduce:transition-none [@media(hover:hover)]:group-hover:w-[18px]" aria-hidden="true"></span>
+          Смотреть
+        </span>
+      </div>
+    </div>
+  </div>
+</article>

@@ -57,6 +57,7 @@
   --radius-card: 18px;
   --radius-panel: 24px;
   --container-md: 448px;
+  --transition-duration-short: 300ms;
   --ease-gratto-quick: cubic-bezier(.2, .7, .2, 1);
   --ease-gratto-reveal: cubic-bezier(.22, 1, .36, 1);
 }

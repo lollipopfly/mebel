@@ -1,10 +1,10 @@
 <template>
   <Teleport to="body">
     <Transition
-      enter-active-class="transition-opacity duration-200 ease-gratto-reveal motion-reduce:transition-none"
+      enter-active-class="transition-opacity duration-short ease-gratto-reveal motion-reduce:transition-none"
       enter-from-class="opacity-0"
       enter-to-class="opacity-100"
-      leave-active-class="transition-opacity duration-150 ease-gratto-quick motion-reduce:transition-none"
+      leave-active-class="transition-opacity duration-short ease-gratto-quick motion-reduce:transition-none"
       leave-from-class="opacity-100"
       leave-to-class="opacity-0"
     >
@@ -30,7 +30,7 @@
         >
           <button
             type="button"
-            class="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [@media(hover:hover)]:hover:border-accent [@media(hover:hover)]:hover:text-accent motion-reduce:transition-none"
+            class="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors duration-short focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [@media(hover:hover)]:hover:border-accent [@media(hover:hover)]:hover:text-accent motion-reduce:transition-none"
             :aria-label="props.closeLabel"
             @click="close"
           >

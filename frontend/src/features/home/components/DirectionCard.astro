@@ -36,7 +36,7 @@ const {
 } = Astro.props;
 ---
 
-<article class="overflow-hidden rounded-card bg-surface p-2 transition-colors duration-[220ms] ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] xl:block">
+<article class="overflow-hidden rounded-card bg-surface p-2 transition-colors duration-short ease-gratto-quick [@media(hover:hover)]:hover:border-line focus-within:border-accent lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] xl:block">
   <div class="group/media relative overflow-hidden rounded-[calc(var(--radius-card)-8px)] lg:h-full xl:h-auto">
     <a href={href} class="block lg:h-full xl:h-auto" aria-label={ctaLabel}>
       <img
@@ -47,7 +47,7 @@ const {
         width={imageWidth}
         height={imageHeight}
         loading="lazy"
-        class="aspect-[4/3] w-full object-cover transition-transform duration-[280ms] ease-gratto-quick motion-safe:group-hover/media:scale-[1.025] motion-safe:group-focus-within/media:scale-[1.025] motion-reduce:transition-none lg:h-full lg:aspect-auto xl:h-auto xl:aspect-[4/3]"
+        class="aspect-[4/3] w-full object-cover transition-transform duration-short ease-gratto-quick motion-safe:group-hover/media:scale-[1.025] motion-safe:group-focus-within/media:scale-[1.025] motion-reduce:transition-none lg:h-full lg:aspect-auto xl:h-auto xl:aspect-[4/3]"
       />
     </a>
     <Button
@@ -71,7 +71,7 @@ const {
       {links.map(link => (
         <a
           href={link.href}
-          class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-4 text-xs font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft hover:text-accent lg:min-h-10 lg:px-3.5"
+          class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-canvas px-4 text-xs font-medium text-ink transition-colors duration-short hover:border-accent hover:bg-surface-soft hover:text-accent lg:min-h-10 lg:px-3.5"
         >
           <span
             aria-hidden="true"
