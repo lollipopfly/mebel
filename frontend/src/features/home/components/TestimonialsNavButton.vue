@@ -4,7 +4,7 @@
     :class="props.direction === 'previous' ? '-left-[71px]' : '-right-[71px]'"
   >
     <Button
-      styling="outline"
+      styling="secondary"
       size="icon"
       :aria-label="props.direction === 'previous' ? 'Предыдущий отзыв' : 'Следующий отзыв'"
       :aria-controls="props.controls"

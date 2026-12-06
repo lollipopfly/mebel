@@ -30,6 +30,8 @@ class NewLeadNotification extends Mailable
             with: [
                 'kind' => $this->kindLabel(),
                 'intent' => $this->intentLabel(),
+                'projectTitle' => $this->lead->project?->title,
+                'projectUrl' => $this->projectUrl(),
                 'contactMethod' => $this->lead->contact_method === 'messenger' ? 'Мессенджер' : 'Телефон',
                 'createdAt' => $this->lead->created_at
                     ?->copy()
@@ -75,5 +77,13 @@ class NewLeadNotification extends Mailable
         $path = $this->lead->source_path ?: '/';
 
         return rtrim((string) config('services.frontend.url'), '/').'/'.ltrim($path, '/');
+    }
+
+    private function projectUrl(): ?string
+    {
+        if (!$this->lead->project)
+            return null;
+
+        return rtrim((string) config('services.frontend.url'), '/').'/raboty/'.$this->lead->project->slug.'/';
     }
 }

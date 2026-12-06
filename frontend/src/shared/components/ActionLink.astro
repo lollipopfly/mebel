@@ -8,7 +8,7 @@ interface Props extends Omit<HTMLAttributes<'a'>, 'href' | 'class'> {
 }
 
 const { href, variant = 'secondary', className = '', ...attributes } = Astro.props
-const base = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-6 py-2 text-center text-sm font-semibold leading-5 transition-[background-color,border-color,color,transform] duration-[170ms] ease-gratto-quick motion-safe:active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-3 motion-reduce:transition-none'
+const base = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-6 py-2 text-center text-sm font-semibold leading-5 transition-[background-color,border-color,color,transform] duration-short ease-gratto-quick motion-safe:active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-3 motion-reduce:transition-none'
 const variants = {
   primary: 'border-accent bg-accent text-on-dark [@media(hover:hover)]:hover:border-brand-hover [@media(hover:hover)]:hover:bg-brand-hover active:bg-brand-hover',
   secondary: 'border-control-border bg-surface text-ink [@media(hover:hover)]:hover:border-accent [@media(hover:hover)]:hover:bg-surface-soft active:bg-surface-soft',

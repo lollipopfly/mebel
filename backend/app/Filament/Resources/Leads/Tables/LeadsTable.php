@@ -21,8 +21,6 @@ class LeadsTable
                     ->searchable(),
                 TextColumn::make('contact')
                     ->searchable(),
-                TextColumn::make('email')
-                    ->searchable(),
                 TextColumn::make('contact_method')
                     ->searchable(),
                 TextColumn::make('kind')
@@ -31,9 +29,10 @@ class LeadsTable
                     ->searchable(),
                 TextColumn::make('source_path')
                     ->searchable(),
-                TextColumn::make('project_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('project.title')
+                    ->label('Проект')
+                    ->searchable()
+                    ->placeholder('Не указан'),
                 TextColumn::make('status')
                     ->searchable(),
                 TextColumn::make('notification_status')

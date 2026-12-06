@@ -1,6 +1,6 @@
 ---
 import type { HoneypotPayload } from '../../../shared/api/content'
-import LeadForm from './LeadForm.vue'
+import FreeDesignProjectLeadForm from '../forms/FreeDesignProjectLeadForm.vue'
 
 interface Props {
   path: string
@@ -12,6 +12,7 @@ interface Props {
   intent?: string
   heading?: string
   description?: string
+  submitLabel?: string
   successTitle?: string
   successMessage?: string
 }
@@ -23,8 +24,10 @@ const {
   projectId,
   intent = 'calculation',
   heading,
+  description,
+  submitLabel = 'Отправить заявку',
   successTitle = 'Заявка принята',
-  successMessage = 'Свяжемся в рабочее время, уточним детали и подготовим тестовый 3D-проект.',
+  successMessage = 'Свяжемся в рабочее время, уточним детали и подготовим предварительный 3D-проект.',
 } = Astro.props;
 ---
 
@@ -35,12 +38,12 @@ const {
 >
   <div
     data-reveal
-    class="relative isolate mx-auto grid max-w-[1280px] items-center gap-5 overflow-hidden rounded-panel bg-dark p-4 text-on-dark sm:p-5 md:gap-6 lg:p-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-8 xl:gap-10 xl:p-6"
+    class="relative isolate mx-auto grid max-w-[1280px] items-center gap-5 overflow-hidden rounded-panel bg-dark p-4 text-on-dark sm:p-5 md:gap-6 lg:grid-cols-[minmax(0,.72fr)_minmax(0,1.28fr)] lg:gap-8 lg:p-6 xl:gap-10 xl:p-6"
   >
     <img
       src="/images/form-kitchen.jpg"
       sizes="(min-width: 1280px) 1280px, 100vw"
-      alt="Фон для формы получите бесплатный дизайн-проект"
+      alt="Фон для формы получите бесплатный 3D-проект"
       aria-hidden="true"
       width="1076"
       height="614"
@@ -66,24 +69,22 @@ const {
       >
         <slot name="heading">{heading}</slot>
       </h2>
+      {description && (
+        <p class="mt-4 max-w-[46ch] text-base leading-7 text-on-dark-muted">
+          {description}
+        </p>
+      )}
     </div>
 
     <div class="relative z-10 w-full rounded-[24px] bg-form-surface p-4 text-ink sm:p-5 lg:rounded-[28px] lg:p-7 lg:max-w-[660px] lg:justify-self-end xl:p-8">
-      <LeadForm
+      <FreeDesignProjectLeadForm
         client:load
         sourcePath={path}
         honeypot={honeypot}
         kind={kind}
         projectId={projectId}
         intent={intent}
-        headingId="lead-form-title"
-        showName={true}
-        showKind={false}
-        showEmail={false}
-        showMessage={false}
-        showFiles={false}
-        keepHeightOnSuccess={true}
-        submitLabel="Отправить"
+        submitLabel={submitLabel}
         successTitle={successTitle}
         successMessage={successMessage}
       />

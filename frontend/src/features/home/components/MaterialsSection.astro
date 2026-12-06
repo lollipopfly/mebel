@@ -1,5 +1,5 @@
 ---
-import ActionLink from '../../../shared/components/ActionLink.astro'
+import Button from '../../../shared/components/Button.vue'
 import { srcsetFor } from '../../../shared/lib/images'
 
 const materials = [
@@ -60,9 +60,9 @@ const materials = [
           </div>
         ))}
       </div>
-      <ActionLink href="#raschet" variant="primary" className="mt-6">
+      <Button href="#raschet" styling="primary" size="md" className="mt-6">
         Получить предварительный расчёт
-      </ActionLink>
+      </Button>
     </div>
   </div>
 </section>

@@ -22,7 +22,7 @@ class NotifyLeadByTelegram implements ShouldQueue
 
     public function handle(): void
     {
-        $lead = Lead::findOrFail($this->leadId);
+        $lead = Lead::with('project')->findOrFail($this->leadId);
         $token = (string) config('services.telegram.bot_token');
         $chatId = (string) config('services.telegram.chat_id');
 
@@ -82,13 +82,13 @@ class NotifyLeadByTelegram implements ShouldQueue
             "Телефон: {$lead->contact}",
         ];
 
-        if ($lead->email) {
-            $lines[] = "E-mail: {$lead->email}";
-        }
-
         $lines[] = "Тип: {$kind}";
         $lines[] = "Форма: {$intent}";
         $lines[] = 'Страница: '.($lead->source_path ?: 'не указана');
+        if ($lead->project) {
+            $lines[] = "Проект: «{$lead->project->title}»";
+            $lines[] = rtrim((string) config('services.frontend.url'), '/').'/raboty/'.$lead->project->slug.'/';
+        }
 
         if ($lead->message) {
             $lines[] = '';

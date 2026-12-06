@@ -5,13 +5,15 @@
 
 Имя: {{ $lead->name ?: 'Не указано' }}
 Телефон: {{ $lead->contact }}
-E-mail: {{ $lead->email ?: 'Не указан' }}
 Способ связи: {{ $contactMethod }}
 Тип: {{ $kind }}
 Форма: {{ $intent }}
 Страница: {{ $lead->source_path ?: 'Не указана' }}
 URL страницы: {{ $sourceUrl }}
-Проект: {{ $lead->project_id ? '№'.$lead->project_id : 'Не указан' }}
+Проект: {{ $projectTitle ? '«'.$projectTitle.'»'.($lead->project_id ? ' (№'.$lead->project_id.')' : '') : 'Не указан' }}
+@if ($projectUrl)
+URL проекта: {{ $projectUrl }}
+@endif
 Согласие: {{ $lead->consent ? 'Получено, версия '.$lead->consent_version : 'Не получено' }}
 Режим: {{ $lead->is_demo ? 'Демонстрационные данные' : 'Рабочие данные' }}
 

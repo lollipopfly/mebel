@@ -1,54 +1,88 @@
 <template>
-  <div class="contents">
-    <Button
-      type="button"
-      styling="primary"
-      size="md"
-      class-name="w-56 max-lg:hidden"
-      @click="open = true"
-    >
-      Рассчитать стоимость
-    </Button>
+  <ModalDialog
+    v-model:open="isOpen"
+    :title="modalTitle"
+    :description="modalDescription"
+    :description-emphasis="props.descriptionEmphasis && !submitted"
+    :tone="submitted ? 'success' : 'default'"
+    :title-icon="submitted ? 'success' : undefined"
+    close-label="Закрыть форму расчёта"
+  >
+    <LeadPopupForm
+      v-if="!submitted"
+      class="mt-4 md:mt-5 lg:mt-[22px]"
+      :source-path="props.sourcePath"
+      :honeypot="props.honeypot"
+      :project-id="context.projectId"
+      :kind="context.kind"
+      :intent="context.projectId ? 'project_request' : 'header_calc'"
+      @success="onSuccess"
+    />
 
-    <ModalDialog
-      v-model:open="open"
-      labelled-by="lead-popup-title"
-      close-label="Закрыть форму расчёта"
+    <div
+      v-else-if="attachedFilesCount"
+      ref="successPanel"
+      role="status"
+      aria-live="polite"
+      tabindex="-1"
+      class="mt-5 border-t border-success/20 pt-5 outline-none"
     >
-      <LeadForm
-        :source-path="props.sourcePath"
-        :honeypot="props.honeypot"
-        intent="header_calc"
-        heading="Получите расчёт стоимости и тестовый 3D-проект"
-        heading-id="lead-popup-title"
-        description="Уточним размеры и комплектацию. В рабочее время подготовим тестовый 3D-проект за 1–2 часа после получения нужных данных."
-        submit-label="Получить расчёт"
-        success-title="Расчёт принят в работу"
-        success-message="Свяжемся в рабочее время, уточним детали и подготовим тестовый 3D-проект."
-        show-name
-        show-email
-        :show-kind="false"
-        :show-message="false"
-      />
-    </ModalDialog>
-  </div>
+      <p class="text-sm leading-5 text-muted">
+        К заявке прикреплено файлов: {{ attachedFilesCount }}.
+      </p>
+    </div>
+  </ModalDialog>
 </template>
 
 <script setup lang="ts">
 import type { HoneypotPayload } from '../../../shared/api/content'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import Button from '../../../shared/components/Button.vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import ModalDialog from '../../../shared/components/ModalDialog.vue'
-import LeadForm from './LeadForm.vue'
+import { useLeadPopup } from '../../../shared/lib/useLeadPopup'
+import LeadPopupForm from '../forms/LeadPopupForm.vue'
 
-const props = defineProps<{ sourcePath: string, honeypot: HoneypotPayload }>()
-const open = ref(false)
-const openEvent = 'mebel:open-lead-popup'
-
-function openFromPage() {
-  open.value = true
+interface Props {
+  sourcePath: string
+  honeypot: HoneypotPayload
+  title: string
+  description: string
+  descriptionEmphasis?: boolean
 }
 
-onMounted(() => window.addEventListener(openEvent, openFromPage))
-onBeforeUnmount(() => window.removeEventListener(openEvent, openFromPage))
+const props = withDefaults(defineProps<Props>(), {
+  descriptionEmphasis: false,
+})
+const { isOpen, context, hide } = useLeadPopup()
+const submitted = ref(false)
+const attachedFilesCount = ref(0)
+const successPanel = ref<HTMLElement | null>(null)
+const modalTitle = computed(() => submitted.value
+  ? 'Заявка на расчёт принята'
+  : context.value.projectId
+    ? 'Рассчитаем стоимость похожего проекта'
+    : props.title)
+const modalDescription = computed(() => submitted.value
+  ? 'Перезвоним, уточним параметры и подготовим стоимость. К расчёту бесплатно добавим предварительный 3D-проект.'
+  : props.description)
+
+watch(isOpen, (open) => {
+  if (!open)
+    return
+
+  submitted.value = false
+  attachedFilesCount.value = 0
+})
+
+async function onSuccess(payload: { filesCount: number }) {
+  submitted.value = true
+  attachedFilesCount.value = payload.filesCount
+  await nextTick()
+
+  if (successPanel.value)
+    successPanel.value.focus()
+  else
+    document.querySelector<HTMLElement>('[data-modal-dialog]')?.focus()
+}
+
+onBeforeUnmount(hide)
 </script>

@@ -1,6 +1,7 @@
 ---
 import type { FurnitureModel, Project } from '../api/content'
-import ActionLink from './ActionLink.astro'
+import { formatRuDateWithSuffix } from '../lib/dates'
+import Button from './Button.vue'
 
 interface Props {
   item: Project | FurnitureModel
@@ -8,7 +9,8 @@ interface Props {
 }
 const { item, project } = Astro.props
 const specs = Object.entries(item.specs || {})
-const priceDate = project?.price_date?.slice(0, 10)
+const priceDate = project?.price_date?.slice(0, 10) || ''
+const formattedPriceDate = formatRuDateWithSuffix(priceDate)
 ---
 
 <section class="min-w-0 rounded-panel bg-surface p-6 xl:p-8" aria-labelledby="detail-specs-title">
@@ -26,19 +28,20 @@ const priceDate = project?.price_date?.slice(0, 10)
   )}
   <div class="mt-6">
     <p class="font-display text-3xl font-[350] leading-tight tracking-[-.03em] tabular-nums">{item.price ? `${item.price.toLocaleString('ru-RU')} ₽` : 'По расчёту'}</p>
-    {project && item.price && priceDate && (
-      <p class="mt-2 text-sm leading-5 text-muted">Цена комплектации на <time datetime={priceDate}>{priceDate.split('-').reverse().join('.')}</time>.</p>
+    {project && item.price && priceDate && formattedPriceDate && (
+      <p class="mt-2 text-sm leading-5 text-muted">Цена комплектации на <time datetime={priceDate}>{formattedPriceDate}</time>.</p>
     )}
     {project && !item.price && <p class="mt-2 text-sm leading-5 text-muted">Стоимость зависит от размеров и комплектации.</p>}
     {item.price_includes && <p class="mt-2 text-sm leading-6 text-muted">{item.price_includes}</p>}
-    <ActionLink
+    <Button
       href="#raschet"
-      variant="primary"
+      styling="primary"
+      size="md"
       className="mt-6"
       data-analytics={project ? 'project_calculate_click' : undefined}
       data-project-id={project?.id}
     >
       {project ? 'Рассчитать похожий проект' : 'Рассчитать эту конфигурацию'}
-    </ActionLink>
+    </Button>
   </div>
 </section>

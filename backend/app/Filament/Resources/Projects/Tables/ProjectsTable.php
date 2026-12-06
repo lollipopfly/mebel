@@ -33,6 +33,9 @@ class ProjectsTable
                     ->searchable(),
                 IconColumn::make('published')
                     ->boolean(),
+                IconColumn::make('show_on_home')
+                    ->label('На главной')
+                    ->boolean(),
                 IconColumn::make('indexable')
                     ->boolean(),
                 IconColumn::make('is_demo')

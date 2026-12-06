@@ -6,7 +6,7 @@
       <span v-else-if="props.optional" class="text-muted">необязательно</span>
     </span>
     <span
-      class="relative flex h-[54px] w-full overflow-hidden rounded-[14px] border bg-field"
+      class="relative flex h-12 w-full overflow-hidden rounded-[14px] border bg-field md:h-[54px]"
       :class="[
         props.error
           ? 'border-error focus-within:border-error'

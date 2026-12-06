@@ -1,6 +1,6 @@
 ---
 import type { Page, Site } from '../../../shared/api/content'
-import ActionLink from '../../../shared/components/ActionLink.astro'
+import Button from '../../../shared/components/Button.vue'
 import PageHeading from '../../../shared/components/PageHeading.astro'
 import { srcsetFor } from '../../../shared/lib/images'
 
@@ -42,7 +42,7 @@ const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph
         <div class="rounded-card bg-surface-soft p-6">
           {phone && <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} class="inline-flex min-h-11 items-center text-2xl font-medium leading-tight tracking-[-.025em] hover:text-accent lg:text-3xl">{phone}</a>}
           {hours && <p class="mt-2 text-sm text-muted">{hours}</p>}
-          <ActionLink href="#raschet" className="mt-6">Оставить заявку</ActionLink>
+          <Button href="#raschet" styling="light" size="md" className="mt-6">Оставить заявку</Button>
         </div>
       )}
     </div>

@@ -36,6 +36,7 @@ const projectSchema = z.object({
   seo_title: z.string().nullable(),
   seo_description: z.string().nullable(),
   published: z.boolean(),
+  show_on_home: z.boolean().default(false),
   indexable: z.boolean(),
   updated_at: z.string(),
 })
@@ -156,6 +157,7 @@ export const api = {
   projects: (path?: string) => get(`projects${path
     ? `?path=${encodeURIComponent(path)}`
     : ''}`, z.array(projectSchema)),
+  homeProjects: () => get('projects?home=1', z.array(projectSchema)),
   projectsPage: (page: number, path?: string) => get(`projects-page?page=${page}${path
     ? `&path=${encodeURIComponent(path)}`
     : ''}`, projectPageSchema),

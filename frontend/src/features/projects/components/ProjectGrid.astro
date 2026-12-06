@@ -1,7 +1,8 @@
 ---
 import type { Project } from '../../../shared/api/content'
-import ActionLink from '../../../shared/components/ActionLink.astro'
+import Button from '../../../shared/components/Button.vue'
 import ListingCard from '../../../shared/components/ListingCard.astro'
+import { formatRuDateWithSuffix } from '../../../shared/lib/dates'
 
 interface Props {
   projects: Project[]
@@ -15,7 +16,7 @@ const { projects, title, portfolio = false } = Astro.props
   <div class="mx-auto max-w-[1280px]">
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
       <h2 id="project-grid-title" class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl">{title}</h2>
-      {!portfolio && <ActionLink href="/raboty/">Все проекты</ActionLink>}
+      {!portfolio && <Button href="/raboty/" styling="light" size="md">Все проекты</Button>}
     </div>
     {projects.length > 0
 ? (
@@ -24,6 +25,8 @@ const { projects, title, portfolio = false } = Astro.props
           const image = project.images?.[0]
           const wide = portfolio && index === 0 && projects.length > 1
           const details = [project.specs?.['Размеры'], project.specs?.['Материалы и наполнение']].filter(Boolean).join(' · ')
+          const priceDate = project.price_date?.slice(0, 10) || ''
+          const formattedPriceDate = formatRuDateWithSuffix(priceDate)
 
           return (
             <ListingCard
@@ -37,8 +40,8 @@ const { projects, title, portfolio = false } = Astro.props
             >
               {details && <p class="mt-2 text-sm leading-5 text-muted">{details}</p>}
               <p class="mt-4 text-sm font-semibold tabular-nums">{project.price ? `${project.price.toLocaleString('ru-RU')} ₽` : 'По расчёту'}</p>
-              {project.price_type === 'historical' && project.price && project.price_date && (
-                <p class="mt-2 text-sm text-muted">Цена комплектации на <time datetime={project.price_date.slice(0, 10)}>{project.price_date.slice(0, 10).split('-').reverse().join('.')}</time></p>
+              {project.price_type === 'historical' && project.price && priceDate && formattedPriceDate && (
+                <p class="mt-2 text-sm text-muted">Цена комплектации на <time datetime={priceDate}>{formattedPriceDate}</time></p>
               )}
             </ListingCard>
           )

@@ -97,12 +97,19 @@ class PublicContentController extends Controller
 
     public function projects(Request $request): JsonResponse
     {
-        $path = $request->query('path');
-        $key = 'projects:'.($path ?: 'all');
-        return $this->cached($key, function () use ($path) {
+        $data = $request->validate([
+            'path' => 'nullable|string|max:255',
+            'home' => 'nullable|boolean',
+        ]);
+        $path = $data['path'] ?? null;
+        $home = (bool) ($data['home'] ?? false);
+        $limit = $home ? 6 : 24;
+        $key = 'projects:'.($path ?: 'all').':'.($home ? 'home' : 'all');
+        return $this->cached($key, function () use ($path, $home, $limit) {
             $query = Project::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order');
             if ($path) $query->whereJsonContains('category_paths',$path);
-            return $query->limit(24)->get()->map(fn ($project) => $this->projectData($project));
+            if ($home) $query->where('show_on_home', true);
+            return $query->limit($limit)->get()->map(fn ($project) => $this->projectData($project));
         });
     }
 

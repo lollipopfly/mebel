@@ -1,15 +1,12 @@
 ---
-import type { HoneypotPayload } from '../api/content'
-import LeadPopup from '../../features/leads/components/LeadPopup.vue'
 import Button from './Button.vue'
 import MobileMenu from './MobileMenu.vue'
 
 interface Props {
   brand: string
   phone: string
-  honeypot: HoneypotPayload
 }
-const { brand, phone, honeypot } = Astro.props
+const { brand, phone } = Astro.props
 const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
 const path = Astro.url.pathname
 const links = [
@@ -58,13 +55,14 @@ const links = [
     </a>
     <Button
       href={phoneHref}
-      styling="outline"
+      styling="secondary"
       size="sm"
       className="ml-auto h-11 lg:hidden"
     >
       Позвонить
     </Button>
-    <LeadPopup client:only="vue" sourcePath={path} honeypot={honeypot} />
+    <slot name="lead-action" />
+    <slot name="lead-popup" />
     <MobileMenu client:load phone={phone} />
   </div>
 </header>

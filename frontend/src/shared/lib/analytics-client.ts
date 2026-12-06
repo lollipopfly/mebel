@@ -46,9 +46,11 @@ if (!appWindow.__mebelAnalyticsBound) {
     const cta = target?.closest<HTMLElement>('[data-analytics="project_calculate_click"]')
 
     if (cta) {
+      const projectId = cta.dataset.projectId || cta.dataset.projectAnalyticsId
+
       track('project_calculate_click', {
-        project_id: Number(cta.dataset.projectId),
-        cta_placement: 'project_detail',
+        project_id: Number(projectId),
+        cta_placement: cta.dataset.ctaPlacement || 'project_detail',
       })
     }
   })

@@ -35,7 +35,7 @@ class PublicContentAndLeadTest extends TestCase
         config()->set('services.frontend.key','test-key');
         config()->set('services.leads.email',null);
         config()->set('honeypot.amount_of_seconds',0);
-        $payload = ['request_id'=>'a49bc0a3-4388-442c-a953-cccf56f64c69','name'=>'Тест','email'=>'test@example.test','contact'=>'+7 000 000-00-00','contact_method'=>'phone','kind'=>'kitchen','form_intent'=>'header_calc','source_path'=>'/kuhni/','consent'=>true,'consent_version'=>'2026-11-09'];
+        $payload = ['request_id'=>'a49bc0a3-4388-442c-a953-cccf56f64c69','name'=>'Тест','contact'=>'+7 000 000-00-00','contact_method'=>'phone','kind'=>'kitchen','form_intent'=>'header_calc','source_path'=>'/kuhni/','consent'=>true,'consent_version'=>'2026-11-09'];
         $honeypot = app(Honeypot::class)->toArray();
         $payload[$honeypot['nameFieldName']] = '';
         $payload[$honeypot['validFromFieldName']] = $honeypot['encryptedValidFrom'];
@@ -60,7 +60,6 @@ class PublicContentAndLeadTest extends TestCase
             'request_id' => (string) Str::uuid(),
             'name' => 'Иван',
             'contact' => '+7 (927) 123-45-67',
-            'email' => 'client@example.test',
             'contact_method' => 'phone',
             'kind' => 'kitchen',
             'form_intent' => 'home_3d',
@@ -82,7 +81,6 @@ class PublicContentAndLeadTest extends TestCase
         $this->assertTrue($mail->hasTo('owner@example.test'));
         $this->assertStringContainsString('Иван', $html);
         $this->assertStringContainsString('+7 (927) 123-45-67', $html);
-        $this->assertStringContainsString('client@example.test', $html);
         $this->assertStringContainsString('угловая', $html);
         $this->assertStringContainsString('https://mebel.example/kuhni/uglovye/', $html);
         $this->assertStringContainsString("/admin/leads/{$lead->id}/edit", $html);

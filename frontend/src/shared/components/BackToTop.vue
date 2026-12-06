@@ -1,6 +1,6 @@
 <template>
   <Button
-    styling="outline"
+    styling="secondary"
     size="icon"
     aria-label="Наверх"
     title="Наверх"

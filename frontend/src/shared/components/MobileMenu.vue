@@ -2,7 +2,7 @@
   <div class="ml-auto xl:hidden" @keydown.esc="closeMenu">
     <button
       ref="trigger"
-      class="flex size-11 items-center justify-center rounded-full border border-control-border bg-surface text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-soft"
+      class="flex size-11 items-center justify-center rounded-full border border-control-border bg-surface text-ink transition-colors duration-short hover:border-accent hover:bg-surface-soft"
       type="button"
       :aria-expanded="open"
       aria-controls="mobile-nav"
@@ -12,10 +12,10 @@
       <Icon :name="open ? 'close' : 'menu'" :size="24" />
     </button>
     <Transition
-      enter-active-class="transition-[opacity,transform] duration-[220ms] ease-gratto-reveal motion-reduce:transition-none"
+      enter-active-class="transition-[opacity,transform] duration-short ease-gratto-reveal motion-reduce:transition-none"
       enter-from-class="opacity-0 -translate-y-2 motion-reduce:translate-y-0"
       enter-to-class="opacity-100 translate-y-0"
-      leave-active-class="transition-[opacity,transform] duration-[180ms] ease-gratto-quick motion-reduce:transition-none"
+      leave-active-class="transition-[opacity,transform] duration-short ease-gratto-quick motion-reduce:transition-none"
       leave-from-class="opacity-100 translate-y-0"
       leave-to-class="opacity-0 -translate-y-2 motion-reduce:translate-y-0"
     >
@@ -40,6 +40,7 @@
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
+import { useLeadPopup } from '../lib/useLeadPopup'
 import Button from './Button.vue'
 import Icon from './Icon.vue'
 
@@ -47,10 +48,12 @@ defineProps<{ phone: string }>()
 const open = ref(false)
 const trigger = ref<HTMLButtonElement | null>(null)
 const phoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
+const { show: showLeadDialog } = useLeadPopup()
 
 function openLeadPopup() {
   open.value = false
-  window.dispatchEvent(new CustomEvent('mebel:open-lead-popup'))
+  trigger.value?.focus()
+  showLeadDialog()
 }
 
 async function closeMenu() {

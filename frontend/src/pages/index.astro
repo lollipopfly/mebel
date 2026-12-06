@@ -8,12 +8,13 @@ import ErrorPage from '../shared/components/ErrorPage.astro'
 const data = await Promise.all([
   api.site(),
   api.page('/'),
+  api.homeProjects(),
 ]).catch(() => null)
 
 if (!data)
 Astro.response.status = 503
 
-const [site, page] = data || [null, null]
+const [site, page, projects] = data || [null, null, []]
 const brand = site?.settings.brand || {}
 const org = {
   '@type': 'Organization',
@@ -37,18 +38,20 @@ const org = {
     indexable={page.indexable}
     schema={[org]}
   >
-    <HomeContent site={site} page={page} />
+    <HomeContent site={site} page={page} projects={projects} />
     <ContactSection
       path="/"
       honeypot={site.honeypot}
       phone={String(brand.phone || '')}
       hours={String(brand.hours || '')}
       intent="home_3d"
-      successTitle="Заявка принята"
-      successMessage="Свяжемся в рабочее время по указанному телефону. Уточним размеры и пожелания, после чего подготовим тестовый 3D-проект."
+      description="Оставьте телефон. Перезвоним, уточним размеры, планировку и пожелания. После получения нужных данных подготовим предварительный 3D-проект."
+      submitLabel="Получить 3D-проект"
+      successTitle="Заявка на 3D-проект принята"
+      successMessage="Перезвоним, уточним планировку и пожелания. После получения нужных данных подготовим предварительный 3D-проект."
     >
       <Fragment slot="heading">
-        Получите <span class="text-brand">бесплатный</span> дизайн-проект
+        Получите <span class="text-brand">бесплатный</span> 3D-проект
       </Fragment>
     </ContactSection>
   </Base>

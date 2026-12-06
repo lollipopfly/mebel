@@ -20,7 +20,7 @@
           <span class="relative size-5 shrink-0" aria-hidden="true">
             <span class="absolute left-0.5 top-[9px] h-0.5 w-4 rounded-full bg-current" />
             <span
-              class="absolute left-[9px] top-0.5 h-4 w-0.5 rounded-full bg-current transition-[rotate] duration-[400ms] ease-[cubic-bezier(.22,1.12,.36,1)] motion-reduce:transition-none"
+              class="absolute left-[9px] top-0.5 h-4 w-0.5 rounded-full bg-current transition-[rotate] duration-short ease-[cubic-bezier(.22,1.12,.36,1)] motion-reduce:transition-none"
               :class="isOpen(index) ? 'rotate-90' : 'rotate-0'"
             />
           </span>
@@ -30,7 +30,7 @@
       <div
         :id="`faq-answer-${index}`"
         :aria-hidden="!isOpen(index)"
-        class="grid transition-[grid-template-rows,opacity] duration-[400ms] ease-[cubic-bezier(.22,1.12,.36,1)] motion-reduce:transition-none"
+        class="grid transition-[grid-template-rows,opacity] duration-short ease-[cubic-bezier(.22,1.12,.36,1)] motion-reduce:transition-none"
         :class="isOpen(index) ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
       >
         <div class="min-h-0 overflow-hidden">

@@ -20,20 +20,24 @@
     <span
       v-if="props.showDot && props.size !== 'icon'"
       aria-hidden="true"
-      class="h-1.5 w-1.5 shrink-0 rounded-full transition-[width,background-color] duration-[400ms] ease-gratto-reveal motion-reduce:transition-none"
-      :class="[
-        dotBaseClasses[props.styling],
-        props.animateDotOnMobile
-          ? dotAnimationClasses[props.styling]
-          : desktopDotAnimationClasses[props.styling],
-      ]"
-    />
+      class="hidden h-1.5 w-5 shrink-0 items-center justify-center md:flex"
+    >
+      <span
+        class="h-1.5 w-1.5 shrink-0 rounded-full transition-[width,background-color] duration-short ease-gratto-reveal motion-reduce:transition-none"
+        :class="[
+          dotBaseClasses[props.styling],
+          props.animateDotOnMobile
+            ? dotAnimationClasses[props.styling]
+            : desktopDotAnimationClasses[props.styling],
+        ]"
+      />
+    </span>
     <slot />
   </component>
 </template>
 
 <script setup lang="ts">
-export type ButtonStyling = 'primary' | 'dark' | 'light' | 'outline'
+export type ButtonStyling = 'primary' | 'contrast' | 'dark' | 'light' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon'
 
 interface Props {
@@ -63,13 +67,14 @@ const props = withDefaults(defineProps<Props>(), {
   animateDotOnMobile: true,
 })
 
-const baseClasses = 'group inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full border text-sm font-medium leading-none tracking-[-.01em] whitespace-nowrap no-underline transition-[background-color,border-color,color,transform] duration-[400ms] ease-gratto-reveal focus-visible:outline-2 focus-visible:outline-offset-3 motion-safe:active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none'
+const baseClasses = 'group inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full border text-sm font-medium leading-none tracking-[-.01em] whitespace-nowrap no-underline transition-[background-color,border-color,color,transform] duration-short ease-gratto-reveal focus-visible:outline-2 focus-visible:outline-offset-3 motion-safe:active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none'
 
 const stylingClasses: Record<ButtonStyling, string> = {
   primary: 'border-brand bg-brand text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark',
+  contrast: 'border-brand bg-brand text-white focus-visible:outline-on-dark [@media(hover:hover)]:hover:border-on-dark [@media(hover:hover)]:hover:bg-on-dark [@media(hover:hover)]:hover:text-dark',
   dark: 'border-dark bg-dark text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-brand [@media(hover:hover)]:hover:bg-brand',
   light: 'border-transparent bg-white text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
-  outline: 'border-ink bg-transparent text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
+  secondary: 'border-ink bg-transparent text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -81,22 +86,25 @@ const sizeClasses: Record<ButtonSize, string> = {
 
 const dotBaseClasses: Record<ButtonStyling, string> = {
   primary: 'bg-white',
+  contrast: 'bg-white',
   dark: 'bg-brand',
   light: 'bg-brand',
-  outline: 'bg-brand',
+  secondary: 'bg-brand',
 }
 
 const dotAnimationClasses: Record<ButtonStyling, string> = {
   primary: 'group-focus-visible:w-5 group-focus-visible:bg-brand [@media(hover:hover)]:group-hover:w-5 [@media(hover:hover)]:group-hover:bg-brand',
+  contrast: 'group-focus-visible:w-5 group-focus-visible:bg-brand [@media(hover:hover)]:group-hover:w-5 [@media(hover:hover)]:group-hover:bg-brand',
   dark: 'group-focus-visible:w-5 group-focus-visible:bg-white [@media(hover:hover)]:group-hover:w-5 [@media(hover:hover)]:group-hover:bg-white',
   light: 'group-focus-visible:w-5 [@media(hover:hover)]:group-hover:w-5',
-  outline: 'group-focus-visible:w-5 [@media(hover:hover)]:group-hover:w-5',
+  secondary: 'group-focus-visible:w-5 [@media(hover:hover)]:group-hover:w-5',
 }
 
 const desktopDotAnimationClasses: Record<ButtonStyling, string> = {
   primary: 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-brand lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-brand',
+  contrast: 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-brand lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-brand',
   dark: 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-white lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-white',
   light: 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
-  outline: 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
+  secondary: 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
 }
 </script>
