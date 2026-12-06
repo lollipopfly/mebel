@@ -18,7 +18,7 @@ class NotifyLead implements ShouldQueue
 
     public function handle(): void
     {
-        $lead = Lead::findOrFail($this->leadId);
+        $lead = Lead::with('project')->findOrFail($this->leadId);
         $address = config('services.leads.email');
         if (!$address) { $lead->update(['notification_status'=>'not_configured']); return; }
         try {

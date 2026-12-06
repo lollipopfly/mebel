@@ -35,12 +35,13 @@
                 @foreach ([
                   'Имя' => $lead->name ?: 'Не указано',
                   'Телефон' => $lead->contact,
-                  'E-mail' => $lead->email ?: 'Не указан',
                   'Способ связи' => $contactMethod,
                   'Тип' => $kind,
                   'Форма' => $intent,
                   'Страница' => $lead->source_path ?: 'Не указана',
-                  'Проект' => $lead->project_id ? '№'.$lead->project_id : 'Не указан',
+                  'Проект' => $projectTitle
+                    ? '«'.$projectTitle.'»'.($lead->project_id ? ' (№'.$lead->project_id.')' : '')
+                    : 'Не указан',
                   'Согласие' => $lead->consent ? 'Получено, версия '.$lead->consent_version : 'Не получено',
                   'Режим' => $lead->is_demo ? 'Демонстрационные данные' : 'Рабочие данные',
                 ] as $label => $value)
@@ -49,10 +50,10 @@
                     <td class="field-value" style="padding:10px 0;border-bottom:1px solid #e6dfd5;font-size:15px;line-height:22px;vertical-align:top;">
                       @if ($label === 'Телефон')
                         <a href="tel:{{ preg_replace('/[^+\d]/', '', $lead->contact) }}" style="color:#a84426;text-decoration:none;">{{ $value }}</a>
-                      @elseif ($label === 'E-mail' && $lead->email)
-                        <a href="mailto:{{ $lead->email }}" style="color:#a84426;text-decoration:none;">{{ $value }}</a>
                       @elseif ($label === 'Страница')
                         <a href="{{ $sourceUrl }}" style="color:#a84426;text-decoration:none;">{{ $value }}</a>
+                      @elseif ($label === 'Проект' && $projectUrl)
+                        <a href="{{ $projectUrl }}" style="color:#a84426;text-decoration:none;">{{ $value }}</a>
                       @else
                         {{ $value }}
                       @endif

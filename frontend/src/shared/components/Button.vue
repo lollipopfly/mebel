@@ -20,14 +20,18 @@
     <span
       v-if="props.showDot && props.size !== 'icon'"
       aria-hidden="true"
-      class="h-1.5 w-1.5 shrink-0 rounded-full transition-[width,background-color] duration-short ease-gratto-reveal motion-reduce:transition-none"
-      :class="[
-        dotBaseClasses[props.styling],
-        props.animateDotOnMobile
-          ? dotAnimationClasses[props.styling]
-          : desktopDotAnimationClasses[props.styling],
-      ]"
-    />
+      class="hidden h-1.5 w-5 shrink-0 items-center justify-center md:flex"
+    >
+      <span
+        class="h-1.5 w-1.5 shrink-0 rounded-full transition-[width,background-color] duration-short ease-gratto-reveal motion-reduce:transition-none"
+        :class="[
+          dotBaseClasses[props.styling],
+          props.animateDotOnMobile
+            ? dotAnimationClasses[props.styling]
+            : desktopDotAnimationClasses[props.styling],
+        ]"
+      />
+    </span>
     <slot />
   </component>
 </template>

@@ -2,7 +2,7 @@
 import type { Project } from '../api/content'
 import { formatRuDateWithSuffix } from '../lib/dates'
 import { srcsetFor } from '../lib/images'
-import Button from './Button.vue'
+import ProjectLeadPopupTrigger from './ProjectLeadPopupTrigger.vue'
 
 interface Props {
   project: Project
@@ -84,19 +84,13 @@ const priceDate = formatRuDateWithSuffix(priceDateIso)
       )}
 
       <div class="mt-4 flex items-center justify-between gap-4">
-        <Button
-          href={`${href}#raschet`}
-          styling="contrast"
-          size="md"
-          showDot={false}
-          ariaLabel={`Рассчитать похожий проект «${project.title}»`}
-          className="relative z-20"
-          data-analytics="project_calculate_click"
-          data-project-analytics-id={project.id}
-          data-cta-placement={ctaPlacement}
-        >
-          Рассчитать
-        </Button>
+        <ProjectLeadPopupTrigger
+          client:load
+          projectId={project.id}
+          projectTitle={project.title}
+          kind={project.kind === 'kitchen' ? 'kitchen' : 'wardrobe'}
+          ctaPlacement={ctaPlacement}
+        />
         <span class="inline-flex min-h-11 items-center gap-2 text-xs leading-[1.45] text-muted transition-colors duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-on-dark-muted">
           <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand transition-[width] duration-short ease-gratto-quick group-focus-within:w-[18px] motion-reduce:transition-none [@media(hover:hover)]:group-hover:w-[18px]" aria-hidden="true"></span>
           Смотреть

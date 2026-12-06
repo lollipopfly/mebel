@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Leads\Schemas;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Placeholder;
 use App\Models\Lead;
 use Illuminate\Support\HtmlString;
@@ -21,8 +22,6 @@ class LeadForm
                 TextInput::make('name')->label('Имя'),
                 TextInput::make('contact')->label('Контакт')
                     ->required(),
-                TextInput::make('email')->label('E-mail')
-                    ->email(),
                 TextInput::make('contact_method')->label('Способ связи')
                     ->required()
                     ->default('phone'),
@@ -31,8 +30,10 @@ class LeadForm
                 Textarea::make('message')->label('Сообщение')
                     ->columnSpanFull(),
                 TextInput::make('source_path')->label('Страница источника'),
-                TextInput::make('project_id')->label('Проект')
-                    ->numeric(),
+                Select::make('project_id')->label('Проект')
+                    ->relationship('project', 'title')
+                    ->searchable()
+                    ->preload(),
                 Placeholder::make('attachments')->label('Вложения')
                     ->label('Вложения')
                     ->content(function (?Lead $record): HtmlString {

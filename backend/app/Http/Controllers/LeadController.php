@@ -16,7 +16,7 @@ class LeadController extends Controller
     {
         abort_unless(config('services.frontend.key') && hash_equals((string) config('services.frontend.key'), (string) $request->header('X-Frontend-Key')), 403);
         $data = $request->validate([
-            'request_id'=>'required|uuid', 'name'=>'nullable|string|max:120', 'email'=>'nullable|email|max:255',
+            'request_id'=>'required|uuid', 'name'=>'nullable|string|max:120',
             'contact'=>[
                 'required',
                 'string',
@@ -36,10 +36,30 @@ class LeadController extends Controller
             'consent_version'=>'required|string|max:30',
             'files'=>'array|max:5', 'files.*'=>'file|max:10240|mimetypes:image/jpeg,image/png,image/webp,application/pdf',
         ], [
+            'name.string'=>'Имя указано в неверном формате.',
+            'name.max'=>'Имя слишком длинное.',
             'contact.required'=>'Введите номер телефона.',
             'contact.string'=>'Номер телефона указан в неверном формате.',
             'contact.max'=>'Номер телефона слишком длинный.',
             'contact.regex'=>'Введите номер в формате +7 (999) 123-45-67.',
+            'contact_method.required'=>'Укажите способ связи.',
+            'contact_method.in'=>'Выберите доступный способ связи.',
+            'kind.in'=>'Выберите доступный тип мебели.',
+            'form_intent.in'=>'Не удалось определить форму заявки. Обновите страницу и повторите отправку.',
+            'message.string'=>'Комментарий указан в неверном формате.',
+            'message.max'=>'Комментарий слишком длинный.',
+            'source_path.required'=>'Не удалось определить страницу отправки. Обновите страницу и повторите отправку.',
+            'source_path.max'=>'Адрес страницы отправки слишком длинный.',
+            'project_id.integer'=>'Проект указан неверно.',
+            'project_id.exists'=>'Проект не найден. Обновите страницу и повторите отправку.',
+            'consent.accepted'=>'Подтвердите согласие на обработку персональных данных.',
+            'consent_version.required'=>'Не удалось подтвердить актуальность согласия. Обновите страницу.',
+            'files.array'=>'Не удалось прочитать прикреплённые файлы. Попробуйте выбрать их снова.',
+            'files.max'=>'Можно прикрепить не более 5 файлов.',
+            'files.*.file'=>'Не удалось загрузить файл. Проверьте формат и размер.',
+            'files.*.uploaded'=>'Не удалось загрузить файл. Максимальный размер — 10 МБ.',
+            'files.*.max'=>'Каждый файл должен быть не больше 10 МБ.',
+            'files.*.mimetypes'=>'Можно прикрепить только JPG, PNG, WebP или PDF.',
         ]);
         if ($existing = Lead::query()->where('request_id',$data['request_id'])->first()) return response()->json(['id'=>$existing->id,'accepted'=>true]);
         $files = [];
@@ -49,7 +69,7 @@ class LeadController extends Controller
             && (bool) config('services.telegram.bot_token')
             && (bool) config('services.telegram.chat_id');
         $lead = Lead::create([
-            'request_id'=>$data['request_id'],'name'=>$data['name']??null,'email'=>$data['email']??null,
+            'request_id'=>$data['request_id'],'name'=>$data['name']??null,
             'contact'=>$data['contact'],'contact_method'=>$data['contact_method'],
             'kind'=>$data['kind']??null,'message'=>$data['message']??null,'source_path'=>$data['source_path'],'project_id'=>$data['project_id']??null,
             'form_intent'=>$data['form_intent']??'calculation',

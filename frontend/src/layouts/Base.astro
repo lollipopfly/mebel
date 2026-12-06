@@ -3,6 +3,8 @@ import type { Site } from '../shared/api/content'
 import bodyCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url'
 import bodyLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 import { ClientRouter } from 'astro:transitions'
+import LeadPopup from '../features/leads/components/LeadPopup.vue'
+import LeadPopupTrigger from '../features/leads/components/LeadPopupTrigger.vue'
 import BackToTop from '../shared/components/BackToTop.vue'
 import Footer from '../shared/components/Footer.astro'
 import Header from '../shared/components/Header.astro'
@@ -82,21 +84,36 @@ ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: t
 )}
   </head>
   <body>
-    <Header
-      brand={String(brand.name || 'Mebel')}
-      phone={String(brand.phone || '+7 937 400-83-19')}
-      honeypot={site.honeypot}
-    />
-    <main class="pt-[60px] lg:pt-16 xl:pt-[72px]">
-      <slot />
-    </main>
-    <Footer
-      brand={String(brand.name || 'Mebel')}
-      phone={String(brand.phone || '')}
-      hours={String(brand.hours || '')}
-      year={new Date().getFullYear()}
-    />
-    <BackToTop client:load />
+    <div id="site-shell">
+      <Header
+        brand={String(brand.name || 'Mebel')}
+        phone={String(brand.phone || '+7 937 400-83-19')}
+      >
+        <div slot="lead-action" class="contents">
+          <LeadPopupTrigger client:load />
+        </div>
+        <div slot="lead-popup" class="contents">
+          <LeadPopup
+            client:only="vue"
+            sourcePath={Astro.url.pathname}
+            honeypot={site.honeypot}
+            title="Рассчитаем стоимость вашей кухни или шкафа"
+            description="Плюс бесплатный 3D-проект к расчёту."
+            description-emphasis
+          />
+        </div>
+      </Header>
+      <main class="pt-[60px] lg:pt-16 xl:pt-[72px]">
+        <slot />
+      </main>
+      <Footer
+        brand={String(brand.name || 'Mebel')}
+        phone={String(brand.phone || '')}
+        hours={String(brand.hours || '')}
+        year={new Date().getFullYear()}
+      />
+      <BackToTop client:load />
+    </div>
   </body>
 </html>
 <script>

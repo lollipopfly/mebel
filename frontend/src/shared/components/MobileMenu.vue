@@ -40,6 +40,7 @@
 
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
+import { useLeadPopup } from '../lib/useLeadPopup'
 import Button from './Button.vue'
 import Icon from './Icon.vue'
 
@@ -47,10 +48,12 @@ defineProps<{ phone: string }>()
 const open = ref(false)
 const trigger = ref<HTMLButtonElement | null>(null)
 const phoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
+const { show: showLeadDialog } = useLeadPopup()
 
 function openLeadPopup() {
   open.value = false
-  window.dispatchEvent(new CustomEvent('mebel:open-lead-popup'))
+  trigger.value?.focus()
+  showLeadDialog()
 }
 
 async function closeMenu() {
