@@ -34,6 +34,7 @@
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 @foreach ([
                   'Имя' => $lead->name ?: 'Не указано',
+                  'Email' => $lead->email ?: 'Не указан',
                   'Телефон' => $lead->contact,
                   'Способ связи' => $contactMethod,
                   'Тип' => $kind,
@@ -50,6 +51,8 @@
                     <td class="field-value" style="padding:10px 0;border-bottom:1px solid #e6dfd5;font-size:15px;line-height:22px;vertical-align:top;">
                       @if ($label === 'Телефон')
                         <a href="tel:{{ preg_replace('/[^+\d]/', '', $lead->contact) }}" style="color:#a84426;text-decoration:none;">{{ $value }}</a>
+                      @elseif ($label === 'Email' && $lead->email)
+                        <a href="mailto:{{ $lead->email }}" style="color:#a84426;text-decoration:none;">{{ $value }}</a>
                       @elseif ($label === 'Страница')
                         <a href="{{ $sourceUrl }}" style="color:#a84426;text-decoration:none;">{{ $value }}</a>
                       @elseif ($label === 'Проект' && $projectUrl)

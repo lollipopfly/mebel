@@ -4,6 +4,7 @@
 @endif
 
 Имя: {{ $lead->name ?: 'Не указано' }}
+Email: {{ $lead->email ?: 'Не указан' }}
 Телефон: {{ $lead->contact }}
 Способ связи: {{ $contactMethod }}
 Тип: {{ $kind }}

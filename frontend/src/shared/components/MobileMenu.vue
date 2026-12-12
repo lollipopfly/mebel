@@ -31,7 +31,7 @@
         <Button type="button" styling="primary" size="md" class-name="mt-4 w-full" @click="openLeadPopup">
           Рассчитать стоимость
         </Button>
-        <span class="mt-4 text-sm text-muted"><a :href="phoneHref(phone)" class="font-semibold text-ink">{{ phone }}</a> · Саратов и
+        <span class="mt-4 text-sm text-muted"><a :href="phoneHref(phone)" data-cta-placement="mobile_menu" class="font-semibold text-ink">{{ phone }}</a> · Саратов и
           область</span>
       </nav>
     </Transition>

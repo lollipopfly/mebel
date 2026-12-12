@@ -10,6 +10,9 @@ if (!appWindow.__mebelAnalyticsBound) {
   let previousUrl = location.href
   let trackedUrl: string | null = null
 
+  const isMessengerHref = (href: string) => /^(?:https?:\/\/)?(?:wa\.me|(?:api\.|www\.)?whatsapp\.com|t\.me|telegram\.me|vk\.me)\//i.test(href)
+    || /^(?:whatsapp|viber|tg):/i.test(href)
+
   const onPageLoad = () => {
     const currentUrl = location.href
 
@@ -43,6 +46,22 @@ if (!appWindow.__mebelAnalyticsBound) {
   document.addEventListener('astro:page-load', onPageLoad)
   document.addEventListener('click', (event) => {
     const target = event.target as Element | null
+    const link = target?.closest<HTMLAnchorElement>('a[href]')
+
+    if (link) {
+      const href = link.getAttribute('href') || ''
+      const ctaPlacement = link.dataset.ctaPlacement || 'unknown'
+
+      if (href.toLowerCase().startsWith('tel:'))
+        track('phone_click', { cta_placement: ctaPlacement })
+
+      if (href.toLowerCase().startsWith('mailto:'))
+        track('email_click', { cta_placement: ctaPlacement })
+
+      if (link.dataset.analytics === 'messenger_click' || isMessengerHref(href))
+        track('messenger_click', { cta_placement: ctaPlacement })
+    }
+
     const cta = target?.closest<HTMLElement>('[data-analytics="project_calculate_click"]')
 
     if (cta) {

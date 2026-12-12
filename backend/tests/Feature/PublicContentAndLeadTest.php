@@ -12,6 +12,7 @@ use Illuminate\Http\Client\Request as ClientRequest;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use RuntimeException;
 use Spatie\Honeypot\Honeypot;
@@ -50,6 +51,103 @@ class PublicContentAndLeadTest extends TestCase
         $this->assertDatabaseHas('leads',['id'=>$lead->id,'notification_status'=>'failed']);
     }
 
+    public function test_contact_lead_stores_optional_email_and_message(): void
+    {
+        config()->set('services.frontend.key', 'test-key');
+        config()->set('services.leads.email', null);
+        config()->set('services.telegram.enabled', false);
+        config()->set('honeypot.amount_of_seconds', 0);
+        $payload = [
+            'request_id' => 'd49bc0a3-4388-442c-a953-cccf56f64c69',
+            'name' => 'Анна',
+            'email' => 'anna@example.test',
+            'contact' => '+7 (927) 123-45-67',
+            'contact_method' => 'phone',
+            'kind' => 'consultation',
+            'form_intent' => 'contact',
+            'message' => 'Нужна угловая кухня.',
+            'source_path' => '/kontakty/',
+            'consent' => true,
+            'consent_version' => '2026-12-08',
+        ];
+        $honeypot = app(Honeypot::class)->toArray();
+        $payload[$honeypot['nameFieldName']] = '';
+        $payload[$honeypot['validFromFieldName']] = $honeypot['encryptedValidFrom'];
+
+        $this->withHeader('X-Frontend-Key', 'test-key')
+            ->postJson('/api/v1/leads', $payload)
+            ->assertCreated()
+            ->assertJsonPath('accepted', true);
+
+        $this->assertDatabaseHas('leads', [
+            'email' => 'anna@example.test',
+            'form_intent' => 'contact',
+            'message' => 'Нужна угловая кухня.',
+            'source_path' => '/kontakty/',
+        ]);
+    }
+
+    public function test_contact_lead_rejects_invalid_email(): void
+    {
+        config()->set('services.frontend.key', 'test-key');
+        config()->set('services.leads.email', null);
+        config()->set('honeypot.amount_of_seconds', 0);
+        $payload = [
+            'request_id' => 'e49bc0a3-4388-442c-a953-cccf56f64c69',
+            'email' => 'not-an-email',
+            'contact' => '+7 (927) 123-45-67',
+            'contact_method' => 'phone',
+            'form_intent' => 'contact',
+            'source_path' => '/kontakty/',
+            'consent' => true,
+            'consent_version' => '2026-12-08',
+        ];
+        $honeypot = app(Honeypot::class)->toArray();
+        $payload[$honeypot['nameFieldName']] = '';
+        $payload[$honeypot['validFromFieldName']] = $honeypot['encryptedValidFrom'];
+
+        $this->withHeader('X-Frontend-Key', 'test-key')
+            ->postJson('/api/v1/leads', $payload)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['email']);
+    }
+
+    public function test_contact_lead_queues_email_and_telegram_notifications(): void
+    {
+        config()->set('services.frontend.key', 'test-key');
+        config()->set('services.leads.email', 'owner@example.test');
+        config()->set('services.telegram.enabled', true);
+        config()->set('services.telegram.bot_token', 'test-token');
+        config()->set('services.telegram.chat_id', '9870350');
+        config()->set('honeypot.amount_of_seconds', 0);
+        Queue::fake();
+        $payload = [
+            'request_id' => 'f49bc0a3-4388-442c-a953-cccf56f64c69',
+            'email' => 'client@example.test',
+            'contact' => '+7 (927) 123-45-67',
+            'contact_method' => 'phone',
+            'form_intent' => 'contact',
+            'source_path' => '/kontakty/',
+            'consent' => true,
+            'consent_version' => '2026-12-08',
+        ];
+        $honeypot = app(Honeypot::class)->toArray();
+        $payload[$honeypot['nameFieldName']] = '';
+        $payload[$honeypot['validFromFieldName']] = $honeypot['encryptedValidFrom'];
+
+        $this->withHeader('X-Frontend-Key', 'test-key')
+            ->postJson('/api/v1/leads', $payload)
+            ->assertCreated();
+
+        Queue::assertPushed(NotifyLead::class);
+        Queue::assertPushed(NotifyLeadByTelegram::class);
+        $this->assertDatabaseHas('leads', [
+            'email' => 'client@example.test',
+            'notification_status' => 'pending',
+            'telegram_status' => 'pending',
+        ]);
+    }
+
     public function test_email_notification_contains_all_lead_details(): void
     {
         $this->seed(DatabaseSeeder::class);
@@ -59,6 +157,7 @@ class PublicContentAndLeadTest extends TestCase
         $lead = Lead::create([
             'request_id' => (string) Str::uuid(),
             'name' => 'Иван',
+            'email' => 'ivan@example.test',
             'contact' => '+7 (927) 123-45-67',
             'contact_method' => 'phone',
             'kind' => 'kitchen',
@@ -80,6 +179,7 @@ class PublicContentAndLeadTest extends TestCase
         $html = $mail->render();
         $this->assertTrue($mail->hasTo('owner@example.test'));
         $this->assertStringContainsString('Иван', $html);
+        $this->assertStringContainsString('ivan@example.test', $html);
         $this->assertStringContainsString('+7 (927) 123-45-67', $html);
         $this->assertStringContainsString('угловая', $html);
         $this->assertStringContainsString('https://mebel.example/kuhni/uglovye/', $html);
@@ -130,10 +230,11 @@ class PublicContentAndLeadTest extends TestCase
         $lead = Lead::create([
             'request_id' => (string) Str::uuid(),
             'name' => 'Тест',
+            'email' => 'client@example.test',
             'contact' => '+7 (927) 123-45-67',
             'contact_method' => 'phone',
             'kind' => 'kitchen',
-            'form_intent' => 'home_3d',
+            'form_intent' => 'contact',
             'source_path' => '/',
             'message' => '<b>Нужна кухня</b>',
             'attachments' => [],
@@ -149,6 +250,8 @@ class PublicContentAndLeadTest extends TestCase
         Http::assertSent(fn (ClientRequest $request): bool => str_contains($request->url(), '/sendMessage')
             && $request['chat_id'] === '9870350'
             && str_contains($request['text'], 'Новая заявка')
+            && str_contains($request['text'], 'client@example.test')
+            && str_contains($request['text'], 'Контактная форма')
             && str_contains($request['text'], '<b>Нужна кухня</b>')
             && ! array_key_exists('parse_mode', $request->data()));
     }
@@ -212,7 +315,9 @@ class PublicContentAndLeadTest extends TestCase
     public function test_brand_setting_changes_without_stale_site_response(): void
     {
         $this->seed(DatabaseSeeder::class);
-        $this->getJson('/api/v1/site')->assertOk();
+        $this->getJson('/api/v1/site')
+            ->assertOk()
+            ->assertJsonPath('settings.brand.email', 'lollipop.fly@yandex.ru');
         $brand = Setting::where('key', 'brand')->firstOrFail();
         $value = $brand->value;
         $value['name'] = 'Новое имя';

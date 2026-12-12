@@ -25,6 +25,7 @@ const { phone, hours } = Astro.props;
     </p>
     <a
       href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+      data-cta-placement="lead_section"
       class="inline-flex items-center gap-4 text-xl font-medium lg:text-2xl"
     >
       <Icon name="phone" size={22} />

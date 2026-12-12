@@ -86,8 +86,8 @@ ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: t
   <body>
     <div id="site-shell">
       <Header
-        brand={String(brand.name || 'Mebel')}
-        phone={String(brand.phone || '+7 937 400-83-19')}
+        brand={String(brand.name || '')}
+        phone={String(brand.phone || '')}
       >
         <div slot="lead-action" class="contents">
           <LeadPopupTrigger client:load />
@@ -107,7 +107,7 @@ ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: t
         <slot />
       </main>
       <Footer
-        brand={String(brand.name || 'Mebel')}
+        brand={String(brand.name || '')}
         phone={String(brand.phone || '')}
         hours={String(brand.hours || '')}
         year={new Date().getFullYear()}

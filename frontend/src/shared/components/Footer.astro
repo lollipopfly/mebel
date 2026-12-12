@@ -9,5 +9,6 @@ const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
     <nav aria-label="Разделы" class="grid content-start gap-4 text-sm"><a class="hover:underline" href="/kuhni/">Кухни</a><a class="hover:underline" href="/shkafy/">Шкафы</a><a class="hover:underline" href="/raboty/">Наши работы</a><a class="hover:underline" href="/blog/">Полезные статьи</a></nav>
     <nav aria-label="Информация" class="grid content-start gap-4 text-sm"><a class="hover:underline" href="/o-nas/">О фабрике</a><a class="hover:underline" href="/zamer/">Замер</a><a class="hover:underline" href="/dostavka-i-sborka/">Доставка и сборка</a><a class="hover:underline" href="/kontakty/">Контакты</a></nav>
   </div>
-  <div class="mx-auto mt-16 flex max-w-[1280px] flex-wrap justify-between gap-6 border-t border-on-dark/25 pt-6 text-xs leading-5 text-on-dark-muted"><span>© {year} {brand}</span><span><a href={phoneHref} class="hover:text-on-dark">{phone}</a> · {hours}</span><span><a href="/privacy/" class="hover:text-on-dark">Политика конфиденциальности</a> · <a href="/consent/" class="hover:text-on-dark">Согласие</a></span></div>
+
+  <div class="mx-auto mt-16 flex max-w-[1280px] flex-wrap justify-between gap-6 border-t border-on-dark/25 pt-6 text-xs leading-5 text-on-dark-muted"><span>© {year} {brand}</span><span><a href={phoneHref} data-cta-placement="footer" class="hover:text-on-dark">{phone}</a> · {hours}</span><span><a href="/privacy/" class="hover:text-on-dark">Политика конфиденциальности</a> · <a href="/consent/" class="hover:text-on-dark">Согласие</a></span></div>
 </footer>

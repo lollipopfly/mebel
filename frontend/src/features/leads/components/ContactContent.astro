@@ -1,0 +1,99 @@
+---
+import type { HoneypotPayload, Page } from '../../../shared/api/content'
+import PageHero from '../../../shared/components/PageHero.astro'
+import { srcsetFor } from '../../../shared/lib/images'
+import ContactPageLeadForm from '../forms/ContactPageLeadForm.vue'
+import ContactMap from './ContactMap.vue'
+
+interface Props {
+  page: Page
+  path: string
+  brand: Record<string, unknown>
+  honeypot: HoneypotPayload
+}
+
+const { page, path, brand, honeypot } = Astro.props
+const phone = String(brand.phone || '').trim()
+const email = String(brand.email || '').trim()
+const hours = String(brand.hours || '').trim()
+const region = String(brand.region || '').trim()
+const phoneHref = phone ? `tel:${phone.replace(/[^+\d]/g, '')}` : undefined
+const emailHref = email ? `mailto:${email}` : undefined
+const heroImage = '/images/contact.jpg'
+const contactCards = [
+  { label: 'Телефон', value: phone || 'Телефон не указан', href: phoneHref, note: 'Связаться по заказу' },
+  { label: 'Email', value: email || 'Email не указан', href: emailHref, note: 'Письмо или документы' },
+  { label: 'График', value: hours || 'Уточняйте при звонке', href: undefined, note: 'Время связи' },
+  { label: 'География', value: region || 'Саратов и Саратовская область', href: undefined, note: 'Замер, доставка и сборка' },
+]
+---
+
+<section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24">
+  <div class="mx-auto grid max-w-[1280px] gap-4 lg:gap-6">
+    <PageHero title={page.h1}>
+      {page.intro && <p class="text-base leading-7 text-muted">{page.intro}</p>}
+    </PageHero>
+
+    <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,.84fr)_minmax(0,1.16fr)] lg:gap-6">
+      <div class="grid gap-4">
+        <div class="grid gap-3 sm:grid-cols-2 sm:gap-4">
+          {contactCards.map(({ label, value, href, note }) => {
+            const CardTag = href ? 'a' : 'article'
+
+            return (
+              <CardTag
+                href={href}
+                data-cta-placement={href ? (label === 'Телефон' ? 'contact_page_phone' : 'contact_page_email') : undefined}
+                class:list={[
+                  'flex min-h-0 flex-col rounded-card bg-surface p-4 no-underline lg:min-h-[180px] lg:p-6',
+                  href
+                  && 'group cursor-pointer transition-[background-color,color,transform] duration-[500ms] ease-gratto-reveal focus-visible:bg-brand focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent motion-reduce:transition-none [@media(hover:hover)]:motion-safe:hover:-translate-y-px [@media(hover:hover)]:hover:bg-brand [@media(hover:hover)]:hover:text-white',
+                ]}
+              >
+                <p class="flex items-center gap-2 font-mono text-xs uppercase tracking-[.06em] text-muted transition-colors duration-[500ms] ease-gratto-reveal group-focus-visible:text-white motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-white">
+                  <span class="size-1.5 rounded-full bg-brand transition-colors duration-[500ms] ease-gratto-reveal group-focus-visible:bg-white motion-reduce:transition-none [@media(hover:hover)]:group-hover:bg-white" aria-hidden="true"></span>
+                  {label}
+                </p>
+                <p class:list={['mt-auto pt-4 text-lg font-medium leading-[1.35] tracking-[-.025em] text-ink transition-colors duration-[500ms] ease-gratto-reveal group-focus-visible:text-white motion-reduce:transition-none lg:pt-10 [@media(hover:hover)]:group-hover:text-white', label === 'Email' && 'break-all']}>
+                  {value}
+                </p>
+                <p class="hidden lg:block mt-2 text-sm leading-5 text-muted transition-colors duration-[500ms] ease-gratto-reveal group-focus-visible:text-white motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-white">
+                  {note}
+                </p>
+              </CardTag>
+            )
+          })}
+        </div>
+
+        <figure class="relative hidden overflow-hidden rounded-panel bg-surface-soft lg:block">
+          <img
+            src={heroImage}
+            srcset={srcsetFor(heroImage, { originalWidth: 1280, widths: [480, 800, 1200] })}
+            sizes="(min-width: 1280px) 510px, (min-width: 1024px) 40vw, 100vw"
+            alt="Производство мебели по индивидуальным размерам"
+            width="1280"
+            height="759"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[1280/759] size-full object-cover"
+          />
+          <span class="pointer-events-none absolute inset-0 bg-dark/10" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <article aria-labelledby="contact-form-title" class="rounded-panel bg-surface p-4 sm:p-5 lg:p-6 xl:p-8">
+        <ContactPageLeadForm
+          client:load
+          sourcePath={path}
+          honeypot={honeypot}
+        />
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<ContactMap
+  client:idle
+  title="Карта Саратова и Саратовской области"
+/>
