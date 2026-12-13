@@ -1,19 +1,34 @@
 ---
+import { srcsetFor } from '../lib/images'
 import PageHeading from './PageHeading.astro'
 
 interface Props {
   title: string
   lead?: string | null
+  image?: string | null
+  imageAlt?: string
 }
-const { title, lead } = Astro.props
+const { title, lead, image = null, imageAlt = 'Мебель на заказ' } = Astro.props
 ---
 
 <div
   class:list={[
-    'rounded-panel bg-surface p-6 lg:p-8',
-    lead && 'grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-start lg:gap-10',
+    'rounded-panel flex flex-col gap-6 bg-surface p-6 lg:gap-10 lg:p-8',
+    lead && 'lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-start',
   ]}
 >
   <PageHeading title={title} />
   {lead && <p class="min-w-0 text-base leading-7 text-muted">{lead}</p>}
+  {image && (
+    <img
+      src={image}
+      srcset={srcsetFor(image)}
+      sizes="(min-width: 1344px) 1216px, (min-width: 1024px) calc(100vw - 112px), calc(100vw - 80px)"
+      alt={imageAlt}
+      width="1200"
+      height="800"
+      fetchpriority="high"
+      class="col-span-full aspect-[2/1] max-h-[300px] w-full rounded-card bg-surface-soft object-cover lg:aspect-[3/1]"
+    />
+  )}
 </div>

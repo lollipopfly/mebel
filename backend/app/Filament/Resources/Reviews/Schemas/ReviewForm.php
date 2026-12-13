@@ -8,6 +8,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
+use App\Support\ImageUpload;
 
 class ReviewForm
 {
@@ -18,7 +19,7 @@ class ReviewForm
                 TextInput::make('author')->label('Автор')
                     ->required(),
                 TextInput::make('city')->label('Город или населённый пункт'),
-                FileUpload::make('avatar')->label('Аватар')->disk('public')->directory('reviews')->image()->maxSize(5120),
+                FileUpload::make('avatar')->label('Аватар')->disk('public')->directory('reviews')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(5120),
                 TextInput::make('subject')->label('Предмет отзыва')
                     ->required(),
                 Select::make('rating')->label('Оценка')

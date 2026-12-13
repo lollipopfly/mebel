@@ -1,6 +1,7 @@
 ---
 import type { Page, Site } from '../../../shared/api/content'
 import PageHeading from '../../../shared/components/PageHeading.astro'
+import TextBlock from '../../../shared/components/TextBlock.astro'
 import { srcsetFor } from '../../../shared/lib/images'
 
 interface Props {
@@ -14,8 +15,6 @@ const isReviews = path === '/otzyvy/'
 const isLegal = path === '/privacy/' || path === '/consent/'
 const cover = isReviews || isLegal ? null : page.cover
 const body = String(page.blocks?.body || '').trim()
-const isRichBody = /<\/?[a-z][\s\S]*>/i.test(body)
-const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph.trim()).filter(Boolean)
 ---
 
 <section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24">
@@ -36,17 +35,8 @@ const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph
       )}
     </div>
     {body && (
-      <div class:list={['mt-6 space-y-4 text-base leading-7 text-muted lg:mt-8', isLegal ? 'border-t border-line pt-6' : 'max-w-[68ch] rounded-card bg-surface p-6']}>
-        {isRichBody
-? (
-          <div
-            class="[&_a]:font-medium [&_a]:text-accent [&_a]:underline [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:leading-tight [&_h2]:tracking-[-.025em] [&_h2]:text-ink [&_h2:first-child]:mt-0 [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-ink [&_li+_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p+p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6"
-            set:html={body}
-          />
-        )
-: (
-          paragraphs.map(paragraph => <p>{paragraph}</p>)
-        )}
+      <div class:list={['mt-6 lg:mt-8', isLegal ? 'border-t border-line pt-6' : 'max-w-[68ch] rounded-card bg-surface p-6']}>
+        <TextBlock body={body} />
       </div>
     )}
     {isReviews && (

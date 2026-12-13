@@ -1,6 +1,6 @@
 ---
 import type { Project, Site } from '../../shared/api/content'
-import ContactSection from '../../features/leads/components/ContactSection.astro'
+import ThreeDProjectSection from '../../features/leads/components/ThreeDProjectSection.astro'
 import Base from '../../layouts/Base.astro'
 import { api, ApiError } from '../../shared/api/content'
 import Breadcrumbs from '../../shared/components/Breadcrumbs.astro'
@@ -80,7 +80,7 @@ const schema = crumbs.length
   >
     <Breadcrumbs items={crumbs} />
     <DetailPage item={project} type="project" />
-    <ContactSection
+    <ThreeDProjectSection
       path={path}
       honeypot={site.honeypot}
       kind={project.kind}

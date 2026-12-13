@@ -12,6 +12,7 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
+use App\Support\ImageUpload;
 
 class ProjectForm
 {
@@ -40,7 +41,7 @@ class ProjectForm
                 KeyValue::make('specs')->label('Характеристики')
                     ->columnSpanFull(),
                 Repeater::make('images')->label('Фотографии')->schema([
-                    FileUpload::make('src')->label('Фото')->disk('public')->directory('projects')->image()->maxSize(10240)->required(),
+                    FileUpload::make('src')->label('Фото')->disk('public')->directory('projects')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240)->required(),
                     TextInput::make('alt')->label('Описание фото')->required(),
                     TextInput::make('caption')->label('Подпись'),
                 ])->columnSpanFull(),

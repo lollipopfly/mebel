@@ -13,7 +13,7 @@
     :class="[
       baseClasses,
       stylingClasses[props.styling],
-      sizeClasses[props.size],
+      sizeClass,
       props.className,
     ]"
   >
@@ -37,6 +37,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+
 export type ButtonStyling = 'primary' | 'contrast' | 'dark' | 'light' | 'secondary'
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon'
 
@@ -52,6 +54,7 @@ interface Props {
   title?: string
   showDot?: boolean
   animateDotOnMobile?: boolean
+  multiline?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -65,9 +68,10 @@ const props = withDefaults(defineProps<Props>(), {
   title: undefined,
   showDot: true,
   animateDotOnMobile: true,
+  multiline: false,
 })
 
-const baseClasses = 'group inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full border text-sm font-medium leading-none tracking-[-.01em] whitespace-nowrap no-underline transition-[background-color,border-color,color,transform] duration-short ease-gratto-reveal focus-visible:outline-2 focus-visible:outline-offset-3 motion-safe:active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none'
+const baseClasses = 'group inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full border text-sm font-medium leading-none tracking-[-.01em] no-underline transition-[background-color,border-color,color,transform] duration-short ease-gratto-reveal focus-visible:outline-2 focus-visible:outline-offset-3 motion-safe:active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none'
 
 const stylingClasses: Record<ButtonStyling, string> = {
   primary: 'border-brand bg-brand text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark',
@@ -78,11 +82,15 @@ const stylingClasses: Record<ButtonStyling, string> = {
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-10 gap-2 pl-4 pr-6 text-sm',
-  md: 'h-11 gap-2 pl-6 pr-6 text-sm lg:h-12',
-  lg: 'h-12 gap-2 pl-6 pr-6 text-sm lg:h-14 lg:gap-4 lg:text-base',
+  sm: 'h-10 gap-2 pl-4 pr-6 text-sm whitespace-nowrap',
+  md: 'h-11 gap-2 pl-6 pr-6 text-sm whitespace-nowrap lg:h-12',
+  lg: 'h-12 gap-2 pl-6 pr-6 text-sm whitespace-nowrap lg:h-14 lg:gap-4 lg:text-base',
   icon: 'size-12 gap-0 p-0',
 }
+
+const sizeClass = computed(() => props.multiline
+  ? 'min-h-11 gap-2 py-3 pl-6 pr-6 text-sm leading-tight whitespace-normal text-center'
+  : sizeClasses[props.size])
 
 const dotBaseClasses: Record<ButtonStyling, string> = {
   primary: 'bg-white',

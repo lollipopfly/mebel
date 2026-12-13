@@ -3,7 +3,7 @@ import type { Article, FurnitureModel, Page, Project, ProjectPage, Site } from '
 import BlogPage from '../features/blog/components/BlogPage.astro'
 import CategoryContent from '../features/catalog/components/CategoryContent.astro'
 import InfoPage from '../features/info/components/InfoPage.astro'
-import ContactSection from '../features/leads/components/ContactSection.astro'
+import ThreeDProjectSection from '../features/leads/components/ThreeDProjectSection.astro'
 import ModelGrid from '../features/models/components/ModelGrid.astro'
 import ProjectGrid from '../features/projects/components/ProjectGrid.astro'
 import WorksPage from '../features/projects/components/WorksPage.astro'
@@ -183,7 +183,7 @@ if (page) {
           />
           <ModelGrid slot="models" models={models} />
         </CategoryContent>
-        <ContactSection
+        <ThreeDProjectSection
           path={path}
           honeypot={site.honeypot}
           kind={path.startsWith('/kuhni')
@@ -197,7 +197,7 @@ if (page) {
     {pageKind === 'works' && (
       <>
         <WorksPage projects={projects} pager={pager} path={path} />
-        <ContactSection
+        <ThreeDProjectSection
           path={path}
           honeypot={site.honeypot}
           phone={String(brand.phone || '')}
@@ -210,7 +210,7 @@ if (page) {
       <>
         <InfoPage page={page} path={path} brand={brand} reviews={site.reviews} />
         {!['/privacy/', '/consent/', '/otzyvy/'].includes(path) && (
-          <ContactSection
+          <ThreeDProjectSection
             path={path}
             honeypot={site.honeypot}
             phone={String(brand.phone || '')}

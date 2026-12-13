@@ -1,0 +1,26 @@
+---
+interface Props {
+  body: string
+  class?: string
+}
+const { body, class: className } = Astro.props
+const trimmed = body.trim()
+const isRichBody = /<\/?[a-z][\s\S]*>/i.test(trimmed)
+const paragraphs = isRichBody ? [] : trimmed.split('\n').map(paragraph => paragraph.trim()).filter(Boolean)
+const richClasses = 'wrap-break-word [&_a]:font-medium [&_a]:text-accent [&_a]:underline [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:leading-tight [&_h2]:tracking-[-.025em] [&_h3]:mb-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-medium [&_li+_li]:mt-2 [&_ol]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&>:last-child]:mb-0'
+---
+
+{trimmed && (
+  isRichBody
+    ? (
+      <div
+        class:list={['text-base leading-7 text-muted', richClasses, className]}
+        set:html={trimmed}
+      />
+    )
+    : (
+      <div class:list={['wrap-break-word text-base leading-7 text-muted [&_p]:mb-4 [&>:last-child]:mb-0', className]}>
+        {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      </div>
+    )
+)}

@@ -9,8 +9,10 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Repeater;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use App\Support\ImageUpload;
 
 class PageForm
 {
@@ -42,13 +44,25 @@ class PageForm
                     ->columnSpanFull(),
                 FileUpload::make('cover')->label('Обложка страницы и превью ссылки')
                     ->helperText('На главной влияет только на превью ссылки; на внутренних страницах может показываться и в содержимом.')
-                    ->disk('public')->directory('pages')->image()->maxSize(10240),
+                    ->disk('public')->directory('pages')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240),
                 TextInput::make('h1')->label('H1 — заголовок на странице')
                     ->required(),
                 Textarea::make('intro')->label('Вступление')
                     ->visible(fn (Get $get): bool => $get('template') !== 'home')
                     ->columnSpanFull(),
                 RichEditor::make('body')->label('Текст страницы')
+                    ->visible(fn (Get $get): bool => $get('template') === 'info')
+                    ->columnSpanFull(),
+                Repeater::make('faq')
+                    ->label('Вопросы и ответы')
+                    ->helperText('Показываются на странице между текстом и формой заявки.')
+                    ->schema([
+                        TextInput::make('question')->label('Вопрос')->required(),
+                        Textarea::make('answer')->label('Ответ')->required()->rows(3),
+                    ])
+                    ->defaultItems(0)
+                    ->collapsible()
+                    ->itemLabel(fn (array $state): ?string => $state['question'] ?? null)
                     ->visible(fn (Get $get): bool => $get('template') === 'info')
                     ->columnSpanFull(),
                 KeyValue::make('blocks')->label('Содержимое блоков')

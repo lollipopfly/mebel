@@ -1,6 +1,6 @@
 ---
 import HomeContent from '../features/home/components/HomeContent.astro'
-import ContactSection from '../features/leads/components/ContactSection.astro'
+import ThreeDProjectSection from '../features/leads/components/ThreeDProjectSection.astro'
 import Base from '../layouts/Base.astro'
 import { api } from '../shared/api/content'
 import ErrorPage from '../shared/components/ErrorPage.astro'
@@ -39,21 +39,12 @@ const org = {
     schema={[org]}
   >
     <HomeContent site={site} page={page} projects={projects} />
-    <ContactSection
+    <ThreeDProjectSection
       path="/"
       honeypot={site.honeypot}
       phone={String(brand.phone || '')}
       hours={String(brand.hours || '')}
-      intent="home_3d"
-      description="Оставьте телефон. Перезвоним, уточним размеры, планировку и пожелания. После получения нужных данных подготовим предварительный 3D-проект."
-      submitLabel="Получить 3D-проект"
-      successTitle="Заявка на 3D-проект принята"
-      successMessage="Перезвоним, уточним планировку и пожелания. После получения нужных данных подготовим предварительный 3D-проект."
-    >
-      <Fragment slot="heading">
-        Получите <span class="text-brand">бесплатный</span> 3D-проект
-      </Fragment>
-    </ContactSection>
+    />
   </Base>
 )
 : (

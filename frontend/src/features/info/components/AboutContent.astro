@@ -1,0 +1,16 @@
+---
+import type { Page } from '../../../shared/api/content'
+import TextBlock from '../../../shared/components/TextBlock.astro'
+
+interface Props {
+  page: Page
+}
+const { page } = Astro.props
+const body = String(page.blocks?.body || '').trim()
+---
+
+{body && (
+  <div class="rounded-card bg-surface p-6">
+    <TextBlock body={body} />
+  </div>
+)}
