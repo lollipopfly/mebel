@@ -16,7 +16,7 @@
           <Icon name="check" :size="24" />
         </div>
 
-        <h2 id="contact-form-title" class="text-balance font-display text-[32px] font-normal leading-[1.15] tracking-[-.03em] text-ink lg:text-4xl">
+        <h2 id="contact-form-title" :class="titleClasses">
           Заявка принята в работу
         </h2>
       </div>
@@ -93,14 +93,13 @@
     </section>
 
     <div v-else>
-      <h2 id="contact-form-title" class="font-display text-[32px] font-normal leading-[1.15] tracking-[-.03em] text-ink lg:text-4xl">
+      <h2 id="contact-form-title" :class="titleClasses">
         Написать нам
       </h2>
 
       <form
         ref="formElement"
         class="mt-6 grid gap-4 md:gap-5 lg:mt-8"
-        enctype="multipart/form-data"
         method="post"
         @submit.prevent="submit"
         @focusin="onFocus"
@@ -231,6 +230,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const titleClasses = 'text-balance font-display text-3xl font-normal leading-[1.15] tracking-[-.03em] text-ink lg:text-4xl'
 const formElement = ref<HTMLFormElement | null>(null)
 const successPanel = ref<HTMLElement | null>(null)
 const message = ref('')

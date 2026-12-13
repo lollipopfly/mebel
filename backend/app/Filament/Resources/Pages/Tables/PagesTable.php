@@ -22,6 +22,12 @@ class PagesTable
                 TextColumn::make('parent_path')
                     ->searchable(),
                 TextColumn::make('template')
+                    ->label('Тип страницы')
+                    ->formatStateUsing(fn (?string $state): string => [
+                        'home' => 'Главная',
+                        'category' => 'Страница каталога',
+                        'info' => 'Текстовая страница',
+                    ][$state] ?? (string) $state)
                     ->searchable(),
                 TextColumn::make('title')
                     ->label('SEO Title')

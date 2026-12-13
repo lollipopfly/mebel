@@ -1,6 +1,6 @@
 <template>
   <label :for="props.id" class="grid gap-2">
-    <span v-if="props.label" class="flex items-center gap-1 text-sm font-normal leading-[1.4] text-[#1d1d1b]">
+    <span v-if="props.label" class="flex items-center gap-1 text-sm font-normal leading-[1.4] text-control">
       {{ props.label }}
       <span v-if="props.required" class="text-brand" aria-hidden="true">*</span>
     </span>

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Pages\Schemas;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
@@ -21,7 +22,15 @@ class PageForm
                     ->required(),
                 TextInput::make('slug')->label('Адрес (slug)'),
                 TextInput::make('parent_path')->label('Родительский раздел'),
-                TextInput::make('template')->label('Шаблон')
+                Select::make('template')->label('Тип страницы')
+                    ->helperText('Текстовая страница: обычный текст со ссылками, без каталога. Страница каталога: карточки проектов, моделей и разделы под ней.')
+                    ->options([
+                        'home' => 'Главная',
+                        'category' => 'Страница каталога',
+                        'info' => 'Текстовая страница',
+                    ])
+                    ->native(false)
+                    ->live()
                     ->required()
                     ->default('category'),
                 TextInput::make('title')->label('SEO Title')

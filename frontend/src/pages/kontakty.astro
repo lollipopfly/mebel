@@ -1,9 +1,9 @@
 ---
 import type { Page, Site } from '../shared/api/content'
 import ContactContent from '../features/leads/components/ContactContent.astro'
-import Base from '../layouts/Base.astro'
+import ContactMap from '../features/leads/components/ContactMap.vue'
+import PageLayout from '../layouts/Page.astro'
 import { api, ApiError } from '../shared/api/content'
-import Breadcrumbs from '../shared/components/Breadcrumbs.astro'
 import ErrorPage from '../shared/components/ErrorPage.astro'
 
 const path = '/kontakty/'
@@ -50,24 +50,28 @@ const serviceArea = [
   { '@type': 'City', 'name': 'Саратов' },
   { '@type': 'AdministrativeArea', 'name': 'Саратовская область' },
 ]
-const contactHours = {
-  '@type': 'OpeningHoursSpecification',
-  'dayOfWeek': [
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-    'Saturday',
-    'Sunday',
-  ],
-  'opens': '09:00',
-  'closes': '21:00',
-}
 const crumbs = [
   { name: 'Главная', path: '/' },
   { name: 'Контакты', path },
 ]
+const hoursRange = hours.match(/(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})/)
+const isDaily = /ежедневно|без выходных|каждый день/i.test(hours)
+const contactHours = hoursRange && isDaily
+  ? {
+      '@type': 'OpeningHoursSpecification',
+      'dayOfWeek': [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      'opens': `${hoursRange[1].padStart(2, '0')}:${hoursRange[2]}`,
+      'closes': `${hoursRange[3].padStart(2, '0')}:${hoursRange[4]}`,
+    }
+  : null
 const schema = page
   ? [
       {
@@ -95,7 +99,7 @@ const schema = page
                 ...(phone ? { telephone: phone } : {}),
                 ...(email ? { email } : {}),
                 ...(region ? { areaServed: serviceArea } : {}),
-                ...(hours ? { hoursAvailable: contactHours } : {}),
+                ...(contactHours ? { hoursAvailable: contactHours } : {}),
               },
             }
           : {}),
@@ -113,7 +117,7 @@ const schema = page
 
 {status === 200 && site && page
 ? (
-  <Base
+  <PageLayout
     title={page.title}
     description={page.description}
     path={path}
@@ -121,15 +125,21 @@ const schema = page
     image={page.cover || '/images/kitchen-hero.jpg'}
     indexable={page.indexable}
     schema={schema}
+    crumbs={crumbs}
+    heading={page.h1}
+    intro={page.intro}
   >
-    <Breadcrumbs items={crumbs} />
     <ContactContent
-      page={page}
       path={path}
       brand={brand}
       honeypot={site.honeypot}
     />
-  </Base>
+    <ContactMap
+      slot="after"
+      client:idle
+      title="Карта Саратова и Саратовской области"
+    />
+  </PageLayout>
 )
 : (
   <ErrorPage status={status === 404 ? 404 : 503} />

@@ -3,13 +3,17 @@ import PageHeading from './PageHeading.astro'
 
 interface Props {
   title: string
+  lead?: string | null
 }
-const { title } = Astro.props
+const { title, lead } = Astro.props
 ---
 
-<div class="grid gap-6 rounded-panel bg-surface p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-start lg:gap-10 lg:p-8">
+<div
+  class:list={[
+    'rounded-panel bg-surface p-6 lg:p-8',
+    lead && 'grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-start lg:gap-10',
+  ]}
+>
   <PageHeading title={title} />
-  <div class="min-w-0">
-    <slot />
-  </div>
+  {lead && <p class="min-w-0 text-base leading-7 text-muted">{lead}</p>}
 </div>
