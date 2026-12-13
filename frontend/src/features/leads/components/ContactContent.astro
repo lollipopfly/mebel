@@ -1,0 +1,83 @@
+---
+import type { HoneypotPayload } from '../../../shared/api/content'
+import { srcsetFor } from '../../../shared/lib/images'
+import ContactPageLeadForm from '../forms/ContactPageLeadForm.vue'
+
+interface Props {
+  path: string
+  brand: Record<string, unknown>
+  honeypot: HoneypotPayload
+}
+
+const { path, brand, honeypot } = Astro.props
+const phone = String(brand.phone || '').trim()
+const email = String(brand.email || '').trim()
+const hours = String(brand.hours || '').trim()
+const region = String(brand.region || '').trim()
+const phoneHref = phone ? `tel:${phone.replace(/[^+\d]/g, '')}` : undefined
+const emailHref = email ? `mailto:${email}` : undefined
+const heroImage = '/images/contact.jpg'
+const contactCards = [
+  { label: 'Телефон', value: phone || 'Телефон не указан', href: phoneHref, note: 'Связаться по заказу' },
+  { label: 'Email', value: email || 'Email не указан', href: emailHref, note: 'Письмо или документы' },
+  { label: 'График', value: hours || 'Уточняйте при звонке', href: undefined, note: 'Время связи' },
+  { label: 'География', value: region || 'Саратов и Саратовская область', href: undefined, note: 'Замер, доставка и сборка' },
+]
+const cardInteractive = 'group cursor-pointer transition-[background-color,color,transform] duration-[500ms] ease-gratto-reveal focus-visible:bg-brand focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent motion-reduce:transition-none [@media(hover:hover)]:motion-safe:hover:-translate-y-px [@media(hover:hover)]:hover:bg-brand [@media(hover:hover)]:hover:text-white'
+const cardFade = 'transition-colors duration-[500ms] ease-gratto-reveal group-focus-visible:text-white motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-white'
+---
+
+<div class="grid items-start gap-4 lg:grid-cols-[minmax(0,.84fr)_minmax(0,1.16fr)] lg:gap-6">
+  <div class="grid gap-4">
+    <div class="grid gap-3 sm:grid-cols-2 sm:gap-4">
+      {contactCards.map(({ label, value, href, note }) => {
+        const CardTag = href ? 'a' : 'article'
+
+        return (
+          <CardTag
+            href={href}
+            data-cta-placement={href ? (label === 'Телефон' ? 'contact_page_phone' : 'contact_page_email') : undefined}
+            class:list={[
+              'flex min-h-0 flex-col rounded-card bg-surface p-4 no-underline lg:min-h-[180px] lg:p-6',
+              href && cardInteractive,
+            ]}
+          >
+            <p class:list={['flex items-center gap-2 font-mono text-xs uppercase tracking-[.06em] text-muted', cardFade]}>
+              <span class="size-1.5 rounded-full bg-brand transition-colors duration-[500ms] ease-gratto-reveal group-focus-visible:bg-white motion-reduce:transition-none [@media(hover:hover)]:group-hover:bg-white" aria-hidden="true"></span>
+              {label}
+            </p>
+            <p class:list={['mt-auto pt-4 text-lg font-medium leading-[1.35] tracking-[-.025em] text-ink lg:pt-10', label === 'Email' && 'break-all', cardFade]}>
+              {value}
+            </p>
+            <p class:list={['mt-2 hidden text-sm leading-5 text-muted lg:block', cardFade]}>
+              {note}
+            </p>
+          </CardTag>
+        )
+      })}
+    </div>
+
+    <figure class="relative hidden overflow-hidden rounded-panel bg-surface-soft lg:block">
+      <img
+        src={heroImage}
+        srcset={srcsetFor(heroImage, { originalWidth: 1280, widths: [480, 800, 1200] })}
+        sizes="(min-width: 1280px) 510px, (min-width: 1024px) 40vw, 100vw"
+        alt="Производство мебели по индивидуальным размерам"
+        width="1280"
+        height="759"
+        loading="lazy"
+        decoding="async"
+        class="aspect-[1280/759] size-full object-cover"
+      />
+      <span class="pointer-events-none absolute inset-0 bg-dark/10" aria-hidden="true"></span>
+    </figure>
+  </div>
+
+  <article aria-labelledby="contact-form-title" class="rounded-panel bg-surface p-4 sm:p-5 lg:p-6 xl:p-8">
+    <ContactPageLeadForm
+      client:load
+      sourcePath={path}
+      honeypot={honeypot}
+    />
+  </article>
+</div>

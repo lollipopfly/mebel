@@ -5,6 +5,7 @@ interface Options {
   sourcePath: () => string
   intent: () => string
   contactInputId: string
+  emailInputId?: string
   placement: 'inline' | 'popup'
   formElement: () => HTMLFormElement | null
   filesInputId?: string
@@ -16,12 +17,14 @@ interface Options {
 export function useLeadForm(options: Options) {
   const name = ref('')
   const contact = ref('')
+  const email = ref('')
   const consent = ref(false)
   const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
   const error = ref('')
   const requestId = ref<string | null>(null)
   const started = ref(false)
   const contactError = ref('')
+  const emailError = ref('')
   const filesError = ref('')
   let observer: IntersectionObserver | undefined
   let lastSubmitAttemptAt = 0
@@ -93,12 +96,26 @@ export function useLeadForm(options: Options) {
     contactError.value = ''
   }
 
+  function clearEmailError() {
+    emailError.value = ''
+  }
+
   function clearFilesError() {
     filesError.value = ''
   }
 
   function clearError() {
     error.value = ''
+  }
+
+  function reset() {
+    status.value = 'idle'
+    error.value = ''
+    requestId.value = null
+    contactError.value = ''
+    emailError.value = ''
+    filesError.value = ''
+    consent.value = false
   }
 
   function validateContact(): boolean {
@@ -129,6 +146,7 @@ export function useLeadForm(options: Options) {
 
   async function submitForm(form: HTMLFormElement) {
     error.value = ''
+    emailError.value = ''
     filesError.value = ''
 
     if (!validateContact()) {
@@ -164,7 +182,7 @@ export function useLeadForm(options: Options) {
     body.set('form_intent', options.intent())
     body.set('source_path', options.sourcePath())
     body.set('consent', '1')
-    body.set('consent_version', '2026-12-06')
+    body.set('consent_version', '2026-12-08')
 
     const projectId = options.projectId?.()
 
@@ -180,6 +198,7 @@ export function useLeadForm(options: Options) {
       }
       const fieldMessages = Object.values(result.errors || {}).flat()
       const contactMessage = result.errors?.contact?.[0]
+      const emailMessage = result.errors?.email?.[0]
       const filesMessage = Object.entries(result.errors || {})
         .find(([field]) => field === 'files' || field.startsWith('files.'))?.[1]?.[0]
 
@@ -188,6 +207,15 @@ export function useLeadForm(options: Options) {
           contactError.value = contactMessage
           status.value = 'error'
           document.getElementById(options.contactInputId)?.focus()
+          track('lead_submit_error', analyticsData({ error_stage: 'server' }))
+
+          return
+        }
+
+        if (emailMessage && options.emailInputId) {
+          emailError.value = emailMessage
+          status.value = 'error'
+          document.getElementById(options.emailInputId)?.focus()
           track('lead_submit_error', analyticsData({ error_stage: 'server' }))
 
           return
@@ -223,14 +251,18 @@ export function useLeadForm(options: Options) {
   return {
     name,
     contact,
+    email,
     consent,
     status,
     error,
     contactError,
+    emailError,
     filesError,
     clearContactError,
+    clearEmailError,
     clearFilesError,
     clearError,
+    reset,
     validateContact,
     onFocus,
     trackSubmitAttempt,

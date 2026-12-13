@@ -38,15 +38,6 @@ let pager: ProjectPage | null = null
 let pageKind = 'page'
 let status = 200
 const pageNumber = Number(Astro.url.searchParams.get('page') || 1)
-const infoPaths = new Set([
-  '/o-nas/',
-  '/zamer/',
-  '/dostavka-i-sborka/',
-  '/kontakty/',
-  '/otzyvy/',
-  '/privacy/',
-  '/consent/',
-])
 
 try {
   if (!Number.isInteger(pageNumber) || pageNumber < 1)
@@ -61,23 +52,24 @@ try {
     pageKind = 'blog'
     articles = await api.articles()
   }
- else if (infoPaths.has(path)) {
-    pageKind = 'info'
-    page = await api.page(path)
-  }
  else {
-    pageKind = 'category'
     page = await api.page(path)
-    const result = await Promise.all([
-      api.pages(),
-      api.projectsPage(pageNumber, path),
-      api.models(path),
-    ])
+    pageKind = page.template === 'info'
+? 'info'
+: 'category'
 
-    pages = result[0]
-    pager = result[1]
-    projects = pager.data
-    models = result[2]
+    if (pageKind === 'category') {
+      const result = await Promise.all([
+        api.pages(),
+        api.projectsPage(pageNumber, path),
+        api.models(path),
+      ])
+
+      pages = result[0]
+      pager = result[1]
+      projects = pager.data
+      models = result[2]
+    }
   }
 }
  catch (e) {
@@ -111,12 +103,12 @@ const cover = page?.cover || '/images/kitchen-hero.jpg'
 const indexable = page
 ? page.indexable
 : ['works', 'blog'].includes(pageKind)
+const pagePath = page?.path
+const isDirection = Boolean(pagePath && pages.some(p => p.parent_path === pagePath))
 const siblings = pages.filter(
   p =>
-    p.parent_path === (page?.template === 'direction'
-? page.path
-: page?.parent_path)
-&& p.path !== page?.path,
+    p.parent_path === (isDirection ? pagePath : page?.parent_path)
+    && p.path !== pagePath,
 )
 const crumbs = [
 { name: 'Главная', path: '/' },
@@ -187,9 +179,7 @@ if (page) {
           <ProjectGrid
             slot="projects"
             projects={projects}
-            title={page.template === 'direction'
-? 'Примеры и комплектации'
-: 'Подходящие проекты'}
+            title={isDirection ? 'Примеры и комплектации' : 'Подходящие проекты'}
           />
           <ModelGrid slot="models" models={models} />
         </CategoryContent>

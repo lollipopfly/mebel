@@ -1,6 +1,5 @@
 ---
 import type { Page, Site } from '../../../shared/api/content'
-import Button from '../../../shared/components/Button.vue'
 import PageHeading from '../../../shared/components/PageHeading.astro'
 import { srcsetFor } from '../../../shared/lib/images'
 
@@ -11,12 +10,9 @@ interface Props {
   reviews: Site['reviews']
 }
 const { page, path, brand, reviews } = Astro.props
-const phone = String(brand.phone || '')
-const hours = String(brand.hours || '')
-const isContact = path === '/kontakty/'
 const isReviews = path === '/otzyvy/'
 const isLegal = path === '/privacy/' || path === '/consent/'
-const cover = isContact || isReviews || isLegal ? null : page.cover
+const cover = isReviews || isLegal ? null : page.cover
 const body = String(page.blocks?.body || '').trim()
 const isRichBody = /<\/?[a-z][\s\S]*>/i.test(body)
 const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph.trim()).filter(Boolean)
@@ -24,7 +20,7 @@ const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph
 
 <section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24">
   <div class:list={['mx-auto', isLegal ? 'max-w-[780px]' : 'max-w-[1280px]']}>
-    <div class:list={['grid items-center gap-6', (cover || (isContact && (phone || hours))) && 'rounded-panel bg-surface p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] xl:gap-8 xl:p-8']}>
+    <div class:list={['grid items-center gap-6', cover && 'rounded-panel bg-surface p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] xl:gap-8 xl:p-8']}>
       <PageHeading title={page.h1} lead={page.intro} />
       {cover && (
         <img
@@ -37,13 +33,6 @@ const paragraphs = isRichBody ? [] : body.split('\n').map(paragraph => paragraph
           fetchpriority="high"
           class="aspect-[4/3] w-full rounded-card bg-surface-soft object-cover"
         />
-      )}
-      {isContact && (phone || hours) && (
-        <div class="rounded-card bg-surface-soft p-6">
-          {phone && <a href={`tel:${phone.replace(/[^+\d]/g, '')}`} class="inline-flex min-h-11 items-center text-2xl font-medium leading-tight tracking-[-.025em] hover:text-accent lg:text-3xl">{phone}</a>}
-          {hours && <p class="mt-2 text-sm text-muted">{hours}</p>}
-          <Button href="#raschet" styling="light" size="md" className="mt-6">Оставить заявку</Button>
-        </div>
       )}
     </div>
     {body && (

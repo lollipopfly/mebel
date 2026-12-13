@@ -18,7 +18,6 @@
           <span class="flex items-center justify-between gap-3">
             <span class="flex min-w-0 flex-wrap items-center gap-x-2">
               <span class="text-sm font-medium leading-5 text-ink">{{ props.label }}</span>
-              <span v-if="props.optional" class="text-xs font-normal leading-5 text-muted">необязательно</span>
             </span>
             <span class="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-accent">
               <Icon name="upload" :size="16" />
@@ -35,7 +34,6 @@
           <span class="grid min-w-0 flex-1 gap-1">
             <span class="flex flex-wrap items-center gap-x-2 text-sm leading-[1.4]">
               <span class="font-medium text-ink">{{ props.label }}</span>
-              <span v-if="props.optional" class="font-normal text-muted">необязательно</span>
             </span>
             <span v-if="props.hint" :id="hintId" class="text-sm font-normal leading-5 text-muted">
               {{ props.hint }}
@@ -166,7 +164,6 @@ interface Props {
   hint?: string
   accept?: string
   multiple?: boolean
-  optional?: boolean
   maxFiles?: number
   maxSizeMb?: number
   error?: string
@@ -185,7 +182,6 @@ const props = withDefaults(defineProps<Props>(), {
   hint: undefined,
   accept: undefined,
   multiple: true,
-  optional: true,
   maxFiles: 5,
   maxSizeMb: 10,
   error: undefined,

@@ -1,9 +1,8 @@
 <template>
   <label :for="props.id" class="grid gap-2">
-    <span v-if="props.label" class="flex items-center gap-1 text-sm font-normal leading-[1.4] text-[#1d1d1b]">
+    <span v-if="props.label" class="flex items-center gap-1 text-sm font-normal leading-[1.4] text-control">
       {{ props.label }}
       <span v-if="props.required" class="text-brand" aria-hidden="true">*</span>
-      <span v-else-if="props.optional" class="text-muted">необязательно</span>
     </span>
     <span
       class="relative flex h-12 w-full overflow-hidden rounded-[14px] border bg-field md:h-[54px]"
@@ -26,6 +25,7 @@
         :required="props.required"
         :disabled="props.disabled"
         :readonly="props.readonly"
+        :maxlength="props.maxlength"
         :aria-invalid="props.error ? 'true' : undefined"
         :aria-describedby="descriptionId"
         class="h-full w-full min-w-0 appearance-none border-0 bg-transparent px-3 font-body text-base font-normal leading-[1.25] text-control outline-none placeholder:text-placeholder focus:outline-none focus-visible:outline-none!"
@@ -58,9 +58,9 @@ interface Props {
   autocomplete?: string
   inputmode?: 'text' | 'email' | 'tel' | 'search' | 'url'
   required?: boolean
-  optional?: boolean
   disabled?: boolean
   readonly?: boolean
+  maxlength?: number
   error?: string
   hint?: string
 }
@@ -73,12 +73,13 @@ const props = withDefaults(defineProps<Props>(), {
   autocomplete: undefined,
   inputmode: undefined,
   required: false,
-  optional: false,
   disabled: false,
   readonly: false,
+  maxlength: undefined,
   error: undefined,
   hint: undefined,
 })
+
 const emit = defineEmits<{
   'update:modelValue': [value: string]
   'focus': [event: FocusEvent]

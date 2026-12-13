@@ -20,6 +20,8 @@ class LeadForm
                 TextInput::make('request_id')->label('Идентификатор заявки')
                     ->required(),
                 TextInput::make('name')->label('Имя'),
+                TextInput::make('email')->label('Email')
+                    ->email(),
                 TextInput::make('contact')->label('Контакт')
                     ->required(),
                 TextInput::make('contact_method')->label('Способ связи')

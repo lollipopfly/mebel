@@ -5,7 +5,7 @@
       :class="[
         props.modelValue
           ? 'border-brand bg-brand'
-          : 'border-[#8a8882] bg-field focus-within:border-[#09f]',
+          : 'border-placeholder bg-field focus-within:border-accent',
         props.disabled ? 'opacity-60' : '',
       ]"
     >

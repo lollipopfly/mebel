@@ -1,0 +1,50 @@
+---
+import type { Site } from '../shared/api/content'
+import Breadcrumbs from '../shared/components/Breadcrumbs.astro'
+import PageHero from '../shared/components/PageHero.astro'
+import Base from './Base.astro'
+
+interface Props {
+  title: string
+  description: string
+  path: string
+  site: Site
+  crumbs: { name: string, path: string }[]
+  heading: string
+  intro?: string | null
+  image?: string
+  indexable?: boolean
+  schema?: object[]
+}
+const {
+  title,
+  description,
+  path,
+  site,
+  crumbs,
+  heading,
+  intro,
+  image,
+  indexable = false,
+  schema = [],
+} = Astro.props
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  site={site}
+  image={image}
+  indexable={indexable}
+  schema={schema}
+>
+  <Breadcrumbs items={crumbs} />
+  <section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24">
+    <div class="mx-auto grid max-w-[1280px] gap-4 lg:gap-6">
+      <PageHero title={heading} lead={intro} />
+      <slot />
+    </div>
+  </section>
+  <slot name="after" />
+</Base>

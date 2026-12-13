@@ -17,6 +17,7 @@ class LeadController extends Controller
         abort_unless(config('services.frontend.key') && hash_equals((string) config('services.frontend.key'), (string) $request->header('X-Frontend-Key')), 403);
         $data = $request->validate([
             'request_id'=>'required|uuid', 'name'=>'nullable|string|max:120',
+            'email'=>'nullable|email:rfc|max:254',
             'contact'=>[
                 'required',
                 'string',
@@ -38,6 +39,8 @@ class LeadController extends Controller
         ], [
             'name.string'=>'Имя указано в неверном формате.',
             'name.max'=>'Имя слишком длинное.',
+            'email.email'=>'Введите корректный адрес электронной почты.',
+            'email.max'=>'Адрес электронной почты слишком длинный.',
             'contact.required'=>'Введите номер телефона.',
             'contact.string'=>'Номер телефона указан в неверном формате.',
             'contact.max'=>'Номер телефона слишком длинный.',
@@ -70,6 +73,7 @@ class LeadController extends Controller
             && (bool) config('services.telegram.chat_id');
         $lead = Lead::create([
             'request_id'=>$data['request_id'],'name'=>$data['name']??null,
+            'email'=>$data['email']??null,
             'contact'=>$data['contact'],'contact_method'=>$data['contact_method'],
             'kind'=>$data['kind']??null,'message'=>$data['message']??null,'source_path'=>$data['source_path'],'project_id'=>$data['project_id']??null,
             'form_intent'=>$data['form_intent']??'calculation',

@@ -80,6 +80,7 @@ class NotifyLeadByTelegram implements ShouldQueue
             '',
             "Имя: {$lead->name}",
             "Телефон: {$lead->contact}",
+            'Email: '.($lead->email ?: 'не указан'),
         ];
 
         $lines[] = "Тип: {$kind}";

@@ -1,0 +1,146 @@
+---
+import type { Page, Site } from '../shared/api/content'
+import ContactContent from '../features/leads/components/ContactContent.astro'
+import ContactMap from '../features/leads/components/ContactMap.vue'
+import PageLayout from '../layouts/Page.astro'
+import { api, ApiError } from '../shared/api/content'
+import ErrorPage from '../shared/components/ErrorPage.astro'
+
+const path = '/kontakty/'
+
+if (Astro.url.pathname !== path)
+  return Astro.redirect(path, 301)
+
+let site: Site | null = null
+let page: Page | null = null
+let status = 200
+
+try {
+  site = await api.site()
+  page = await api.page(path)
+}
+catch (error) {
+  status = error instanceof ApiError ? error.status : 503
+
+  if (status === 404) {
+    try {
+      const moved = await api.redirect(path)
+
+      if (moved.target_path !== path && moved.target_path.startsWith('/'))
+        return Astro.redirect(moved.target_path, 301)
+    }
+    catch {
+      /* no redirect for an unknown URL */
+    }
+  }
+}
+
+if (status !== 200)
+  Astro.response.status = status
+
+const brand = site?.settings.brand || {}
+const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
+const brandName = String(brand.name || '').trim()
+const phone = String(brand.phone || '').trim()
+const email = String(brand.email || '').trim()
+const hours = String(brand.hours || '').trim()
+const region = String(brand.region || '').trim()
+const organizationId = new URL('/#organization', origin).toString()
+const serviceArea = [
+  { '@type': 'City', 'name': 'Саратов' },
+  { '@type': 'AdministrativeArea', 'name': 'Саратовская область' },
+]
+const crumbs = [
+  { name: 'Главная', path: '/' },
+  { name: 'Контакты', path },
+]
+const hoursRange = hours.match(/(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})/)
+const isDaily = /ежедневно|без выходных|каждый день/i.test(hours)
+const contactHours = hoursRange && isDaily
+  ? {
+      '@type': 'OpeningHoursSpecification',
+      'dayOfWeek': [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      'opens': `${hoursRange[1].padStart(2, '0')}:${hoursRange[2]}`,
+      'closes': `${hoursRange[3].padStart(2, '0')}:${hoursRange[4]}`,
+    }
+  : null
+const schema = page
+  ? [
+      {
+        '@type': 'BreadcrumbList',
+        'itemListElement': crumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          'position': index + 1,
+          'name': crumb.name,
+          'item': new URL(crumb.path, origin).toString(),
+        })),
+      },
+      {
+        '@type': 'Organization',
+        '@id': organizationId,
+        'name': brandName,
+        'url': new URL('/', origin).toString(),
+        ...(phone ? { telephone: phone } : {}),
+        ...(email ? { email } : {}),
+        ...(region ? { areaServed: serviceArea } : {}),
+        ...(phone || email
+          ? {
+              contactPoint: {
+                '@type': 'ContactPoint',
+                'contactType': 'customer service',
+                ...(phone ? { telephone: phone } : {}),
+                ...(email ? { email } : {}),
+                ...(region ? { areaServed: serviceArea } : {}),
+                ...(contactHours ? { hoursAvailable: contactHours } : {}),
+              },
+            }
+          : {}),
+      },
+      {
+        '@type': 'ContactPage',
+        'name': page.h1,
+        'description': page.description,
+        'url': new URL(path, origin).toString(),
+        'about': { '@id': organizationId },
+      },
+    ]
+  : []
+---
+
+{status === 200 && site && page
+? (
+  <PageLayout
+    title={page.title}
+    description={page.description}
+    path={path}
+    site={site}
+    image={page.cover || '/images/kitchen-hero.jpg'}
+    indexable={page.indexable}
+    schema={schema}
+    crumbs={crumbs}
+    heading={page.h1}
+    intro={page.intro}
+  >
+    <ContactContent
+      path={path}
+      brand={brand}
+      honeypot={site.honeypot}
+    />
+    <ContactMap
+      slot="after"
+      client:idle
+      title="Карта Саратова и Саратовской области"
+    />
+  </PageLayout>
+)
+: (
+  <ErrorPage status={status === 404 ? 404 : 503} />
+)}

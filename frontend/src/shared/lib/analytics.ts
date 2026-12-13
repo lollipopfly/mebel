@@ -1,4 +1,4 @@
-type EventName = 'form_view' | 'popup_open' | 'form_start' | 'form_submit_attempt' | 'lead_submit_success' | 'lead_submit_error' | 'phone_click' | 'messenger_click' | 'project_view' | 'project_calculate_click'
+type EventName = 'form_view' | 'popup_open' | 'form_start' | 'form_submit_attempt' | 'lead_submit_success' | 'lead_submit_error' | 'phone_click' | 'email_click' | 'messenger_click' | 'project_view' | 'project_calculate_click'
 interface EventData {
   page_type?: string
   project_id?: number

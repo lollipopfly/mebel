@@ -19,6 +19,8 @@ class LeadsTable
                     ->searchable(),
                 TextColumn::make('name')
                     ->searchable(),
+                TextColumn::make('email')
+                    ->searchable(),
                 TextColumn::make('contact')
                     ->searchable(),
                 TextColumn::make('contact_method')
