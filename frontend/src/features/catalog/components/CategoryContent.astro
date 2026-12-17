@@ -11,7 +11,7 @@ import SiblingGrid from './SiblingGrid.astro'
 interface Props {
   page: Page
   path: string
-  cover: string
+  cover: string | null
   siblings: Page[]
   pager: ProjectPage | null
   faqs: Site['faqs']

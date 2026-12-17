@@ -53,6 +53,7 @@
         />
 
         <FileUpload
+          v-if="props.showFiles"
           id="lead-popup-files"
           ref="fileUpload"
           label="Есть планировка или фото?"
@@ -69,7 +70,7 @@
       </div>
 
       <div
-        v-if="filesAttention"
+        v-if="props.showFiles && filesAttention"
         class="flex flex-col gap-3 rounded-[14px] border border-line bg-surface-soft p-3 sm:flex-row sm:items-center sm:justify-between"
       >
         <p class="max-w-[42ch] text-sm leading-5 text-muted">
@@ -125,7 +126,7 @@
           class-name="w-full shrink-0 md:w-auto md:min-w-48"
           @click="trackSubmitAttempt"
         >
-          {{ status === 'sending' ? 'Отправляем…' : 'Получить расчёт' }}
+          {{ status === 'sending' ? 'Отправляем…' : submitLabel }}
         </Button>
       </div>
     </form>
@@ -139,6 +140,7 @@ import Button from '../../../shared/components/Button.vue'
 import Checkbox from '../../../shared/components/Checkbox.vue'
 import FileUpload from '../../../shared/components/FileUpload.vue'
 import Input from '../../../shared/components/Input.vue'
+import { LeadIntent } from '../../../shared/lib/leadIntent'
 import { useLeadForm } from './useLeadForm'
 
 interface Props {
@@ -146,7 +148,8 @@ interface Props {
   honeypot: HoneypotPayload
   projectId?: number
   kind?: 'kitchen' | 'wardrobe'
-  intent?: string
+  intent?: LeadIntent
+  showFiles?: boolean
 }
 
 interface FileUploadHandle {
@@ -156,7 +159,8 @@ interface FileUploadHandle {
 const props = withDefaults(defineProps<Props>(), {
   projectId: undefined,
   kind: undefined,
-  intent: 'header_calc',
+  intent: LeadIntent.HeaderCalc,
+  showFiles: true,
 })
 
 const emit = defineEmits<{
@@ -195,6 +199,7 @@ const {
   filesInvalid: () => filesInvalid.value,
 })
 const filesAttention = computed(() => filesInvalid.value || Boolean(filesError.value))
+const submitLabel = computed(() => props.intent === LeadIntent.Measurement ? 'Записаться' : 'Получить расчёт')
 
 watch(status, (value) => {
   if (value === 'success')

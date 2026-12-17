@@ -1,23 +1,11 @@
 ---
 import type { Article, FurnitureModel, Page, Project, ProjectPage, Site } from '../shared/api/content'
 import BlogPage from '../features/blog/components/BlogPage.astro'
-import CategoryContent from '../features/catalog/components/CategoryContent.astro'
-import InfoPage from '../features/info/components/InfoPage.astro'
 import ThreeDProjectSection from '../features/leads/components/ThreeDProjectSection.astro'
-import ModelGrid from '../features/models/components/ModelGrid.astro'
-import ProjectGrid from '../features/projects/components/ProjectGrid.astro'
 import WorksPage from '../features/projects/components/WorksPage.astro'
 import Base from '../layouts/Base.astro'
-import {
-  api,
-  ApiError,
-
-
-
-
-
-
-} from '../shared/api/content'
+import PageRenderer from '../layouts/PageRenderer.astro'
+import { api, ApiError } from '../shared/api/content'
 import Breadcrumbs from '../shared/components/Breadcrumbs.astro'
 import ErrorPage from '../shared/components/ErrorPage.astro'
 
@@ -35,7 +23,7 @@ let projects: Project[] = []
 let models: FurnitureModel[] = []
 let articles: Article[] = []
 let pager: ProjectPage | null = null
-let pageKind = 'page'
+let routeKind = 'page'
 let status = 200
 const pageNumber = Number(Astro.url.searchParams.get('page') || 1)
 
@@ -44,21 +32,18 @@ try {
     throw new ApiError(404, 'Некорректная страница')
   site = await api.site()
   if (path === '/raboty/') {
-    pageKind = 'works'
+    routeKind = 'works'
     pager = await api.projectsPage(pageNumber)
     projects = pager.data
   }
  else if (path === '/blog/') {
-    pageKind = 'blog'
+    routeKind = 'blog'
     articles = await api.articles()
   }
  else {
     page = await api.page(path)
-    pageKind = page.template === 'info'
-? 'info'
-: 'category'
 
-    if (pageKind === 'category') {
+    if (page.template === 'category') {
       const result = await Promise.all([
         api.pages(),
         api.projectsPage(pageNumber, path),
@@ -94,7 +79,7 @@ Astro.response.status = status
 const brand = site?.settings.brand || {}
 const title
   = page?.title
-    || (pageKind === 'works'
+    || (routeKind === 'works'
     ? 'Наши работы — кухни и шкафы на заказ | Mebel'
     : 'Полезные статьи о кухнях и шкафах | Mebel')
 const description
@@ -102,100 +87,28 @@ const description
 const cover = page?.cover || '/images/kitchen-hero.jpg'
 const indexable = page
 ? page.indexable
-: ['works', 'blog'].includes(pageKind)
-const pagePath = page?.path
-const isDirection = Boolean(pagePath && pages.some(p => p.parent_path === pagePath))
-const siblings = pages.filter(
-  p =>
-    p.parent_path === (isDirection ? pagePath : page?.parent_path)
-    && p.path !== pagePath,
-)
+: ['works', 'blog'].includes(routeKind)
 const crumbs = [
 { name: 'Главная', path: '/' },
 ]
-
-if (page?.parent_path && page.parent_path !== '/') {
-  crumbs.push({
-    name: page.parent_path.startsWith('/kuhni')
-? 'Кухни'
-: 'Шкафы',
-    path: page.parent_path,
-  })
-}
-if (page)
-crumbs.push({ name: page.h1, path: page.path })
-const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
 const canonicalPath = pageNumber > 1 && pager
 ? `${path}?page=${pageNumber}`
 : path
-const schema
-  = crumbs.length > 1
-    ? [
-        {
-          '@type': 'BreadcrumbList',
-          'itemListElement': crumbs.map((c, i) => ({
-            '@type': 'ListItem',
-            'position': i + 1,
-            'name': c.name,
-            'item': new URL(c.path, origin).toString(),
-          })),
-        },
-      ]
-    : []
-
-if (page) {
-  schema.push({
-    '@type': 'CollectionPage',
-    'name': page.h1,
-    'url': new URL(page.path, origin).toString(),
-  } as never)
-}
 ---
 
 {status === 200 && site
 ? (
-  <Base
-    title={pageNumber > 1 && pager
-? `${title} — страница ${pageNumber}`
-: title}
-    description={description}
-    path={canonicalPath}
-    site={site}
-    image={cover}
-    indexable={indexable}
-    schema={schema}
-  >
-    <Breadcrumbs items={crumbs} />
-    {pageKind === 'category' && page && (
-      <>
-        <CategoryContent
-          page={page}
-          path={path}
-          cover={cover}
-          siblings={siblings}
-          pager={pager}
-          faqs={site.faqs}
-        >
-          <ProjectGrid
-            slot="projects"
-            projects={projects}
-            title={isDirection ? 'Примеры и комплектации' : 'Подходящие проекты'}
-          />
-          <ModelGrid slot="models" models={models} />
-        </CategoryContent>
-        <ThreeDProjectSection
-          path={path}
-          honeypot={site.honeypot}
-          kind={path.startsWith('/kuhni')
-? 'kitchen'
-: 'wardrobe'}
-          phone={String(brand.phone || '')}
-          hours={String(brand.hours || '')}
-        />
-      </>
-    )}
-    {pageKind === 'works' && (
-      <>
+  routeKind === 'works'
+    ? (
+      <Base
+        title={title}
+        description={description}
+        path={canonicalPath}
+        site={site}
+        image={cover}
+        indexable={indexable}
+      >
+        <Breadcrumbs items={crumbs} />
         <WorksPage projects={projects} pager={pager} path={path} />
         <ThreeDProjectSection
           path={path}
@@ -203,23 +116,36 @@ if (page) {
           phone={String(brand.phone || '')}
           hours={String(brand.hours || '')}
         />
-      </>
-    )}
-    {pageKind === 'blog' && <BlogPage articles={articles} />}
-    {pageKind === 'info' && page && (
-      <>
-        <InfoPage page={page} path={path} brand={brand} reviews={site.reviews} />
-        {!['/privacy/', '/consent/', '/otzyvy/'].includes(path) && (
-          <ThreeDProjectSection
+      </Base>
+    )
+    : routeKind === 'blog'
+      ? (
+        <Base
+          title={title}
+          description={description}
+          path={canonicalPath}
+          site={site}
+          image={cover}
+          indexable={indexable}
+        >
+          <Breadcrumbs items={crumbs} />
+          <BlogPage articles={articles} />
+        </Base>
+      )
+      : page
+        ? (
+          <PageRenderer
+            site={site}
+            page={page}
             path={path}
-            honeypot={site.honeypot}
-            phone={String(brand.phone || '')}
-            hours={String(brand.hours || '')}
+            pages={pages}
+            projects={projects}
+            models={models}
+            pager={pager}
+            pageNumber={pageNumber}
           />
-        )}
-      </>
-    )}
-  </Base>
+        )
+        : null
 )
 : (
   <ErrorPage status={status === 404

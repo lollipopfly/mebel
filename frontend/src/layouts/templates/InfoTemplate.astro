@@ -1,0 +1,69 @@
+---
+import type { Page, Site } from '../../shared/api/content'
+import InfoPage from '../../features/info/components/InfoPage.astro'
+import ThreeDProjectSection from '../../features/leads/components/ThreeDProjectSection.astro'
+import Breadcrumbs from '../../shared/components/Breadcrumbs.astro'
+import FaqSection from '../../shared/components/FaqSection.astro'
+import Base from '../Base.astro'
+
+interface Props {
+  site: Site
+  page: Page
+}
+const { site, page } = Astro.props
+const path = page.path
+const brand = site.settings.brand || {}
+const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
+const cover = page.cover
+const crumbs = [
+  { name: 'Главная', path: '/' },
+]
+
+if (page.parent_path && page.parent_path !== '/') {
+  crumbs.push({
+    name: page.parent_path.startsWith('/kuhni') ? 'Кухни' : 'Шкафы',
+    path: page.parent_path,
+  })
+}
+crumbs.push({ name: page.h1, path })
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    'itemListElement': crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'name': crumb.name,
+      'item': new URL(crumb.path, origin).toString(),
+    })),
+  },
+  {
+    '@type': 'WebPage',
+    'name': page.h1,
+    'url': new URL(page.path, origin).toString(),
+  },
+]
+---
+
+<Base
+  title={page.title}
+  description={page.description}
+  path={path}
+  site={site}
+  image={cover}
+  indexable={page.indexable}
+  schema={schema}
+>
+  <Breadcrumbs items={crumbs} />
+
+  <InfoPage page={page} path={path} />
+
+  <FaqSection faqs={page.faq} />
+
+  <ThreeDProjectSection
+    path={path}
+    honeypot={site.honeypot}
+    phone={String(brand.phone || '')}
+    hours={String(brand.hours || '')}
+  />
+</Base>

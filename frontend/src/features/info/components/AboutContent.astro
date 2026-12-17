@@ -9,8 +9,4 @@ const { page } = Astro.props
 const body = String(page.blocks?.body || '').trim()
 ---
 
-{body && (
-  <div class="rounded-card bg-surface p-6">
-    <TextBlock body={body} />
-  </div>
-)}
+{body && <TextBlock body={body} />}

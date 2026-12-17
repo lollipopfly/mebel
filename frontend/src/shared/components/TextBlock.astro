@@ -8,19 +8,79 @@ const trimmed = body.trim()
 const isRichBody = /<\/?[a-z][\s\S]*>/i.test(trimmed)
 const paragraphs = isRichBody ? [] : trimmed.split('\n').map(paragraph => paragraph.trim()).filter(Boolean)
 const richClasses = 'wrap-break-word [&_a]:font-medium [&_a]:text-accent [&_a]:underline [&_h2]:mb-4 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:leading-tight [&_h2]:tracking-[-.025em] [&_h3]:mb-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-medium [&_li+_li]:mt-2 [&_ol]:mb-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&>:last-child]:mb-0'
+
+function getAttribute(tag: string, name: string): string {
+  const match = tag.match(new RegExp(`${name}=["']([^"']*)["']`))
+
+  return match?.[1] || ''
+}
+
+function decodeAttribute(value: string): string {
+  return value
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, '\'')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+}
+
+function getBlockAction(tag: string): string {
+  const raw = decodeAttribute(getAttribute(tag, 'data-config'))
+
+  if (!raw)
+    return ''
+
+  try {
+    const config = JSON.parse(raw)
+
+    return typeof config?.action === 'string' ? config.action : ''
+  }
+  catch {
+    return ''
+  }
+}
+
+let renderedHtml = trimmed
+
+if (isRichBody) {
+  const customBlockPattern = /<div\b[^>]+data-type=["']customBlock["'][^>]*>\s*<\/div>/g
+  let output = ''
+  let cursor = 0
+
+  for (const match of trimmed.matchAll(customBlockPattern)) {
+    const index = match.index ?? 0
+    const tag = match[0]
+    const id = getAttribute(tag, 'data-id')
+    const action = getBlockAction(tag)
+
+    output += trimmed.slice(cursor, index)
+
+    if (id && action) {
+      const slotName = `${id}-${action}`
+
+      if (Astro.slots.has(slotName))
+        output += await Astro.slots.render(slotName)
+    }
+
+    cursor = index + tag.length
+  }
+
+  output += trimmed.slice(cursor)
+  renderedHtml = output
+}
 ---
 
 {trimmed && (
   isRichBody
     ? (
-      <div
-        class:list={['text-base leading-7 text-muted', richClasses, className]}
-        set:html={trimmed}
+      <section
+        class:list={['rounded-card bg-surface p-6 text-base leading-7 text-muted', richClasses, className]}
+        set:html={renderedHtml}
       />
     )
     : (
-      <div class:list={['wrap-break-word text-base leading-7 text-muted [&_p]:mb-4 [&>:last-child]:mb-0', className]}>
+      <section class:list={['wrap-break-word rounded-card bg-surface p-6 text-base leading-7 text-muted [&_p]:mb-4 [&>:last-child]:mb-0', className]}>
         {paragraphs.map(paragraph => <p>{paragraph}</p>)}
-      </div>
+      </section>
     )
 )}

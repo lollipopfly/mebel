@@ -1,7 +1,5 @@
 ---
-import HomeContent from '../features/home/components/HomeContent.astro'
-import ThreeDProjectSection from '../features/leads/components/ThreeDProjectSection.astro'
-import Base from '../layouts/Base.astro'
+import PageRenderer from '../layouts/PageRenderer.astro'
 import { api } from '../shared/api/content'
 import ErrorPage from '../shared/components/ErrorPage.astro'
 
@@ -15,37 +13,11 @@ if (!data)
 Astro.response.status = 503
 
 const [site, page, projects] = data || [null, null, []]
-const brand = site?.settings.brand || {}
-const org = {
-  '@type': 'Organization',
-  '@id': new URL(
-    '/#organization',
-    import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321',
-  ).toString(),
-  'name': String(brand.name || 'Mebel'),
-  'url': import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321',
-};
 ---
 
 {site && page
 ? (
-  <Base
-    title={page.title}
-    description={page.description}
-    path="/"
-    site={site}
-    image={page.cover || undefined}
-    indexable={page.indexable}
-    schema={[org]}
-  >
-    <HomeContent site={site} page={page} projects={projects} />
-    <ThreeDProjectSection
-      path="/"
-      honeypot={site.honeypot}
-      phone={String(brand.phone || '')}
-      hours={String(brand.hours || '')}
-    />
-  </Base>
+  <PageRenderer site={site} page={page} path="/" projects={projects} />
 )
 : (
   <ErrorPage status={503} />

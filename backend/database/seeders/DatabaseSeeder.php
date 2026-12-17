@@ -93,7 +93,7 @@ class DatabaseSeeder extends Seeder
 <h2>6. Политика</h2>
 <p>С <a href="/privacy/">Политикой конфиденциальности</a> я ознакомлен(а).</p>
 HTML;
-        foreach ($pages as $i=>[$path,$parent,$template,$title,$h1,$description,$intro]) Page::firstOrCreate(['path'=>$path], ['parent_path'=>$parent,'template'=>$template,'title'=>$title,'h1'=>$h1,'description'=>$description,'intro'=>$intro,'blocks'=>$topics[$path]??[],'cover'=>str_starts_with($path,'/shkafy')?'/images/wardrobe.jpg':'/images/kitchen-hero.jpg','published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
+        foreach ($pages as $i=>[$path,$parent,$template,$title,$h1,$description,$intro]) Page::firstOrCreate(['path'=>$path], ['parent_path'=>$parent,'template'=>$template,'title'=>$title,'h1'=>$h1,'description'=>$description,'intro'=>$intro,'blocks'=>$topics[$path]??[],'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
 
         $information = [
             '/o-nas/' => ['О нас — кухни и шкафы на заказ в Саратове и области | Mebel','О нас','Кухни и шкафы по размерам помещения: замер, проект, комплектация и монтаж в Саратове и области. Условия и цену согласуем до заказа.','Заказ начинается с разговора о помещении: какие вещи нужно хранить, какая техника остаётся, где проходят коммуникации и как вы пользуетесь мебелью каждый день.\nПосле предварительного расчёта проводим замер, уточняем проект и фиксируем материалы, фурнитуру, цену и порядок установки.'],
@@ -103,7 +103,19 @@ HTML;
             '/otzyvy/' => ['Отзывы о кухнях и шкафах на заказ | Mebel','Что говорят после установки','Отзывы о проектировании, замере и установке мебели.','Отзывы ниже — демонстрационные записи для согласования макета.'],
             '/privacy/' => ['Политика конфиденциальности | Mebel','Политика конфиденциальности','Порядок обработки данных для ответа на обращения через сайт.','В тестовой версии форма сохраняет имя, телефон, email, сообщение и приложенные файлы в закрытой базе данных. Доступ имеют уполномоченные администраторы.\nПеред публичным запуском владелец утверждает реквизиты оператора, правовые основания, сроки хранения и порядок отзыва согласия.'],
         ];
-        foreach ($information as $path => [$title,$h1,$intro,$body]) Page::firstOrCreate(['path'=>$path], ['parent_path'=>'/','template'=>'info','title'=>$title,'h1'=>$h1,'description'=>$intro,'intro'=>$intro,'blocks'=>['body'=>str_replace('\\n', "\n", $body)],'cover'=>$path==='/o-nas/'?'/images/about-us.jpg':'/images/kitchen-hero.jpg','published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>50]);
+        foreach ($information as $path => [$title,$h1,$intro,$body]) {
+            $template = match ($path) {
+                '/o-nas/' => 'about',
+                '/kontakty/' => 'contacts',
+                '/privacy/' => 'plain',
+                default => 'info',
+            };
+            $blocks = ['body'=>str_replace('\\n', "\n", $body)];
+            if ($path === '/zamer/') {
+                $blocks['cta'] = ['action' => 'measurement'];
+            }
+            Page::firstOrCreate(['path'=>$path], ['parent_path'=>'/','template'=>$template,'title'=>$title,'h1'=>$h1,'description'=>$intro,'intro'=>$intro,'blocks'=>$blocks,'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>50]);
+        }
         $contactPage = Page::where('path', '/kontakty/')->firstOrFail();
         if ($contactPage->is_demo && $contactPage->h1 === 'Обсудим вашу мебель') {
             $contactPage->update(['h1'=>'Контакты']);
@@ -117,7 +129,7 @@ HTML;
                 'blocks'=>['body'=>"В тестовой версии форма сохраняет имя, телефон, email, сообщение и приложенные файлы в закрытой базе данных. Доступ имеют уполномоченные администраторы.\nПеред публичным запуском владелец утверждает реквизиты оператора, правовые основания, сроки хранения и порядок отзыва согласия."],
             ]);
         }
-        $consentPage = Page::firstOrCreate(['path'=>'/consent/'], ['parent_path'=>'/','template'=>'info','title'=>'Согласие на обработку персональных данных | Mebel','h1'=>'Согласие на обработку персональных данных','description'=>'Условия обработки данных, которые вы оставляете через формы сайта.','intro'=>'Условия обработки данных, которые вы оставляете через формы сайта.','blocks'=>['body'=>$consentBody],'cover'=>'/images/kitchen-hero.jpg','published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>50]);
+        $consentPage = Page::firstOrCreate(['path'=>'/consent/'], ['parent_path'=>'/','template'=>'plain','title'=>'Согласие на обработку персональных данных | Mebel','h1'=>'Согласие на обработку персональных данных','description'=>'Условия обработки данных, которые вы оставляете через формы сайта.','intro'=>'Условия обработки данных, которые вы оставляете через формы сайта.','blocks'=>['body'=>$consentBody],'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>50]);
         if ($consentPage->is_demo) {
             $consentPage->update(['title'=>'Согласие на обработку персональных данных | Mebel','h1'=>'Согласие на обработку персональных данных','description'=>'Условия обработки данных, которые вы оставляете через формы сайта.','intro'=>'Условия обработки данных, которые вы оставляете через формы сайта.','blocks'=>['body'=>$consentBody]]);
         }

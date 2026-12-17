@@ -4,13 +4,23 @@ interface Props {
   lead?: string | null
   label?: string
   centered?: boolean
+  compact?: boolean
 }
-const { title, lead, label, centered = false } = Astro.props
+const { title, lead, label, centered = false, compact = false } = Astro.props
 ---
 
 <div class:list={['min-w-0', centered && 'text-center']}>
   {label && <p class="mb-4 font-mono text-xs tracking-[.06em] text-accent uppercase">{label}</p>}
-  <h1 class:list={['font-display text-4xl font-[350] leading-[1.08] tracking-[-.04em] wrap-break-word lg:text-6xl xl:text-7xl', centered && 'text-balance']}>{title}</h1>
+  <h1
+    class:list={[
+      compact
+        ? 'max-w-[12ch] font-display text-[36px] font-medium leading-[1.05] tracking-[-.04em] text-balance wrap-break-word sm:text-4xl sm:leading-[1.02] lg:max-w-[13ch] lg:text-5xl lg:leading-[.98] xl:text-6xl'
+        : 'font-display text-4xl font-[350] leading-[1.08] tracking-[-.04em] wrap-break-word lg:text-6xl xl:text-[68px]',
+      centered && 'text-balance',
+    ]}
+  >
+    {title}
+  </h1>
   {lead && <p class:list={['mt-6 max-w-[52ch] text-lg leading-[1.55] text-muted', centered && 'mx-auto']}>{lead}</p>}
   <slot />
 </div>

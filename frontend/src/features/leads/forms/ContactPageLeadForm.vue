@@ -222,6 +222,7 @@ import Checkbox from '../../../shared/components/Checkbox.vue'
 import Icon from '../../../shared/components/Icon.vue'
 import Input from '../../../shared/components/Input.vue'
 import Textarea from '../../../shared/components/Textarea.vue'
+import { LeadIntent as Intent } from '../../../shared/lib/leadIntent'
 import { useLeadForm } from './useLeadForm'
 
 interface Props {
@@ -253,7 +254,7 @@ const {
   reset,
 } = useLeadForm({
   sourcePath: () => props.sourcePath,
-  intent: () => 'contact',
+  intent: () => Intent.Contact,
   placement: 'inline',
   formElement: () => formElement.value,
   kind: () => 'consultation',

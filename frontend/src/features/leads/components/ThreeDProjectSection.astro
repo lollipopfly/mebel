@@ -1,5 +1,6 @@
 ---
 import type { HoneypotPayload } from '../../../shared/api/content'
+import { LeadIntent } from '../../../shared/lib/leadIntent'
 import ContactSection from './ContactSection.astro'
 
 interface Props {
@@ -21,7 +22,7 @@ const { path, honeypot, phone, hours, kind, projectId } = Astro.props
   hours={hours}
   kind={kind}
   projectId={projectId}
-  intent="3d_project"
+  intent={LeadIntent.ThreeDProject}
   description="Оставьте телефон. Перезвоним, уточним размеры, планировку и пожелания. После получения нужных данных подготовим предварительный 3D-проект."
   submitLabel="Получить 3D-проект"
   successTitle="Заявка на 3D-проект принята"

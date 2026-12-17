@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Pages\Tables;
 
+use App\Enums\PageTemplate;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -14,6 +15,7 @@ class PagesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultPaginationPageOption(50)
             ->columns([
                 TextColumn::make('path')
                     ->searchable(),
@@ -22,12 +24,8 @@ class PagesTable
                 TextColumn::make('parent_path')
                     ->searchable(),
                 TextColumn::make('template')
-                    ->label('Тип страницы')
-                    ->formatStateUsing(fn (?string $state): string => [
-                        'home' => 'Главная',
-                        'category' => 'Страница каталога',
-                        'info' => 'Текстовая страница',
-                    ][$state] ?? (string) $state)
+                    ->label('Шаблон страницы')
+                    ->formatStateUsing(fn (?string $state): string => PageTemplate::tryFrom((string) $state)?->label() ?? (string) $state)
                     ->searchable(),
                 TextColumn::make('title')
                     ->label('SEO Title')

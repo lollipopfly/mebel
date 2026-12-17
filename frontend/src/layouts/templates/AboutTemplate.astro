@@ -1,0 +1,83 @@
+---
+import type { Page, Site } from '../../shared/api/content'
+import Testimonials from '../../features/home/components/Testimonials.astro'
+import AboutContent from '../../features/info/components/AboutContent.astro'
+import KitchenProcessFigure from '../../features/info/components/KitchenProcessFigure.vue'
+import ThreeDProjectSection from '../../features/leads/components/ThreeDProjectSection.astro'
+import FaqSection from '../../shared/components/FaqSection.astro'
+import PageLayout from '../PageLayout.astro'
+
+interface Props {
+  site: Site
+  page: Page
+}
+const { site, page } = Astro.props
+const path = page.path
+const brand = site.settings.brand || {}
+const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
+const crumbs = [
+  { name: 'Главная', path: '/' },
+  { name: page.h1, path },
+]
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    'itemListElement': crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'name': crumb.name,
+      'item': new URL(crumb.path, origin).toString(),
+    })),
+  },
+  {
+    '@type': 'AboutPage',
+    'name': page.h1,
+    'description': page.description,
+    'url': new URL(path, origin).toString(),
+  },
+]
+---
+
+<PageLayout
+  title={page.title}
+  description={page.description}
+  path={path}
+  site={site}
+  image={page.cover || '/images/kitchen-hero.jpg'}
+  indexable={page.indexable}
+  schema={schema}
+  crumbs={crumbs}
+  heading={page.h1}
+  intro={page.intro}
+  cover={page.cover}
+  coverAlt="Мастер за работой с мебельными деталями"
+>
+  <AboutContent page={page} />
+
+  <div class="grid gap-4 lg:grid-cols-[1fr_.7fr] lg:items-center lg:gap-6">
+    <h2 id="kitchen-process-title" class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl">
+      Как делают кухню на заказ
+    </h2>
+    <p class="max-w-[38ch] text-base leading-7 text-muted lg:ml-auto">
+      Проследите путь одной дверцы: от листа ЛДСП на раскрое до готовой кухни.
+    </p>
+  </div>
+
+  <KitchenProcessFigure client:visible />
+
+  <FaqSection slot="after" faqs={page.faq} />
+
+  <Testimonials
+    slot="after"
+    reviews={site.reviews}
+    isDemo={Boolean(brand.demo)}
+  />
+
+  <ThreeDProjectSection
+    slot="after"
+    path={path}
+    honeypot={site.honeypot}
+    phone={String(brand.phone || '')}
+    hours={String(brand.hours || '')}
+  />
+</PageLayout>

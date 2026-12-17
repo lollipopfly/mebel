@@ -1,62 +1,51 @@
 ---
-import type { Page, Site } from '../../../shared/api/content'
-import PageHeading from '../../../shared/components/PageHeading.astro'
+import type { Page } from '../../../shared/api/content'
+import HeroLeadButton from '../../../features/leads/components/HeroLeadButton.vue'
+import { infoCtaActions, resolveInfoCta } from '../../../features/leads/lib/ctaActions'
+import PageHero from '../../../shared/components/PageHero.astro'
 import TextBlock from '../../../shared/components/TextBlock.astro'
-import { srcsetFor } from '../../../shared/lib/images'
 
 interface Props {
   page: Page
   path: string
-  brand: Record<string, unknown>
-  reviews: Site['reviews']
 }
-const { page, path, brand, reviews } = Astro.props
+const { page, path } = Astro.props
 const isReviews = path === '/otzyvy/'
-const isLegal = path === '/privacy/' || path === '/consent/'
-const cover = isReviews || isLegal ? null : page.cover
+const cover = isReviews ? null : page.cover
 const body = String(page.blocks?.body || '').trim()
+const cta = resolveInfoCta(page.blocks)
+const blockCtas = Object.entries(infoCtaActions)
 ---
+<PageHero title={page.h1} lead={page.intro} image={cover}>
+  {cta && (
+    <HeroLeadButton
+      slot="lead-action"
+      client:load
+      label={cta.label}
+      title={cta.title}
+      description={cta.description}
+      intent={cta.intent}
+      show-files={cta.showFiles}
+    />
+  )}
+</PageHero>
 
-<section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24">
-  <div class:list={['mx-auto', isLegal ? 'max-w-[780px]' : 'max-w-[1280px]']}>
-    <div class:list={['grid items-center gap-6', cover && 'rounded-panel bg-surface p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] xl:gap-8 xl:p-8']}>
-      <PageHeading title={page.h1} lead={page.intro} />
-      {cover && (
-        <img
-          src={cover}
-          srcset={srcsetFor(cover)}
-          sizes="(min-width: 1360px) 535px, (min-width: 1280px) 42vw, 100vw"
-          alt="Мебель по индивидуальным размерам"
-          width="1200"
-          height="900"
-          fetchpriority="high"
-          class="aspect-[4/3] w-full rounded-card bg-surface-soft object-cover"
+{body && (
+  <TextBlock
+    body={body}
+    class="mx-auto mb-6 w-[calc(100%-32px)] max-w-[1280px] lg:mb-8 lg:w-[calc(100%-48px)] xl:mb-12 xl:w-[calc(100%-64px)]"
+  >
+    {blockCtas.map(([action, preset]) => (
+      <div slot={`lead-cta-${action}`} class="my-4">
+        <HeroLeadButton
+          client:load
+          label={preset.label}
+          title={preset.title}
+          description={preset.description}
+          intent={preset.intent}
+          show-files={preset.showFiles}
         />
-      )}
-    </div>
-    {body && (
-      <div class:list={['mt-6 lg:mt-8', isLegal ? 'border-t border-line pt-6' : 'max-w-[68ch] rounded-card bg-surface p-6']}>
-        <TextBlock body={body} />
       </div>
-    )}
-    {isReviews && (
-      reviews.length > 0
-? (
-        <div class="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-6 xl:grid-cols-3">
-          {reviews.map(review => (
-            <figure class="flex flex-col justify-between gap-6 rounded-card border border-line bg-surface p-6">
-              <blockquote class="text-lg leading-7">«{review.body}»</blockquote>
-              <figcaption class="flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4 text-sm">
-                <span class="font-medium">{review.author}</span>
-                <span class="text-muted">{review.subject}{brand.demo ? ' · тестовая запись' : ''}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      )
-: (
-        <p class="mt-6 rounded-card bg-surface p-6 text-muted">Отзывов пока нет.</p>
-      )
-    )}
-  </div>
-</section>
+    ))}
+  </TextBlock>
+)}
