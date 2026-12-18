@@ -1,0 +1,51 @@
+---
+import type { FurnitureModel, Page, Project, ProjectPage, Site } from '../shared/api/content'
+import AboutTemplate from './templates/AboutTemplate.astro'
+import CategoryTemplate from './templates/CategoryTemplate.astro'
+import ContactsTemplate from './templates/ContactsTemplate.astro'
+import HomeTemplate from './templates/HomeTemplate.astro'
+import InfoTemplate from './templates/InfoTemplate.astro'
+import PlainTemplate from './templates/PlainTemplate.astro'
+
+interface Props {
+  site: Site
+  page: Page
+  path: string
+  pages?: Page[]
+  projects?: Project[]
+  models?: FurnitureModel[]
+  pager?: ProjectPage | null
+  pageNumber?: number
+}
+const {
+  site,
+  page,
+  path,
+  pages = [],
+  projects = [],
+  models = [],
+  pager = null,
+  pageNumber = 1,
+} = Astro.props
+const template = page.template === 'home'
+  ? (path === '/' ? 'home' : 'info')
+  : (['about', 'contacts', 'category', 'info', 'plain'].includes(page.template) ? page.template : 'info')
+---
+
+{template === 'home' && <HomeTemplate site={site} page={page} projects={projects} />}
+{template === 'about' && <AboutTemplate site={site} page={page} />}
+{template === 'contacts' && <ContactsTemplate site={site} page={page} />}
+{template === 'category' && (
+  <CategoryTemplate
+    site={site}
+    page={page}
+    path={path}
+    pages={pages}
+    projects={projects}
+    models={models}
+    pager={pager}
+    pageNumber={pageNumber}
+  />
+)}
+{template === 'info' && <InfoTemplate site={site} page={page} />}
+{template === 'plain' && <PlainTemplate site={site} page={page} />}

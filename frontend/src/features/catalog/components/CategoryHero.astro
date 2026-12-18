@@ -6,25 +6,27 @@ import { srcsetFor } from '../../../shared/lib/images'
 
 interface Props {
   page: Page
-  cover: string
+  cover: string | null
 }
 const { page, cover } = Astro.props
 ---
 
 <section class="px-4 pt-6 pb-12 lg:px-6 lg:pt-8 lg:pb-16 xl:px-8 xl:pb-24">
-  <div class="mx-auto grid max-w-[1280px] items-center gap-6 rounded-panel bg-surface p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] xl:gap-8 xl:p-8">
+  <div class:list={['mx-auto grid max-w-[1280px] items-center gap-6 rounded-panel bg-surface p-6 xl:gap-8 xl:p-8', cover && 'xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]']}>
     <PageHeading title={page.h1} lead={page.intro}>
       <Button href="#raschet" styling="primary" size="md" className="mt-6">Рассчитать по размерам</Button>
     </PageHeading>
-    <img
-      src={cover}
-      srcset={srcsetFor(cover)}
-      sizes="(min-width: 1360px) 610px, (min-width: 1280px) 47vw, 100vw"
-      alt={page.h1}
-      width="1200"
-      height="900"
-      fetchpriority="high"
-      class="aspect-[4/3] w-full rounded-card bg-surface-soft object-cover"
-    />
+    {cover && (
+      <img
+        src={cover}
+        srcset={srcsetFor(cover)}
+        sizes="(min-width: 1360px) 610px, (min-width: 1280px) 47vw, 100vw"
+        alt={page.h1}
+        width="1200"
+        height="900"
+        fetchpriority="high"
+        class="aspect-[4/3] w-full rounded-card bg-surface-soft object-cover"
+      />
+    )}
   </div>
 </section>

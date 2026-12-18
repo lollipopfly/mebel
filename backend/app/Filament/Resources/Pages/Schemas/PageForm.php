@@ -2,37 +2,51 @@
 
 namespace App\Filament\Resources\Pages\Schemas;
 
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Toggle;
-use Filament\Forms\Components\KeyValue;
+use App\Enums\PageTemplate;
+use App\Filament\Forms\Components\RichEditor\RichContentCustomBlocks\LeadCtaBlock;
+use App\Support\ImageUpload;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\KeyValue;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\RichEditor\RichEditorTool;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 
 class PageForm
 {
     public static function configure(Schema $schema): Schema
     {
+        $hasBody = fn (Get $get): bool => in_array($get('template'), [
+            PageTemplate::Info->value,
+            PageTemplate::About->value,
+            PageTemplate::Plain->value,
+        ], true);
+        $hasFaq = fn (Get $get): bool => in_array($get('template'), [
+            PageTemplate::Info->value,
+            PageTemplate::About->value,
+        ], true);
+
         return $schema
             ->components([
                 TextInput::make('path')->label('Адрес страницы')
-                    ->required(),
+                    ->required()
+                    ->live(),
                 TextInput::make('slug')->label('Адрес (slug)'),
                 TextInput::make('parent_path')->label('Родительский раздел'),
-                Select::make('template')->label('Тип страницы')
-                    ->helperText('Текстовая страница: обычный текст со ссылками, без каталога. Страница каталога: карточки проектов, моделей и разделы под ней.')
-                    ->options([
-                        'home' => 'Главная',
-                        'category' => 'Страница каталога',
-                        'info' => 'Текстовая страница',
-                    ])
+                Select::make('template')->label('Шаблон страницы')
+                    ->helperText('Определяет, как отрисуется страница: главная, о нас, контакты, каталог или текстовая страница.')
+                    ->options(PageTemplate::options())
                     ->native(false)
                     ->live()
                     ->required()
-                    ->default('category'),
+                    ->default(PageTemplate::Category->value)
+                    ->visible(fn (Get $get): bool => trim((string) $get('path')) !== '/'),
                 TextInput::make('title')->label('SEO Title')
                     ->helperText('Заголовок вкладки браузера и страницы в поиске. Не путайте с H1 на самой странице.')
                     ->required(),
@@ -42,17 +56,48 @@ class PageForm
                     ->columnSpanFull(),
                 FileUpload::make('cover')->label('Обложка страницы и превью ссылки')
                     ->helperText('На главной влияет только на превью ссылки; на внутренних страницах может показываться и в содержимом.')
-                    ->disk('public')->directory('pages')->image()->maxSize(10240),
+                    ->disk('public')->directory('pages')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240)
+                    ->visible(fn (Get $get): bool => $get('template') !== PageTemplate::Plain->value),
                 TextInput::make('h1')->label('H1 — заголовок на странице')
                     ->required(),
                 Textarea::make('intro')->label('Вступление')
-                    ->visible(fn (Get $get): bool => $get('template') !== 'home')
-                    ->columnSpanFull(),
+                    ->columnSpanFull()
+                    ->visible(fn (Get $get): bool => $get('template') !== PageTemplate::Plain->value),
                 RichEditor::make('body')->label('Текст страницы')
-                    ->visible(fn (Get $get): bool => $get('template') === 'info')
+                    ->customBlocks(fn (Get $get): array => $get('template') === PageTemplate::Info->value ? [LeadCtaBlock::class] : [])
+                    ->tools([
+                        RichEditorTool::make('lineBreak')
+                            ->label('Пустая строка')
+                            ->jsHandler('$getEditor()?.chain().focus().setHardBreak().run()')
+                            ->icon(Heroicon::ArrowTurnDownLeft),
+                    ])
+                    ->enableToolbarButtons(['lineBreak'])
+                    ->visible($hasBody)
+                    ->columnSpanFull(),
+                Select::make('cta_action')
+                    ->label('Кнопка в шапке страницы')
+                    ->helperText('Показывается под вступительным текстом справа и открывает форму заявки.')
+                    ->options([
+                        'none' => 'Без кнопки',
+                        'measurement' => 'Записаться на замер',
+                    ])
+                    ->native(false)
+                    ->default('none')
+                    ->visible(fn (Get $get): bool => $get('template') === PageTemplate::Info->value),
+                Repeater::make('faq')
+                    ->label('Вопросы и ответы')
+                    ->helperText('Показываются на странице между текстом и формой заявки.')
+                    ->schema([
+                        TextInput::make('question')->label('Вопрос')->required(),
+                        Textarea::make('answer')->label('Ответ')->required()->rows(3),
+                    ])
+                    ->defaultItems(0)
+                    ->collapsible()
+                    ->itemLabel(fn (array $state): ?string => $state['question'] ?? null)
+                    ->visible($hasFaq)
                     ->columnSpanFull(),
                 KeyValue::make('blocks')->label('Содержимое блоков')
-                    ->visible(fn (Get $get): bool => $get('template') !== 'info')
+                    ->visible(fn (Get $get): bool => $get('template') === PageTemplate::Category->value)
                     ->columnSpanFull(),
                 TextInput::make('sort_order')->label('Порядок')
                     ->required()

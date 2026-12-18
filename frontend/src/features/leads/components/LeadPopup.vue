@@ -15,7 +15,8 @@
       :honeypot="props.honeypot"
       :project-id="context.projectId"
       :kind="context.kind"
-      :intent="context.projectId ? 'project_request' : 'header_calc'"
+      :intent="context.intent || (context.projectId ? LeadIntent.ProjectRequest : LeadIntent.HeaderCalc)"
+      :show-files="context.showFiles !== false"
       @success="onSuccess"
     />
 
@@ -38,6 +39,7 @@
 import type { HoneypotPayload } from '../../../shared/api/content'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import ModalDialog from '../../../shared/components/ModalDialog.vue'
+import { LeadIntent } from '../../../shared/lib/leadIntent'
 import { useLeadPopup } from '../../../shared/lib/useLeadPopup'
 import LeadPopupForm from '../forms/LeadPopupForm.vue'
 
@@ -58,12 +60,14 @@ const attachedFilesCount = ref(0)
 const successPanel = ref<HTMLElement | null>(null)
 const modalTitle = computed(() => submitted.value
   ? 'Заявка на расчёт принята'
-  : context.value.projectId
+  : context.value.title || (context.value.projectId
     ? 'Рассчитаем стоимость похожего проекта'
-    : props.title)
+    : props.title))
 const modalDescription = computed(() => submitted.value
   ? 'Перезвоним, уточним параметры и подготовим стоимость. К расчёту бесплатно добавим предварительный 3D-проект.'
-  : props.description)
+  : context.value.description !== undefined
+    ? context.value.description
+    : props.description)
 
 watch(isOpen, (open) => {
   if (!open)

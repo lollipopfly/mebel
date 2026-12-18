@@ -1,5 +1,7 @@
 ---
 import type { HoneypotPayload } from '../../../shared/api/content'
+import type { LeadIntent } from '../../../shared/lib/leadIntent'
+import { LeadIntent as Intent } from '../../../shared/lib/leadIntent'
 import FreeDesignProjectLeadForm from '../forms/FreeDesignProjectLeadForm.vue'
 
 interface Props {
@@ -9,7 +11,7 @@ interface Props {
   projectId?: number
   phone: string
   hours: string
-  intent?: string
+  intent?: LeadIntent
   heading?: string
   description?: string
   submitLabel?: string
@@ -22,7 +24,7 @@ const {
   honeypot,
   kind,
   projectId,
-  intent = 'calculation',
+  intent = Intent.Calculation,
   heading,
   description,
   submitLabel = 'Отправить заявку',
@@ -43,7 +45,7 @@ const {
     <img
       src="/images/form-kitchen.jpg"
       sizes="(min-width: 1280px) 1280px, 100vw"
-      alt="Фон для формы получите бесплатный 3D-проект"
+      alt=""
       aria-hidden="true"
       width="1076"
       height="614"

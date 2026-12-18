@@ -1,9 +1,10 @@
+import type { LeadIntent } from '../../../shared/lib/leadIntent'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { track } from '../../../shared/lib/analytics'
 
 interface Options {
   sourcePath: () => string
-  intent: () => string
+  intent: () => LeadIntent
   contactInputId: string
   emailInputId?: string
   placement: 'inline' | 'popup'

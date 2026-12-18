@@ -67,6 +67,7 @@ class NotifyLeadByTelegram implements ShouldQueue
         };
         $intent = match ($lead->form_intent) {
             'home_3d' => '3D-проект на главной',
+            '3d_project' => '3D-проект',
             'header_calc' => 'Расчёт в шапке',
             'project_request' => 'Заявка по проекту',
             'model_request' => 'Заявка по модели',

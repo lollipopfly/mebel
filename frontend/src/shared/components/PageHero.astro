@@ -1,19 +1,55 @@
 ---
+import { srcsetFor } from '../lib/images'
 import PageHeading from './PageHeading.astro'
 
 interface Props {
   title: string
   lead?: string | null
+  image?: string | null
+  imageAlt?: string
+  narrow?: boolean
+  compact?: boolean
 }
-const { title, lead } = Astro.props
+const { title, lead, image = null, imageAlt = 'Мебель по индивидуальным размерам', narrow = false, compact = false } = Astro.props
 ---
 
-<div
-  class:list={[
-    'rounded-panel bg-surface p-6 lg:p-8',
-    lead && 'grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-start lg:gap-10',
-  ]}
->
-  <PageHeading title={title} />
-  {lead && <p class="min-w-0 text-base leading-7 text-muted">{lead}</p>}
-</div>
+<section class="px-4 pt-8 pb-6 lg:px-6 lg:pt-12 lg:pb-8 xl:px-8 xl:pb-12">
+  <div class:list={['mx-auto', narrow ? 'max-w-[780px]' : 'max-w-[1280px]']}>
+    <div
+      class:list={[
+        'grid items-center gap-6',
+        image && 'rounded-panel bg-surface p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] md:gap-8 md:p-8',
+        !image && !narrow && 'rounded-panel bg-surface p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] md:gap-8 md:p-8',
+      ]}
+    >
+      <div class="min-w-0">
+        <PageHeading title={title} lead={image || narrow ? lead : null} compact={compact}>
+          <slot name="actions" />
+        </PageHeading>
+      </div>
+      {!image && !narrow && (lead || Astro.slots.has('lead-action')) && (
+        <div class="flex min-w-0 flex-col items-start gap-4">
+          {lead && <p class="max-w-[52ch] text-lg leading-[1.55] text-muted">{lead}</p>}
+          <slot name="lead-action" />
+        </div>
+      )}
+      {image && (
+        <img
+          src={image}
+          srcset={srcsetFor(image)}
+          sizes="(min-width: 1360px) 535px, (min-width: 1280px) 42vw, (min-width: 1024px) 38vw, (min-width: 768px) 36vw, 100vw"
+          alt={imageAlt}
+          width="1200"
+          height="900"
+          fetchpriority="high"
+          class="aspect-[4/3] w-full rounded-card bg-surface-soft object-cover"
+        />
+      )}
+    </div>
+    {Astro.slots.has('default') && (
+      <div class="mt-4 grid gap-4 lg:mt-6 lg:gap-6">
+        <slot />
+      </div>
+    )}
+  </div>
+</section>

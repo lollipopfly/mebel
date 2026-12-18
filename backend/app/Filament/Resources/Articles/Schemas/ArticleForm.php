@@ -10,6 +10,7 @@ use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Schema;
+use App\Support\ImageUpload;
 
 class ArticleForm
 {
@@ -27,7 +28,7 @@ class ArticleForm
                 RichEditor::make('body')->label('Текст')
                     ->required()
                     ->columnSpanFull(),
-                FileUpload::make('cover')->label('Обложка')->disk('public')->directory('articles')->image()->maxSize(10240),
+                FileUpload::make('cover')->label('Обложка')->disk('public')->directory('articles')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240),
                 TextInput::make('author')->label('Автор'),
                 TextInput::make('seo_title')->label('SEO заголовок'),
                 Textarea::make('seo_description')->label('SEO описание')

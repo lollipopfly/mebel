@@ -1,9 +1,14 @@
+import type { LeadIntent } from './leadIntent'
 import { computed, ref } from 'vue'
 
 export interface LeadPopupContext {
   projectId?: number
   projectTitle?: string
   kind?: 'kitchen' | 'wardrobe'
+  title?: string
+  description?: string
+  intent?: LeadIntent
+  showFiles?: boolean
 }
 
 interface LeadPopupState {

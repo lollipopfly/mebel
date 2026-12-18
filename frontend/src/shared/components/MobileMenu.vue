@@ -27,7 +27,7 @@
         @click="open = false"
       >
         <a class="flex min-h-11 items-center border-b border-line" href="/kuhni/">Кухни</a><a class="flex min-h-11 items-center border-b border-line" href="/shkafy/">Шкафы</a><a class="flex min-h-11 items-center border-b border-line" href="/raboty/">Наши работы</a>
-        <a class="flex min-h-11 items-center border-b border-line" href="/o-nas/">О фабрике</a><a class="flex min-h-11 items-center border-b border-line" href="/kontakty/">Контакты</a>
+        <a class="flex min-h-11 items-center border-b border-line" href="/o-nas/">О нас</a><a class="flex min-h-11 items-center border-b border-line" href="/kontakty/">Контакты</a>
         <Button type="button" styling="primary" size="md" class-name="mt-4 w-full" @click="openLeadPopup">
           Рассчитать стоимость
         </Button>

@@ -125,11 +125,13 @@
 
 <script setup lang="ts">
 import type { HoneypotPayload } from '../../../shared/api/content'
+import type { LeadIntent } from '../../../shared/lib/leadIntent'
 import { ref } from 'vue'
 import Button from '../../../shared/components/Button.vue'
 import Checkbox from '../../../shared/components/Checkbox.vue'
 import Icon from '../../../shared/components/Icon.vue'
 import Input from '../../../shared/components/Input.vue'
+import { LeadIntent as Intent } from '../../../shared/lib/leadIntent'
 import { useLeadForm } from './useLeadForm'
 
 interface Props {
@@ -137,7 +139,7 @@ interface Props {
   honeypot: HoneypotPayload
   kind?: string
   projectId?: number
-  intent?: string
+  intent?: LeadIntent
   submitLabel?: string
   successTitle?: string
   successMessage?: string
@@ -146,7 +148,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   kind: 'consultation',
   projectId: undefined,
-  intent: 'calculation',
+  intent: Intent.Calculation,
   submitLabel: 'Отправить заявку',
   successTitle: 'Спасибо, заявка принята',
   successMessage: 'Свяжемся с вами в рабочее время и уточним следующий шаг.',
