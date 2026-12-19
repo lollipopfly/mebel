@@ -33,6 +33,9 @@ class PagesTable
                 TextColumn::make('h1')
                     ->label('H1 на странице')
                     ->searchable(),
+                TextColumn::make('crumb')
+                    ->label('Хлебные крошки')
+                    ->searchable(),
                 TextColumn::make('cover')
                     ->searchable(),
                 TextColumn::make('sort_order')

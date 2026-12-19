@@ -7,6 +7,7 @@ const pageSchema = z.object({
   template: z.string(),
   title: z.string(),
   h1: z.string(),
+  crumb: z.string(),
   description: z.string(),
   intro: z.string().nullable(),
   blocks: z.record(z.string(), z.unknown()).nullable(),

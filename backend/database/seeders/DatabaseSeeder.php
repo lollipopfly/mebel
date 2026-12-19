@@ -20,6 +20,27 @@ class DatabaseSeeder extends Seeder
             $brandSetting->update(['value'=>$brandValue]);
         }
 
+        $pageCrumbs = [
+            '/' => 'Главная',
+            '/kuhni/' => 'Кухни',
+            '/kuhni/malenkie/' => 'Маленькие кухни',
+            '/kuhni/pryamye/' => 'Прямые кухни',
+            '/kuhni/uglovye/' => 'Угловые кухни',
+            '/shkafy/' => 'Шкафы',
+            '/shkafy/kupe/' => 'Шкафы-купе',
+            '/shkafy/na-balkon/' => 'Шкафы на балкон',
+            '/shkafy/raspashnye/' => 'Распашные шкафы',
+            '/shkafy/uglovye/' => 'Угловые шкафы',
+            '/shkafy/v-prihozhuyu/' => 'Шкафы в прихожую',
+            '/shkafy/vstroennye/' => 'Встроенные шкафы',
+            '/o-nas/' => 'О нас',
+            '/zamer/' => 'Замер',
+            '/dostavka-i-sborka/' => 'Доставка и сборка',
+            '/kontakty/' => 'Контакты',
+            '/otzyvy/' => 'Отзывы',
+            '/privacy/' => 'Политика конфиденциальности',
+            '/consent/' => 'Согласие',
+        ];
         $pages = [
             ['/',null,'home','Мебель на заказ в Саратове и Саратовской области — кухни и шкафы','Мебель на заказ в Саратове и Саратовской области','Кухни и шкафы по индивидуальным размерам в Саратове и Саратовской области. Проекты с ценами, материалы и комплектации. Выезд на замер, доставка и сборка.','Проектируем кухни и шкафы под размеры помещения, привычки семьи и нужное наполнение. Выезжаем в города, посёлки, сёла и деревни области.'],
             ['/kuhni/','/','category','Кухни на заказ в Саратове и области — проекты и цены','Кухни на заказ в Саратове и области','Кухни по индивидуальным размерам в Саратове и области. Прямые, угловые и маленькие: фото проектов, комплектации и цены. Отправьте эскиз для расчёта.','Начнём с вашей планировки: разместим хранение, рабочую поверхность и технику, затем подберём фасады, столешницу и фурнитуру под бюджет.'],
@@ -93,7 +114,7 @@ class DatabaseSeeder extends Seeder
 <h2>6. Политика</h2>
 <p>С <a href="/privacy/">Политикой конфиденциальности</a> я ознакомлен(а).</p>
 HTML;
-        foreach ($pages as $i=>[$path,$parent,$template,$title,$h1,$description,$intro]) Page::firstOrCreate(['path'=>$path], ['parent_path'=>$parent,'template'=>$template,'title'=>$title,'h1'=>$h1,'description'=>$description,'intro'=>$intro,'blocks'=>$topics[$path]??[],'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
+        foreach ($pages as $i=>[$path,$parent,$template,$title,$h1,$description,$intro]) Page::firstOrCreate(['path'=>$path], ['parent_path'=>$parent,'template'=>$template,'title'=>$title,'h1'=>$h1,'crumb'=>$pageCrumbs[$path]??$h1,'description'=>$description,'intro'=>$intro,'blocks'=>$topics[$path]??[],'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
 
         $information = [
             '/o-nas/' => ['О нас — кухни и шкафы на заказ в Саратове и области | Mebel','О нас','Кухни и шкафы по размерам помещения: замер, проект, комплектация и монтаж в Саратове и области. Условия и цену согласуем до заказа.','Заказ начинается с разговора о помещении: какие вещи нужно хранить, какая техника остаётся, где проходят коммуникации и как вы пользуетесь мебелью каждый день.\nПосле предварительного расчёта проводим замер, уточняем проект и фиксируем материалы, фурнитуру, цену и порядок установки.'],
@@ -114,7 +135,7 @@ HTML;
             if ($path === '/zamer/') {
                 $blocks['cta'] = ['action' => 'measurement'];
             }
-            Page::firstOrCreate(['path'=>$path], ['parent_path'=>'/','template'=>$template,'title'=>$title,'h1'=>$h1,'description'=>$intro,'intro'=>$intro,'blocks'=>$blocks,'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>50]);
+            Page::firstOrCreate(['path'=>$path], ['parent_path'=>'/','template'=>$template,'title'=>$title,'h1'=>$h1,'crumb'=>$pageCrumbs[$path]??$h1,'description'=>$intro,'intro'=>$intro,'blocks'=>$blocks,'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>50]);
         }
         $contactPage = Page::where('path', '/kontakty/')->firstOrFail();
         if ($contactPage->is_demo && $contactPage->h1 === 'Обсудим вашу мебель') {
@@ -129,7 +150,7 @@ HTML;
                 'blocks'=>['body'=>"В тестовой версии форма сохраняет имя, телефон, email, сообщение и приложенные файлы в закрытой базе данных. Доступ имеют уполномоченные администраторы.\nПеред публичным запуском владелец утверждает реквизиты оператора, правовые основания, сроки хранения и порядок отзыва согласия."],
             ]);
         }
-        $consentPage = Page::firstOrCreate(['path'=>'/consent/'], ['parent_path'=>'/','template'=>'plain','title'=>'Согласие на обработку персональных данных | Mebel','h1'=>'Согласие на обработку персональных данных','description'=>'Условия обработки данных, которые вы оставляете через формы сайта.','intro'=>'Условия обработки данных, которые вы оставляете через формы сайта.','blocks'=>['body'=>$consentBody],'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>50]);
+        $consentPage = Page::firstOrCreate(['path'=>'/consent/'], ['parent_path'=>'/','template'=>'plain','title'=>'Согласие на обработку персональных данных | Mebel','h1'=>'Согласие на обработку персональных данных','crumb'=>$pageCrumbs['/consent/'],'description'=>'Условия обработки данных, которые вы оставляете через формы сайта.','intro'=>'Условия обработки данных, которые вы оставляете через формы сайта.','blocks'=>['body'=>$consentBody],'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>50]);
         if ($consentPage->is_demo) {
             $consentPage->update(['title'=>'Согласие на обработку персональных данных | Mebel','h1'=>'Согласие на обработку персональных данных','description'=>'Условия обработки данных, которые вы оставляете через формы сайта.','intro'=>'Условия обработки данных, которые вы оставляете через формы сайта.','blocks'=>['body'=>$consentBody]]);
         }

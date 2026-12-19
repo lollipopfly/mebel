@@ -60,6 +60,9 @@ class PageForm
                     ->visible(fn (Get $get): bool => $get('template') !== PageTemplate::Plain->value),
                 TextInput::make('h1')->label('H1 — заголовок на странице')
                     ->required(),
+                TextInput::make('crumb')->label('Название страницы в хлебных крошках')
+                    ->helperText('Короткий пункт меню: например, «Замер» или «Угловые кухни».')
+                    ->required(),
                 Textarea::make('intro')->label('Вступление')
                     ->columnSpanFull()
                     ->visible(fn (Get $get): bool => $get('template') !== PageTemplate::Plain->value),

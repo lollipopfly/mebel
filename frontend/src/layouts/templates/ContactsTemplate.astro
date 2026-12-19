@@ -24,7 +24,7 @@ const serviceArea = [
 ]
 const crumbs = [
   { name: 'Главная', path: '/' },
-  { name: 'Контакты', path },
+  { name: page.crumb, path },
 ]
 const hoursRange = hours.match(/(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})/)
 const isDaily = /ежедневно|без выходных|каждый день/i.test(hours)
