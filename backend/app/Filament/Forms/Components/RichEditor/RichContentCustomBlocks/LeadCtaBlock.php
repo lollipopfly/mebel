@@ -52,6 +52,7 @@ class LeadCtaBlock extends RichContentCustomBlock
     {
         return [
             'measurement' => 'Записаться на замер',
+            'calculation' => 'Рассчитать стоимость',
         ];
     }
 

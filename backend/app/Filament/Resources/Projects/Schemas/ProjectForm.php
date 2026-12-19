@@ -9,7 +9,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\FileUpload;
+use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
 use App\Support\ImageUpload;
@@ -41,7 +41,7 @@ class ProjectForm
                 KeyValue::make('specs')->label('Характеристики')
                     ->columnSpanFull(),
                 Repeater::make('images')->label('Фотографии')->schema([
-                    FileUpload::make('src')->label('Фото')->disk('public')->directory('projects')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240)->required(),
+                    CuratorPicker::make('src')->label('Фото')->directory('projects')->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240)->required(),
                     TextInput::make('alt')->label('Описание фото')->required(),
                     TextInput::make('caption')->label('Подпись'),
                 ])->columnSpanFull(),

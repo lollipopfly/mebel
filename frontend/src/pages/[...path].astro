@@ -90,7 +90,20 @@ const indexable = page
 : ['works', 'blog'].includes(routeKind)
 const crumbs = [
 { name: 'Главная', path: '/' },
+...(routeKind === 'works' ? [{ name: 'Наши работы', path: '/raboty/' }] : []),
+...(routeKind === 'blog' ? [{ name: 'Блог', path: '/blog/' }] : []),
 ]
+const breadcrumbSchema = crumbs.length > 1
+? [{
+    '@type': 'BreadcrumbList',
+    'itemListElement': crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'name': crumb.name,
+      'item': new URL(crumb.path, import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321').toString(),
+    })),
+  }]
+: []
 const canonicalPath = pageNumber > 1 && pager
 ? `${path}?page=${pageNumber}`
 : path
@@ -107,6 +120,7 @@ const canonicalPath = pageNumber > 1 && pager
         site={site}
         image={cover}
         indexable={indexable}
+        schema={breadcrumbSchema}
       >
         <Breadcrumbs items={crumbs} />
         <WorksPage projects={projects} pager={pager} path={path} />
@@ -127,6 +141,7 @@ const canonicalPath = pageNumber > 1 && pager
           site={site}
           image={cover}
           indexable={indexable}
+          schema={breadcrumbSchema}
         >
           <Breadcrumbs items={crumbs} />
           <BlogPage articles={articles} />

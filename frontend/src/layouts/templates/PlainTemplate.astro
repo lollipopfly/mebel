@@ -25,7 +25,9 @@ if (page.parent_path && page.parent_path !== '/') {
     path: page.parent_path,
   })
 }
-crumbs.push({ name: page.h1, path })
+
+crumbs.push({ name: page.crumb, path })
+
 const schema = [
   {
     '@type': 'BreadcrumbList',
@@ -39,6 +41,7 @@ const schema = [
   {
     '@type': 'CollectionPage',
     'name': page.h1,
+    'description': page.description,
     'url': new URL(page.path, origin).toString(),
   },
 ]

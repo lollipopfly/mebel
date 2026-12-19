@@ -5,7 +5,8 @@ namespace App\Filament\Resources\Pages\Schemas;
 use App\Enums\PageTemplate;
 use App\Filament\Forms\Components\RichEditor\RichContentCustomBlocks\LeadCtaBlock;
 use App\Support\ImageUpload;
-use Filament\Forms\Components\FileUpload;
+use Awcodes\Curator\Components\Forms\CuratorPicker;
+use Awcodes\Curator\Components\Forms\RichEditor\AttachCuratorMediaPlugin;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
@@ -54,11 +55,14 @@ class PageForm
                     ->helperText('Описание для поисковых систем. Поисковик может использовать его в сниппете.')
                     ->required()
                     ->columnSpanFull(),
-                FileUpload::make('cover')->label('Обложка страницы и превью ссылки')
+                CuratorPicker::make('cover')->label('Обложка страницы и превью ссылки')
                     ->helperText('На главной влияет только на превью ссылки; на внутренних страницах может показываться и в содержимом.')
-                    ->disk('public')->directory('pages')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240)
+                    ->directory('pages')->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240)
                     ->visible(fn (Get $get): bool => $get('template') !== PageTemplate::Plain->value),
                 TextInput::make('h1')->label('H1 — заголовок на странице')
+                    ->required(),
+                TextInput::make('crumb')->label('Название страницы в хлебных крошках')
+                    ->helperText('Короткий пункт меню: например, «Замер» или «Угловые кухни».')
                     ->required(),
                 Textarea::make('intro')->label('Вступление')
                     ->columnSpanFull()
@@ -71,7 +75,8 @@ class PageForm
                             ->jsHandler('$getEditor()?.chain().focus().setHardBreak().run()')
                             ->icon(Heroicon::ArrowTurnDownLeft),
                     ])
-                    ->enableToolbarButtons(['lineBreak'])
+                    ->plugins([AttachCuratorMediaPlugin::make()->storeMediaIds()])
+                    ->enableToolbarButtons(['lineBreak', 'attachCuratorMedia'])
                     ->visible($hasBody)
                     ->columnSpanFull(),
                 Select::make('cta_action')

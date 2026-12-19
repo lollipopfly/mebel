@@ -16,7 +16,7 @@ const { articles } = Astro.props
 ? (
       <div class="mt-8 grid gap-4 border-t border-line pt-8 lg:mt-12 lg:grid-cols-2 lg:gap-6 xl:gap-6">
         {articles.map((article, index) => (
-          <ListingCard href={`/blog/${article.slug}/`} title={article.title} image={article.cover || '/images/kitchen-hero.jpg'} sizes="(min-width: 1360px) 628px, (min-width: 1024px) 50vw, 100vw" article priority={index === 0}>
+          <ListingCard href={`/blog/${article.slug}/`} title={article.title} image={article.cover || '/images/kitchen-hero.jpg'} alt={article.cover_alt || article.title} sizes="(min-width: 1360px) 628px, (min-width: 1024px) 50vw, 100vw" article priority={index === 0}>
             <p class="mt-2 max-w-[55ch] text-sm leading-6 text-muted">{article.summary}</p>
           </ListingCard>
         ))}

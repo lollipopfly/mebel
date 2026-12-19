@@ -2,7 +2,8 @@
 
 namespace App\Filament\Resources\FurnitureModels\Schemas;
 
-use Filament\Forms\Components\{TextInput, Textarea, TagsInput, KeyValue, Repeater, FileUpload, Toggle};
+use Filament\Forms\Components\{TextInput, Textarea, TagsInput, KeyValue, Repeater, Toggle};
+use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Schemas\Schema;
 use App\Support\ImageUpload;
 
@@ -19,7 +20,7 @@ class FurnitureModelForm
                 TagsInput::make('category_paths')->label('Разделы')->columnSpanFull(),
                 KeyValue::make('specs')->label('Размеры, материалы и параметры')->columnSpanFull(),
                 Repeater::make('images')->label('Фотографии')->schema([
-                    FileUpload::make('src')->label('Фото')->disk('public')->directory('models')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240)->required(),
+                    CuratorPicker::make('src')->label('Фото')->directory('models')->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240)->required(),
                     TextInput::make('alt')->label('Описание фото')->required(),
                     TextInput::make('caption')->label('Подпись'),
                 ])->columnSpanFull(),

@@ -1,5 +1,6 @@
 import type { LeadIntent } from '../../../shared/lib/leadIntent'
 import { LeadIntent as Intent } from '../../../shared/lib/leadIntent'
+import { leadPopupTexts } from '../../../shared/lib/leadPopupTexts'
 
 export interface LeadCtaPreset {
   label: string
@@ -16,6 +17,13 @@ export const infoCtaActions: Record<string, LeadCtaPreset> = {
     description: '',
     intent: Intent.Measurement,
     showFiles: false,
+  },
+  calculation: {
+    label: 'Рассчитать стоимость',
+    title: leadPopupTexts.title,
+    description: leadPopupTexts.description,
+    intent: Intent.Calculation,
+    showFiles: true,
   },
 }
 

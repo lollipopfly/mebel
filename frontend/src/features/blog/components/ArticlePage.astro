@@ -35,7 +35,7 @@ function relatedLabel(link: string) {
       src={article.cover}
       srcset={srcsetFor(article.cover)}
       sizes="(min-width: 1080px) 1024px, 100vw"
-      alt={article.title}
+      alt={article.cover_alt || article.title}
       width="1200"
       height="675"
       fetchpriority="high"

@@ -8,6 +8,7 @@ import LeadPopupTrigger from '../features/leads/components/LeadPopupTrigger.vue'
 import BackToTop from '../shared/components/BackToTop.vue'
 import Footer from '../shared/components/Footer.astro'
 import Header from '../shared/components/Header.astro'
+import { leadPopupTexts } from '../shared/lib/leadPopupTexts'
 import '../styles/global.css'
 
 interface Props {
@@ -97,8 +98,8 @@ ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: t
             client:only="vue"
             sourcePath={Astro.url.pathname}
             honeypot={site.honeypot}
-            title="Рассчитаем стоимость вашей кухни или шкафа"
-            description="Плюс бесплатный 3D-проект к расчёту."
+            title={leadPopupTexts.title}
+            description={leadPopupTexts.description}
             description-emphasis
           />
         </div>

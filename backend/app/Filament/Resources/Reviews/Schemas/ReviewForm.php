@@ -5,7 +5,7 @@ namespace App\Filament\Resources\Reviews\Schemas;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Components\FileUpload;
+use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
 use App\Support\ImageUpload;
@@ -19,7 +19,7 @@ class ReviewForm
                 TextInput::make('author')->label('Автор')
                     ->required(),
                 TextInput::make('city')->label('Город или населённый пункт'),
-                FileUpload::make('avatar')->label('Аватар')->disk('public')->directory('reviews')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(5120),
+                CuratorPicker::make('avatar')->label('Аватар')->directory('reviews')->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(5120),
                 TextInput::make('subject')->label('Предмет отзыва')
                     ->required(),
                 Select::make('rating')->label('Оценка')
