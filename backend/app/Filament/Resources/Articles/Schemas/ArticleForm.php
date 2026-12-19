@@ -8,7 +8,8 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TagsInput;
-use Filament\Forms\Components\FileUpload;
+use Awcodes\Curator\Components\Forms\CuratorPicker;
+use Awcodes\Curator\Components\Forms\RichEditor\AttachCuratorMediaPlugin;
 use Filament\Schemas\Schema;
 use App\Support\ImageUpload;
 
@@ -27,8 +28,10 @@ class ArticleForm
                     ->columnSpanFull(),
                 RichEditor::make('body')->label('Текст')
                     ->required()
-                    ->columnSpanFull(),
-                FileUpload::make('cover')->label('Обложка')->disk('public')->directory('articles')->image()->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240),
+                    ->columnSpanFull()
+                    ->plugins([AttachCuratorMediaPlugin::make()->storeMediaIds()])
+                    ->enableToolbarButtons(['attachCuratorMedia']),
+                CuratorPicker::make('cover')->label('Обложка')->directory('articles')->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240),
                 TextInput::make('author')->label('Автор'),
                 TextInput::make('seo_title')->label('SEO заголовок'),
                 Textarea::make('seo_description')->label('SEO описание')

@@ -16,7 +16,7 @@ const body = String(page.blocks?.body || '').trim()
 const cta = resolveInfoCta(page.blocks)
 const blockCtas = Object.entries(infoCtaActions)
 ---
-<PageHero title={page.h1} lead={page.intro} image={cover}>
+<PageHero title={page.h1} lead={page.intro} image={cover} imageAlt={page.cover_alt || ''}>
   {cta && (
     <HeroLeadButton
       slot="lead-action"

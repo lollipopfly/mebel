@@ -5,7 +5,19 @@ interface Props {
   faqs: { question: string, answer: string }[]
 }
 
-const { faqs } = Astro.props;
+const { faqs } = Astro.props
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    'name': question,
+    'acceptedAnswer': {
+      '@type': 'Answer',
+      'text': answer,
+    },
+  })),
+}).replace(/</g, '\\u003C');
 ---
 
 {faqs.length > 0 && (
@@ -13,6 +25,7 @@ const { faqs } = Astro.props;
     class="px-4 py-12 lg:px-6 lg:py-16 xl:px-8 xl:py-24"
     aria-labelledby="faq-title"
   >
+    <script type="application/ld+json" set:html={faqSchema} />
     <div
       data-reveal
       class="mx-auto grid max-w-[1280px] gap-8 xl:grid-cols-[.72fr_1.28fr] xl:gap-16"

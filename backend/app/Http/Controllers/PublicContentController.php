@@ -6,14 +6,38 @@ use App\Models\{Page, Project, Article, Review, Faq, Setting, Redirect, Furnitur
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Spatie\Honeypot\Honeypot;
 
 class PublicContentController extends Controller
 {
-    private function mediaUrl(?string $path): ?string
+    private function mediaUrl(mixed $value): ?string
     {
-        if (!$path || str_starts_with($path, '/') || str_starts_with($path, 'http')) return $path;
-        return url('/media/'.$path);
+        if ($value === null || $value === '') return null;
+
+        if (is_int($value) || (is_string($value) && ctype_digit($value))) {
+            $path = DB::table('curator')->where('id', (int) $value)->value('path');
+            return $path ? url('/media/'.$path) : null;
+        }
+
+        if (! is_string($value)) return null;
+        if (str_starts_with($value, '/') || str_starts_with($value, 'http')) return $value;
+        return url('/media/'.$value);
+    }
+
+    private function richMedia(string $html): string
+    {
+        return preg_replace_callback('#<img\b[^>]*>#i', function (array $matches): string {
+            $tag = $matches[0];
+            if (! preg_match('/\bdata-id=(["\'])(\d+)\1/i', $tag, $idMatch)) return $tag;
+            $path = DB::table('curator')->where('id', (int) $idMatch[2])->value('path');
+            if (! $path) return $tag;
+            $url = e(url('/media/'.$path));
+            if (preg_match('/\bsrc=(["\']).*?\1/i', $tag)) {
+                return preg_replace('/\bsrc=(["\']).*?\1/i', 'src="'.$url.'"', $tag, 1);
+            }
+            return preg_replace('/^<img\b/i', '<img src="'.$url.'"', $tag, 1);
+        }, $html) ?? $html;
     }
 
     private function projectData(Project $project): array
@@ -26,12 +50,27 @@ class PublicContentController extends Controller
         return $data;
     }
 
+    private function mediaAlt(mixed $value): ?string
+    {
+        if (is_int($value) || (is_string($value) && ctype_digit($value))) {
+            $alt = DB::table('curator')->where('id', (int) $value)->value('alt');
+            return filled($alt) ? (string) $alt : null;
+        }
+
+        return null;
+    }
+
     private function pageData(Page $page): array
     {
         $data = $page->toArray();
         unset($data['body']);
+        $data['cover_alt'] = $this->mediaAlt($data['cover']);
         $data['cover'] = $this->mediaUrl($data['cover']);
-        $data['blocks'] = (object) ($data['blocks'] ?? []);
+        $blocks = $data['blocks'] ?? [];
+        if (is_array($blocks) && is_string($blocks['body'] ?? null)) {
+            $blocks['body'] = $this->richMedia($blocks['body']);
+        }
+        $data['blocks'] = (object) $blocks;
         return $data;
     }
 
@@ -161,13 +200,13 @@ class PublicContentController extends Controller
 
     public function articles(): JsonResponse
     {
-        return $this->cached('articles', fn () => Article::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderByDesc('published_at')->limit(24)->get()->map(function ($article) { $data=$article->toArray(); $data['cover']=$this->mediaUrl($data['cover']); return $data; }));
+        return $this->cached('articles', fn () => Article::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderByDesc('published_at')->limit(24)->get()->map(function ($article) { $data=$article->toArray(); $data['cover_alt']=$this->mediaAlt($data['cover']); $data['cover']=$this->mediaUrl($data['cover']); $data['body']=$this->richMedia((string)($data['body']??'')); return $data; }));
     }
 
     public function article(string $slug): JsonResponse
     {
         $article = Article::query()->where('slug',$slug)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
-        $data=$article->toArray(); $data['cover']=$this->mediaUrl($data['cover']);
+        $data=$article->toArray(); $data['cover_alt']=$this->mediaAlt($data['cover']); $data['cover']=$this->mediaUrl($data['cover']); $data['body']=$this->richMedia((string)($data['body']??''));
         return response()->json($data)->header('Cache-Control','public, max-age=30');
     }
 }
