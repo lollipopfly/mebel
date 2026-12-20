@@ -63,7 +63,8 @@ class NotifyLeadByTelegram implements ShouldQueue
         $kind = match ($lead->kind) {
             'kitchen' => 'Кухня',
             'wardrobe' => 'Шкаф',
-            default => 'Консультация',
+            null, '', 'consultation' => 'Консультация',
+            default => (string) $lead->kind,
         };
         $intent = match ($lead->form_intent) {
             'home_3d' => '3D-проект на главной',

@@ -11,6 +11,41 @@ use Spatie\Honeypot\Honeypot;
 
 class PublicContentController extends Controller
 {
+    private ?array $categories = null;
+
+    private function categories(): array
+    {
+        if ($this->categories === null) {
+            $this->categories = Page::query()
+                ->where('template', 'category')
+                ->where('published', true)
+                ->when(app()->isProduction(), fn ($q) => $q->where('is_demo', false))
+                ->orderBy('sort_order')
+                ->get()
+                ->keyBy('path')
+                ->all();
+        }
+
+        return $this->categories;
+    }
+
+    private function directionLabel(Project $project): ?string
+    {
+        $categories = $this->categories();
+
+        foreach ($project->category_paths ?? [] as $path) {
+            $page = $categories[$path] ?? null;
+            $rootPath = $page && $page->parent_path && $page->parent_path !== '/'
+                ? $page->parent_path
+                : $path;
+            $root = $categories[$rootPath] ?? null;
+
+            if ($root) return $root->crumb;
+        }
+
+        return null;
+    }
+
     private function mediaUrl(mixed $value): ?string
     {
         if ($value === null || $value === '') return null;
@@ -47,6 +82,7 @@ class PublicContentController extends Controller
             $image['src'] = $this->mediaUrl($image['src'] ?? null);
             return $image;
         }, $data['images'] ?? []);
+        $data['direction_label'] = $this->directionLabel($project);
         return $data;
     }
 
@@ -109,11 +145,33 @@ class PublicContentController extends Controller
     public function site(): JsonResponse
     {
         abort_if(app()->isProduction() && Setting::query()->where('is_demo',true)->exists(), 503, 'Демонстрационные настройки не заменены');
-        $response = $this->cached('site', fn () => [
-            'settings'=>Setting::query()->pluck('value','key'),
-            'reviews'=>Review::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['id','author','city','avatar','rating','subject','body','project_id','is_demo'])->map(fn ($review) => $this->reviewData($review)),
-            'faqs'=>Faq::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['page_path','question','answer']),
-        ]);
+        $response = $this->cached('site', function () {
+            $categories = collect($this->categories());
+            $byParent = $categories->groupBy('parent_path');
+            $directions = $categories
+                ->where('parent_path', '/')
+                ->map(fn ($page) => [
+                    'path' => $page->path,
+                    'crumb' => $page->crumb,
+                    'h1' => $page->h1,
+                    'intro' => $page->intro,
+                    'cover' => $this->mediaUrl($page->cover),
+                    'cover_alt' => $this->mediaAlt($page->cover),
+                    'children' => ($byParent[$page->path] ?? collect())
+                        ->map(fn ($child) => ['path' => $child->path, 'crumb' => $child->crumb])
+                        ->values()
+                        ->all(),
+                ])
+                ->values()
+                ->all();
+
+            return [
+                'settings'=>Setting::query()->pluck('value','key'),
+                'reviews'=>Review::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['id','author','city','avatar','rating','subject','body','project_id','is_demo'])->map(fn ($review) => $this->reviewData($review)),
+                'faqs'=>Faq::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['page_path','question','answer']),
+                'directions'=>$directions,
+            ];
+        });
         $data = $response->getData(true);
         $data['honeypot'] = app(Honeypot::class)->toArray();
 

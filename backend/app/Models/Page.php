@@ -37,7 +37,16 @@ class Page extends Model {
     }
     protected static function booted(): void {
         static::updating(function (Page $page) {
-            if ($page->isDirty('path')) Redirect::record($page->getOriginal('path'), $page->path);
+            if ($page->isDirty('path')) {
+                $old = $page->getOriginal('path');
+                $new = $page->path;
+                Redirect::record($old, $new);
+                Project::query()->get()->each(function (Project $project) use ($old, $new) {
+                    $paths = $project->category_paths ?? [];
+                    $updated = array_map(fn ($path) => $path === $old ? $new : $path, $paths);
+                    if ($updated !== $paths) $project->update(['category_paths' => $updated]);
+                });
+            }
         });
         static::saved(fn () => Cache::put('public:version', microtime(true), 120));
         static::deleted(fn () => Cache::put('public:version', microtime(true), 120));

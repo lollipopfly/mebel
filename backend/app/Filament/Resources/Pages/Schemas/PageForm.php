@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Pages\Schemas;
 
 use App\Enums\PageTemplate;
 use App\Filament\Forms\Components\RichEditor\RichContentCustomBlocks\LeadCtaBlock;
+use App\Models\Page;
 use App\Support\ImageUpload;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Awcodes\Curator\Components\Forms\RichEditor\AttachCuratorMediaPlugin;
@@ -39,7 +40,20 @@ class PageForm
                     ->required()
                     ->live(),
                 TextInput::make('slug')->label('Адрес (slug)'),
-                TextInput::make('parent_path')->label('Родительский раздел'),
+                Select::make('parent_path')
+                    ->label('Родительский раздел')
+                    ->options(fn (): array => [
+                        '/' => 'Верхний уровень (корень)',
+                        ...Page::query()
+                            ->where('template', PageTemplate::Category->value)
+                            ->where('parent_path', '/')
+                            ->orderBy('sort_order')
+                            ->pluck('crumb', 'path')
+                            ->all(),
+                    ])
+                    ->native(false)
+                    ->required(fn (Get $get): bool => trim((string) $get('path')) !== '/')
+                    ->default('/'),
                 Select::make('template')->label('Шаблон страницы')
                     ->helperText('Определяет, как отрисуется страница: главная, о нас, контакты, каталог или текстовая страница.')
                     ->options(PageTemplate::options())

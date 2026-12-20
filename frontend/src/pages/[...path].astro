@@ -120,7 +120,7 @@ const canonicalPath = pageNumber > 1 && pager
         schema={breadcrumbSchema}
       >
         <Breadcrumbs items={crumbs} />
-        <WorksPage projects={projects} pager={pager} path={path} />
+        <WorksPage projects={projects} pager={pager} path={path} directions={site.directions} />
         <ThreeDProjectSection
           path={path}
           honeypot={site.honeypot}

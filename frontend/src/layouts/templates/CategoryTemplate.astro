@@ -31,14 +31,17 @@ const crumbs = [
   { name: 'Главная', path: '/' },
 ]
 
-if (page.parent_path && page.parent_path !== '/') {
+const parent = pages.find(item => item.path === page.parent_path)
+
+if (page.parent_path && page.parent_path !== '/' && parent) {
   crumbs.push({
-    name: page.parent_path.startsWith('/kuhni') ? 'Кухни' : 'Шкафы',
+    name: parent.crumb,
     path: page.parent_path,
   })
 }
 
 crumbs.push({ name: page.crumb, path: page.path })
+const direction = isDirection ? page : parent
 
 const canonicalPath = pageNumber > 1 && pager ? `${path}?page=${pageNumber}` : path
 const schema = [
@@ -87,7 +90,7 @@ const schema = [
   <ThreeDProjectSection
     path={path}
     honeypot={site.honeypot}
-    kind={path.startsWith('/kuhni') ? 'kitchen' : 'wardrobe'}
+    kind={direction?.crumb}
     phone={String(brand.phone || '')}
     hours={String(brand.hours || '')}
   />

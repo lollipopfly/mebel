@@ -1,21 +1,20 @@
 ---
-import type { Article } from '../../../shared/api/content'
+import type { Article, Site } from '../../../shared/api/content'
 import Button from '../../../shared/components/Button.vue'
 import PageHeading from '../../../shared/components/PageHeading.astro'
 import { srcsetFor } from '../../../shared/lib/images'
 
 interface Props {
   article: Article
+  directions: Site['directions']
 }
-const { article } = Astro.props
+const { article, directions } = Astro.props
 const date = article.published_at?.slice(0, 10)
 
 function relatedLabel(link: string) {
-  return link.startsWith('/kuhni')
-    ? 'Посмотреть кухни'
-    : link.startsWith('/shkafy')
-      ? 'Посмотреть шкафы'
-      : 'Подробнее об условиях'
+  const direction = directions.find(item => link.startsWith(item.path))
+
+  return direction ? `Посмотреть ${direction.crumb.toLowerCase()}` : 'Подробнее об условиях'
 }
 ---
 

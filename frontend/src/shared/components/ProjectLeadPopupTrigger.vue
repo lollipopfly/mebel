@@ -23,7 +23,7 @@ import Button from './Button.vue'
 interface Props {
   projectId: number
   projectTitle: string
-  kind: 'kitchen' | 'wardrobe'
+  kind?: string
   ctaPlacement: string
 }
 

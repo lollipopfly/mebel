@@ -74,11 +74,11 @@
 
       <div class="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
         <Button
-          href="/kuhni/"
+          href="/raboty/"
           styling="primary"
           size="md"
         >
-          Перейти в каталог
+          Смотреть работы
         </Button>
         <Button
           type="button"

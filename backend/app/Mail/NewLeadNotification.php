@@ -55,7 +55,8 @@ class NewLeadNotification extends Mailable
         return match ($this->lead->kind) {
             'kitchen' => 'Кухня',
             'wardrobe' => 'Шкаф',
-            default => 'Консультация',
+            null, '', 'consultation' => 'Консультация',
+            default => (string) $this->lead->kind,
         };
     }
 

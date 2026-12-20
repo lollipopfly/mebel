@@ -83,7 +83,7 @@ const schema = crumbs.length
     <ThreeDProjectSection
       path={path}
       honeypot={site.honeypot}
-      kind={project.kind}
+      kind={project.direction_label || undefined}
       projectId={project.id}
       phone={String(brand.phone || '')}
       hours={String(brand.hours || '')}

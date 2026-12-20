@@ -1,5 +1,5 @@
 ---
-import type { Project, ProjectPage } from '../../../shared/api/content'
+import type { Project, ProjectPage, Site } from '../../../shared/api/content'
 import PageHeading from '../../../shared/components/PageHeading.astro'
 import Pagination from '../../../shared/components/Pagination.astro'
 import ProjectGrid from './ProjectGrid.astro'
@@ -8,14 +8,19 @@ interface Props {
   projects: Project[]
   pager: ProjectPage | null
   path: string
+  directions: Site['directions']
 }
-const { projects, pager, path } = Astro.props
+const { projects, pager, path, directions } = Astro.props
+const directionNames = directions.map(direction => direction.crumb.toLowerCase())
+const lead = directionNames.length
+  ? `${directionNames[0].charAt(0).toUpperCase()}${directionNames[0].slice(1)}${directionNames.length > 1 ? ` и ${directionNames.slice(1).join(', ')}` : ''} по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость комплектации.`
+  : 'Мебель по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость комплектации.'
 ---
 
 <section class="px-4 pt-8 lg:px-6 lg:pt-12 xl:px-8 xl:pt-16">
   <div class="mx-auto max-w-[1280px] border-b border-line pb-8 lg:pb-12">
-    <PageHeading title="Наши работы" lead="Кухни и шкафы по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость комплектации." />
+    <PageHeading title="Наши работы" lead={lead} />
   </div>
 </section>
-<ProjectGrid projects={projects} title="Кухни и шкафы" portfolio />
+<ProjectGrid projects={projects} title="Проекты" portfolio />
 {pager && <Pagination path={path} current={pager.current_page} last={pager.last_page} />}

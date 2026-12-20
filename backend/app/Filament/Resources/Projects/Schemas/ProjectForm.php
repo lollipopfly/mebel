@@ -7,11 +7,12 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\KeyValue;
-use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Repeater;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
+use App\Enums\PageTemplate;
+use App\Models\Page;
 use App\Support\ImageUpload;
 
 class ProjectForm
@@ -22,13 +23,6 @@ class ProjectForm
             ->components([
                 TextInput::make('slug')->label('Адрес (slug)')
                     ->required(),
-                Select::make('kind')->label('Тип мебели')
-                    ->options([
-                        'kitchen' => 'Кухня',
-                        'wardrobe' => 'Шкаф',
-                    ])
-                    ->native(false)
-                    ->required(),
                 TextInput::make('title')->label('Заголовок')
                     ->required(),
                 Textarea::make('summary')->label('Краткое описание')
@@ -36,7 +30,26 @@ class ProjectForm
                     ->columnSpanFull(),
                 Textarea::make('story')->label('История проекта')
                     ->columnSpanFull(),
-                TagsInput::make('category_paths')->label('Разделы')
+                Select::make('category_paths')
+                    ->label('Категории')
+                    ->multiple()
+                    ->searchable()
+                    ->native(false)
+                    ->options(function (): array {
+                        $categories = Page::query()
+                            ->where('template', PageTemplate::Category->value)
+                            ->orderBy('sort_order')
+                            ->get();
+                        $options = [];
+                        foreach ($categories->where('parent_path', '/') as $parent) {
+                            $options[$parent->path] = $parent->crumb;
+                            foreach ($categories->where('parent_path', $parent->path) as $child) {
+                                $options[$child->path] = $parent->crumb.' → '.$child->crumb;
+                            }
+                        }
+                        return $options;
+                    })
+                    ->helperText('Родительский раздел добавится автоматически.')
                     ->columnSpanFull(),
                 KeyValue::make('specs')->label('Характеристики')
                     ->columnSpanFull(),
@@ -61,7 +74,7 @@ class ProjectForm
                     ->required(),
                 Toggle::make('show_on_home')
                     ->label('Показывать на главной')
-                    ->helperText('Рекомендуется 3 кухни и 3 шкафа, максимум 6 проектов.')
+                    ->helperText('Показываются в блоке проектов на главной, максимум 6.')
                     ->default(false),
                 Toggle::make('indexable')->label('Разрешить индексацию')
                     ->required(),

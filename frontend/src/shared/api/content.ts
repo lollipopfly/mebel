@@ -38,6 +38,7 @@ const projectSchema = z.object({
   price_includes: z.string().nullable(),
   seo_title: z.string().nullable(),
   seo_description: z.string().nullable(),
+  direction_label: z.string().nullable().optional().default(null),
   published: z.boolean(),
   show_on_home: z.boolean().default(false),
   indexable: z.boolean(),
@@ -90,6 +91,18 @@ const siteSchema = z.object({
     page_path: z.string(),
     question: z.string(),
     answer: z.string(),
+  })),
+  directions: z.array(z.object({
+    path: z.string(),
+    crumb: z.string(),
+    h1: z.string(),
+    intro: z.string().nullable().optional().default(null),
+    cover: z.string().nullable().optional().default(null),
+    cover_alt: z.string().nullable().optional().default(null),
+    children: z.array(z.object({
+      path: z.string(),
+      crumb: z.string(),
+    })),
   })),
   honeypot: honeypotSchema,
 })
