@@ -11,8 +11,7 @@ use Filament\Forms\Components\Repeater;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
-use App\Enums\PageTemplate;
-use App\Models\Page;
+use App\Models\Category;
 use App\Support\ImageUpload;
 
 class ProjectForm
@@ -30,26 +29,15 @@ class ProjectForm
                     ->columnSpanFull(),
                 Textarea::make('story')->label('История проекта')
                     ->columnSpanFull(),
-                Select::make('category_paths')
+                Select::make('categories')
                     ->label('Категории')
+                    ->relationship('categories', 'crumb', modifyQueryUsing: fn ($query) => $query->with('parent'))
+                    ->getOptionLabelFromRecordUsing(fn (Category $record): string => $record->parent ? '— '.$record->crumb : $record->crumb)
                     ->multiple()
                     ->searchable()
+                    ->preload()
                     ->native(false)
-                    ->options(function (): array {
-                        $categories = Page::query()
-                            ->where('template', PageTemplate::Category->value)
-                            ->orderBy('sort_order')
-                            ->get();
-                        $options = [];
-                        foreach ($categories->where('parent_path', '/') as $parent) {
-                            $options[$parent->path] = $parent->crumb;
-                            foreach ($categories->where('parent_path', $parent->path) as $child) {
-                                $options[$child->path] = $parent->crumb.' → '.$child->crumb;
-                            }
-                        }
-                        return $options;
-                    })
-                    ->helperText('Родительский раздел добавится автоматически.')
+                    ->helperText('Можно выбрать несколько категорий. Родительская категория подтягивает проекты подкатегорий автоматически.')
                     ->columnSpanFull(),
                 KeyValue::make('specs')->label('Характеристики')
                     ->columnSpanFull(),

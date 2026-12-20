@@ -7,7 +7,6 @@ enum PageTemplate: string
     case Home = 'home';
     case About = 'about';
     case Contacts = 'contacts';
-    case Category = 'category';
     case Info = 'info';
     case Plain = 'plain';
 

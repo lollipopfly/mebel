@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Filament\Resources\Categories\Schemas;
+
+use App\Models\Category;
+use App\Support\ImageUpload;
+use Awcodes\Curator\Components\Forms\CuratorPicker;
+use Filament\Forms\Components\KeyValue;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Schema;
+
+class CategoryForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                TextInput::make('path')->label('Адрес категории')
+                    ->required()
+                    ->unique(ignoreRecord: true),
+                TextInput::make('slug')->label('Slug'),
+                Select::make('parent_id')
+                    ->label('Родительская категория')
+                    ->helperText('Оставьте пустым для верхнего уровня. Поддерживаются два уровня.')
+                    ->options(fn (?Category $record = null): array => Category::query()
+                        ->whereNull('parent_id')
+                        ->when($record, fn ($query) => $query->where('id', '!=', $record->id))
+                        ->orderBy('sort_order')
+                        ->pluck('crumb', 'id')
+                        ->all())
+                    ->native(false)
+                    ->searchable(),
+                TextInput::make('title')->label('SEO Title')
+                    ->required(),
+                Textarea::make('description')->label('SEO Description')
+                    ->required()
+                    ->columnSpanFull(),
+                CuratorPicker::make('cover')->label('Обложка категории')
+                    ->directory('categories')->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240),
+                TextInput::make('h1')->label('H1 — заголовок на странице')
+                    ->required(),
+                TextInput::make('crumb')->label('Название в хлебных крошках')
+                    ->helperText('Например, «Кухни» или «Угловые кухни».')
+                    ->required(),
+                Textarea::make('intro')->label('Вступление')
+                    ->columnSpanFull(),
+                KeyValue::make('blocks')->label('Содержимое блоков')
+                    ->helperText('Например: title, body, question, answer.')
+                    ->columnSpanFull(),
+                TextInput::make('sort_order')->label('Порядок')
+                    ->required()
+                    ->numeric()
+                    ->default(0),
+                Toggle::make('published')->label('Опубликовано')
+                    ->required(),
+                Toggle::make('indexable')->label('Разрешить индексацию')
+                    ->required(),
+                Toggle::make('is_demo')->label('Демонстрационные данные')
+                    ->default(true)
+                    ->required(),
+            ]);
+    }
+}

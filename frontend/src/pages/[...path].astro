@@ -25,6 +25,8 @@ let pager: ProjectPage | null = null
 let routeKind = 'page'
 let status = 200
 const pageNumber = Number(Astro.url.searchParams.get('page') || 1)
+const rawCategory = (Astro.url.searchParams.get('category') || '').replace(/^\/+|\/+$/g, '')
+const activeCategory = rawCategory ? `/${rawCategory}/` : ''
 
 try {
   if (!Number.isInteger(pageNumber) || pageNumber < 1)
@@ -32,7 +34,17 @@ try {
   site = await api.site()
   if (path === '/raboty/') {
     routeKind = 'works'
-    pager = await api.projectsPage(pageNumber)
+    const knownCategories = new Set(
+      site.directions.flatMap(direction => [
+        direction.path,
+        ...direction.children.map(child => child.path),
+      ]),
+    )
+    const categoryPath = activeCategory && knownCategories.has(activeCategory)
+      ? activeCategory
+      : ''
+
+    pager = await api.projectsPage(pageNumber, categoryPath || undefined)
     projects = pager.data
   }
  else if (path === '/blog/') {
@@ -44,7 +56,7 @@ try {
 
     if (page.template === 'category') {
       const result = await Promise.all([
-        api.pages(),
+        api.categories(),
         api.projectsPage(pageNumber, path),
       ])
 
@@ -101,9 +113,12 @@ const breadcrumbSchema = crumbs.length > 1
     })),
   }]
 : []
-const canonicalPath = pageNumber > 1 && pager
-? `${path}?page=${pageNumber}`
-: path
+const worksCategory = routeKind === 'works' && activeCategory ? activeCategory.replace(/^\/|\/$/g, '') : ''
+const canonicalPath = routeKind === 'works' && worksCategory
+  ? path
+  : pageNumber > 1 && pager
+    ? `${path}?page=${pageNumber}`
+    : path
 ---
 
 {status === 200 && site
@@ -120,7 +135,13 @@ const canonicalPath = pageNumber > 1 && pager
         schema={breadcrumbSchema}
       >
         <Breadcrumbs items={crumbs} />
-        <WorksPage projects={projects} pager={pager} path={path} directions={site.directions} />
+        <WorksPage
+          projects={projects}
+          pager={pager}
+          path={path}
+          directions={site.directions}
+          activeCategory={activeCategory}
+        />
         <ThreeDProjectSection
           path={path}
           honeypot={site.honeypot}

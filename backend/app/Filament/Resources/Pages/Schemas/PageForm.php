@@ -4,11 +4,9 @@ namespace App\Filament\Resources\Pages\Schemas;
 
 use App\Enums\PageTemplate;
 use App\Filament\Forms\Components\RichEditor\RichContentCustomBlocks\LeadCtaBlock;
-use App\Models\Page;
 use App\Support\ImageUpload;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Awcodes\Curator\Components\Forms\RichEditor\AttachCuratorMediaPlugin;
-use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\RichEditor\RichEditorTool;
@@ -42,25 +40,17 @@ class PageForm
                 TextInput::make('slug')->label('Адрес (slug)'),
                 Select::make('parent_path')
                     ->label('Родительский раздел')
-                    ->options(fn (): array => [
-                        '/' => 'Верхний уровень (корень)',
-                        ...Page::query()
-                            ->where('template', PageTemplate::Category->value)
-                            ->where('parent_path', '/')
-                            ->orderBy('sort_order')
-                            ->pluck('crumb', 'path')
-                            ->all(),
-                    ])
+                    ->options(['/' => 'Верхний уровень (корень)'])
                     ->native(false)
                     ->required(fn (Get $get): bool => trim((string) $get('path')) !== '/')
                     ->default('/'),
                 Select::make('template')->label('Шаблон страницы')
-                    ->helperText('Определяет, как отрисуется страница: главная, о нас, контакты, каталог или текстовая страница.')
+                    ->helperText('Определяет, как отрисуется страница: главная, о нас, контакты или текстовая страница.')
                     ->options(PageTemplate::options())
                     ->native(false)
                     ->live()
                     ->required()
-                    ->default(PageTemplate::Category->value)
+                    ->default(PageTemplate::Info->value)
                     ->visible(fn (Get $get): bool => trim((string) $get('path')) !== '/'),
                 TextInput::make('title')->label('SEO Title')
                     ->helperText('Заголовок вкладки браузера и страницы в поиске. Не путайте с H1 на самой странице.')
@@ -114,9 +104,6 @@ class PageForm
                     ->collapsible()
                     ->itemLabel(fn (array $state): ?string => $state['question'] ?? null)
                     ->visible($hasFaq)
-                    ->columnSpanFull(),
-                KeyValue::make('blocks')->label('Содержимое блоков')
-                    ->visible(fn (Get $get): bool => $get('template') === PageTemplate::Category->value)
                     ->columnSpanFull(),
                 TextInput::make('sort_order')->label('Порядок')
                     ->required()

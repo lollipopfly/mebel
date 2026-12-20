@@ -25,7 +25,6 @@ const projectSchema = z.object({
   title: z.string(),
   summary: z.string(),
   story: z.string().nullable(),
-  category_paths: z.array(z.string()).nullable(),
   specs: z.record(z.string(), z.unknown()).nullable(),
   images: z.array(z.object({
     src: z.string(),
@@ -148,6 +147,7 @@ export const api = {
   site: () => get('site', siteSchema),
   pages: () => get('pages', z.array(pageSchema)),
   page: (path: string) => get(`page?path=${encodeURIComponent(path)}`, pageSchema),
+  categories: () => get('categories', z.array(pageSchema)),
   projects: (path?: string) => get(`projects${path
     ? `?path=${encodeURIComponent(path)}`
     : ''}`, z.array(projectSchema)),

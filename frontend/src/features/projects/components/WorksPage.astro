@@ -9,18 +9,56 @@ interface Props {
   pager: ProjectPage | null
   path: string
   directions: Site['directions']
+  activeCategory: string
 }
-const { projects, pager, path, directions } = Astro.props
+const { projects, pager, path, directions, activeCategory } = Astro.props
 const directionNames = directions.map(direction => direction.crumb.toLowerCase())
 const lead = directionNames.length
   ? `${directionNames[0].charAt(0).toUpperCase()}${directionNames[0].slice(1)}${directionNames.length > 1 ? ` и ${directionNames.slice(1).join(', ')}` : ''} по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость комплектации.`
   : 'Мебель по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость комплектации.'
+const categoryValue = (categoryPath: string) => categoryPath.replace(/^\/|\/$/g, '')
+const filterLinks = [
+  { href: path, label: 'Все', active: !activeCategory },
+  ...directions.flatMap((direction) => {
+    const directionValue = categoryValue(direction.path)
+
+    return [
+      { href: `${path}?category=${encodeURIComponent(directionValue)}`, label: direction.crumb, active: activeCategory === direction.path },
+      ...direction.children.map(child => ({
+        href: `${path}?category=${encodeURIComponent(categoryValue(child.path))}`,
+        label: child.crumb,
+        active: activeCategory === child.path,
+      })),
+    ]
+  }),
+]
+const query = activeCategory
+  ? `category=${encodeURIComponent(categoryValue(activeCategory))}`
+  : ''
 ---
 
 <section class="px-4 pt-8 lg:px-6 lg:pt-12 xl:px-8 xl:pt-16">
   <div class="mx-auto max-w-[1280px] border-b border-line pb-8 lg:pb-12">
     <PageHeading title="Наши работы" lead={lead} />
+    {directions.length > 0 && (
+      <nav aria-label="Фильтр работ по категориям" class="mt-6 flex flex-wrap gap-2">
+        {filterLinks.map(link => (
+          <a
+            href={link.href}
+            aria-current={link.active ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-medium transition-colors duration-short',
+              link.active
+                ? 'border-accent bg-accent text-on-dark'
+                : 'border-control-border bg-surface text-ink hover:border-accent hover:text-accent',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    )}
   </div>
 </section>
 <ProjectGrid projects={projects} title="Проекты" portfolio />
-{pager && <Pagination path={path} current={pager.current_page} last={pager.last_page} />}
+{pager && <Pagination path={path} current={pager.current_page} last={pager.last_page} query={query} />}
