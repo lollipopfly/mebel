@@ -1,5 +1,5 @@
 ---
-import type { FurnitureModel, Page, Project, ProjectPage, Site } from '../shared/api/content'
+import type { Page, Project, ProjectPage, Site } from '../shared/api/content'
 import AboutTemplate from './templates/AboutTemplate.astro'
 import CategoryTemplate from './templates/CategoryTemplate.astro'
 import ContactsTemplate from './templates/ContactsTemplate.astro'
@@ -13,7 +13,6 @@ interface Props {
   path: string
   pages?: Page[]
   projects?: Project[]
-  models?: FurnitureModel[]
   pager?: ProjectPage | null
   pageNumber?: number
 }
@@ -23,7 +22,6 @@ const {
   path,
   pages = [],
   projects = [],
-  models = [],
   pager = null,
   pageNumber = 1,
 } = Astro.props
@@ -42,7 +40,6 @@ const template = page.template === 'home'
     path={path}
     pages={pages}
     projects={projects}
-    models={models}
     pager={pager}
     pageNumber={pageNumber}
   />

@@ -71,7 +71,6 @@ class NotifyLeadByTelegram implements ShouldQueue
             'header_calc' => 'Расчёт в шапке',
             'calculation' => 'Расчёт стоимости(через контент)',
             'project_request' => 'Заявка по проекту',
-            'model_request' => 'Заявка по модели',
             'contact' => 'Контактная форма',
             'measurement' => 'Замер',
             default => 'Расчёт стоимости',

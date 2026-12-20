@@ -31,7 +31,7 @@ class LeadController extends Controller
             ],
             'contact_method'=>['required',Rule::in(['phone','messenger'])],
             'kind'=>['nullable',Rule::in(['kitchen','wardrobe','consultation'])],
-            'form_intent'=>['nullable',Rule::in(['calculation','header_calc','home_3d','3d_project','catalog_help','project_request','model_request','contact','measurement'])],
+            'form_intent'=>['nullable',Rule::in(['calculation','header_calc','home_3d','3d_project','catalog_help','project_request','contact','measurement'])],
             'message'=>'nullable|string|max:3000', 'source_path'=>'required|string|max:255',
             'project_id'=>'nullable|integer|exists:projects,id', 'consent'=>'accepted',
             'consent_version'=>'required|string|max:30',

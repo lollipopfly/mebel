@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Page, Project, Article, Review, Faq, Setting, Redirect, FurnitureModel};
+use App\Models\{Page, Project, Article, Review, Faq, Setting, Redirect};
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -101,7 +101,6 @@ class PublicContentController extends Controller
             return [
                 ...$visible(Page::query())->get(['path','updated_at'])->map(fn ($item) => ['path'=>$item->path,'lastmod'=>$item->updated_at?->toDateString()])->all(),
                 ...$visible(Project::query())->get(['slug','updated_at'])->map(fn ($item) => ['path'=>'/raboty/'.$item->slug.'/','lastmod'=>$item->updated_at?->toDateString()])->all(),
-                ...$visible(FurnitureModel::query())->get(['slug','updated_at'])->map(fn ($item) => ['path'=>'/modeli/'.$item->slug.'/','lastmod'=>$item->updated_at?->toDateString()])->all(),
                 ...$visible(Article::query())->get(['slug','updated_at'])->map(fn ($item) => ['path'=>'/blog/'.$item->slug.'/','lastmod'=>$item->updated_at?->toDateString()])->all(),
             ];
         });
@@ -170,32 +169,6 @@ class PublicContentController extends Controller
     {
         $project = Project::query()->where('slug',$slug)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
         return response()->json($this->projectData($project))->header('Cache-Control','public, max-age=30');
-    }
-
-    public function models(Request $request): JsonResponse
-    {
-        $path = $request->query('path');
-        return $this->cached('models:'.($path ?: 'all'), function () use ($path) {
-            $query = FurnitureModel::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order');
-            if ($path) $query->whereJsonContains('category_paths',$path);
-            return $query->limit(24)->get()->map(fn ($model) => $this->modelData($model));
-        });
-    }
-
-    public function model(string $slug): JsonResponse
-    {
-        $model = FurnitureModel::query()->where('slug',$slug)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
-        return response()->json($this->modelData($model))->header('Cache-Control','public, max-age=30');
-    }
-
-    private function modelData(FurnitureModel $model): array
-    {
-        $data = $model->toArray();
-        $data['images'] = array_map(function ($image) {
-            $image['src'] = $this->mediaUrl($image['src'] ?? null);
-            return $image;
-        }, $data['images'] ?? []);
-        return $data;
     }
 
     public function articles(): JsonResponse

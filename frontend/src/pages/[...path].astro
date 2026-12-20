@@ -1,5 +1,5 @@
 ---
-import type { Article, FurnitureModel, Page, Project, ProjectPage, Site } from '../shared/api/content'
+import type { Article, Page, Project, ProjectPage, Site } from '../shared/api/content'
 import BlogPage from '../features/blog/components/BlogPage.astro'
 import ThreeDProjectSection from '../features/leads/components/ThreeDProjectSection.astro'
 import WorksPage from '../features/projects/components/WorksPage.astro'
@@ -20,7 +20,6 @@ let site: Site | null = null
 let page: Page | null = null
 let pages: Page[] = []
 let projects: Project[] = []
-let models: FurnitureModel[] = []
 let articles: Article[] = []
 let pager: ProjectPage | null = null
 let routeKind = 'page'
@@ -47,13 +46,11 @@ try {
       const result = await Promise.all([
         api.pages(),
         api.projectsPage(pageNumber, path),
-        api.models(path),
       ])
 
       pages = result[0]
       pager = result[1]
       projects = pager.data
-      models = result[2]
     }
   }
 }
@@ -155,7 +152,6 @@ const canonicalPath = pageNumber > 1 && pager
             path={path}
             pages={pages}
             projects={projects}
-            models={models}
             pager={pager}
             pageNumber={pageNumber}
           />

@@ -1,27 +1,27 @@
 ---
-import type { FurnitureModel, Project } from '../api/content'
+import type { Project } from '../api/content'
 import DetailSpecs from './DetailSpecs.astro'
 import Gallery from './Gallery.vue'
 import PageHeading from './PageHeading.astro'
 
-type Props = { item: Project, type: 'project' } | { item: FurnitureModel, type: 'model' }
-const props = Astro.props
-const { item } = props
-const project = props.type === 'project' ? props.item : null
+interface Props {
+  item: Project
+}
+const { item } = Astro.props
 const kind = item.kind === 'kitchen' ? 'Кухня' : 'Шкаф'
 ---
 
-<section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24" data-project-id={project?.id}>
+<section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24" data-project-id={item.id}>
   <div class="mx-auto max-w-[1280px]">
-    <PageHeading title={item.title} lead={item.summary} label={`${project ? 'Проект' : 'Модель'} / ${kind}`} />
+    <PageHeading title={item.title} lead={item.summary} label={`Проект / ${kind}`} />
     <div class="mt-6 grid items-start gap-6 lg:mt-8 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] xl:gap-8">
       <Gallery client:load images={item.images || []} />
-      <DetailSpecs item={item} project={project} />
+      <DetailSpecs item={item} />
     </div>
-    {project?.story && (
+    {item.story && (
       <section class="mt-12 grid gap-4 border-t border-line pt-6 lg:mt-16 lg:grid-cols-[.65fr_1fr] lg:gap-8 lg:pt-8" aria-labelledby="project-story-title">
         <h2 id="project-story-title" class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl">О проекте</h2>
-        <p class="max-w-[65ch] text-base leading-7 whitespace-pre-line text-muted">{project.story}</p>
+        <p class="max-w-[65ch] text-base leading-7 whitespace-pre-line text-muted">{item.story}</p>
       </section>
     )}
   </div>

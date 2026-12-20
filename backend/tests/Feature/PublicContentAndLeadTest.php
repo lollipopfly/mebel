@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Jobs\NotifyLead;
 use App\Jobs\NotifyLeadByTelegram;
 use App\Mail\NewLeadNotification;
-use App\Models\{Lead, Page, Project, FurnitureModel, Setting, User};
+use App\Models\{Lead, Page, Project, Setting, User};
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request as ClientRequest;
@@ -270,21 +270,12 @@ class PublicContentAndLeadTest extends TestCase
         $this->assertTrue(collect($this->getJson('/api/v1/pages')->json())->contains(fn ($row) => $row['h1'] === 'Угловые кухни для проверки'));
     }
 
-    public function test_model_is_available_only_when_published(): void
-    {
-        $this->seed(DatabaseSeeder::class);
-        $slug = 'kuhnya-svetlye-fasady';
-        $this->getJson('/api/v1/models/'.$slug)->assertOk()->assertJsonPath('price_type', 'request');
-        FurnitureModel::where('slug', $slug)->firstOrFail()->update(['published' => false]);
-        $this->getJson('/api/v1/models/'.$slug)->assertNotFound();
-    }
-
     public function test_admin_can_open_editor_but_regular_user_cannot(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);
         $visitor = User::factory()->create(['is_admin' => false]);
-        $this->actingAs($admin)->get('/admin/furniture-models/create')->assertOk();
-        $this->actingAs($visitor)->get('/admin/furniture-models/create')->assertForbidden();
+        $this->actingAs($admin)->get('/admin/projects/create')->assertOk();
+        $this->actingAs($visitor)->get('/admin/projects/create')->assertForbidden();
     }
 
     public function test_project_catalog_has_distinct_linkable_pages(): void

@@ -24,8 +24,8 @@
 
 1. Laravel/Filament сохраняет редакторские записи в БД. Модели и миграции находятся в `backend/app/Models/` и `backend/database/migrations/`, формы и таблицы админки — в `backend/app/Filament/Resources/`.
 2. `backend/app/Http/Controllers/PublicContentController.php` выдаёт данные в `/api/v1/*`. Astro получает их серверным клиентом `frontend/src/shared/api/content.ts`, валидирует Zod и строит HTML на каждый запрос.
-3. `frontend/src/pages/index.astro` строит главную; `frontend/src/pages/raboty/[slug].astro`, `frontend/src/pages/modeli/[slug].astro` и `frontend/src/pages/blog/[slug].astro` обслуживают детали записей. `frontend/src/pages/[...path].astro` обслуживает категории, информационные страницы и списки работ и блога. Маршруты обрабатывают завершающий слеш и старые адреса; общий экран 404/503 — `frontend/src/shared/components/ErrorPage.astro`. Общая разметка, метаданные и JSON-LD — `frontend/src/layouts/Base.astro`. Локально Astro работает на `http://127.0.0.1:4321/`, Laravel и Filament — на `http://127.0.0.1:8000/`. `/api/lead` должен оставаться маршрутом Astro. Корень Laravel перенаправляет на `FRONTEND_URL` только при прямом обращении к Laravel.
-4. Публичный фронтенд организован по функциям сайта: `frontend/src/features/` содержит `home`, `catalog`, `projects`, `models`, `blog`, `info`, `leads`; общие компоненты, клиент API и вспомогательный код находятся в `frontend/src/shared/`. Статичные секции, шапка и остальные элементы написаны на Astro; Vue применяется для мобильного меню, формы, галереи и кнопки «Наверх». Keen Slider используется в `frontend/src/shared/components/Gallery.vue`. `ClientRouter` в `frontend/src/layouts/Base.astro` обеспечивает переходы по внутренним ссылкам без полной перезагрузки; клиентские обработчики аналитики находятся в `frontend/src/shared/lib/analytics-client.ts` и запускаются на `astro:page-load`. Визуальные токены находятся в `frontend/src/styles/global.css`, локальные SVG-иконки — в `frontend/src/shared/components/Icon.astro` для статичной разметки и `Icon.vue` внутри Vue-островов.
+3. `frontend/src/pages/index.astro` строит главную; `frontend/src/pages/raboty/[slug].astro` и `frontend/src/pages/blog/[slug].astro` обслуживают детали записей. `frontend/src/pages/[...path].astro` обслуживает категории, информационные страницы и списки работ и блога. Маршруты обрабатывают завершающий слеш и старые адреса; общий экран 404/503 — `frontend/src/shared/components/ErrorPage.astro`. Общая разметка, метаданные и JSON-LD — `frontend/src/layouts/Base.astro`. Локально Astro работает на `http://127.0.0.1:4321/`, Laravel и Filament — на `http://127.0.0.1:8000/`. `/api/lead` должен оставаться маршрутом Astro. Корень Laravel перенаправляет на `FRONTEND_URL` только при прямом обращении к Laravel.
+4. Публичный фронтенд организован по функциям сайта: `frontend/src/features/` содержит `home`, `catalog`, `projects`, `blog`, `info`, `leads`; общие компоненты, клиент API и вспомогательный код находятся в `frontend/src/shared/`. Статичные секции, шапка и остальные элементы написаны на Astro; Vue применяется для мобильного меню, формы, галереи и кнопки «Наверх». Keen Slider используется в `frontend/src/shared/components/Gallery.vue`. `ClientRouter` в `frontend/src/layouts/Base.astro` обеспечивает переходы по внутренним ссылкам без полной перезагрузки; клиентские обработчики аналитики находятся в `frontend/src/shared/lib/analytics-client.ts` и запускаются на `astro:page-load`. Визуальные токены находятся в `frontend/src/styles/global.css`, локальные SVG-иконки — в `frontend/src/shared/components/Icon.astro` для статичной разметки и `Icon.vue` внутри Vue-островов.
 5. Изображения демоверсии находятся в `frontend/public/images/`. `frontend/src/shared/lib/images.ts` строит `srcset`; загруженные администратором фото отдаёт `backend/app/Http/Controllers/MediaController.php` с WebP-вариантами.
 
 ## Организация фронтенда по функциям
@@ -40,7 +40,6 @@ frontend/src/
 │   ├── home/            # Главная
 │   ├── catalog/         # Направления и категории
 │   ├── projects/        # Список и карточки работ
-│   ├── models/          # Карточки моделей
 │   ├── blog/            # Список и статьи
 │   ├── info/            # Информационные страницы
 │   └── leads/           # Контактный блок и форма заявки
@@ -98,7 +97,6 @@ frontend/src/
 
 - `Page`: главная `/`, направления `/kuhni/` и `/shkafy/`, десять категорий и семь информационных страниц: `/o-nas/`, `/zamer/`, `/dostavka-i-sborka/`, `/kontakty/`, `/otzyvy/`, `/privacy/`, `/consent/`. Начальный набор маршрутов задан в `backend/database/seeders/DatabaseSeeder.php`.
 - `Project`: `/raboty/` и `/raboty/{slug}/`; каталог разбит на страницы по 12 карточек. В демоверсии семь проектов. Для главной редактор выбирает до шести опубликованных записей флагом `show_on_home`; порядок задаётся `sort_order`.
-- `FurnitureModel`: `/modeli/{slug}/`; в демоверсии две модели.
 - `Article`: `/blog/` и `/blog/{slug}/`; в демоверсии одна статья с ссылками на коммерческие разделы.
 - `Review`, `Faq`, `Setting`, `Lead`, `Redirect` отвечают за отзывы, вопросы, настройки, заявки и историю URL.
 
@@ -119,7 +117,7 @@ frontend/src/
 - Не создавайте страницы под синонимы, размеры, материалы, цвета или города автоматически. Энгельс и Балаково остаются кандидатами до проверки спроса, реальных условий и отдельного содержания. Слова «купить», «цена», «фото», «недорого» сами по себе не повод исключать запрос; чужое происхождение, поиск заявок исполнителем и неподтверждённые материалы/услуги не становятся целевыми ключами.
 - `PUBLIC_INDEXABLE=false` закрывает локальный сайт и оставляет sitemap пустым. В production API скрывает записи `is_demo`; наличие демонстрационных настроек блокирует выдачу сайта. Перед индексацией требуется снять демонстрационные флаги после проверки реальных данных и установить фактический HTTPS `PUBLIC_SITE_URL`.
 - Публичные списки кэшируются в Laravel на 60 секунд с версионированным ключом, который обновляется при сохранении редакторской модели; HTTP-ответы имеют `max-age=30`. Для нескольких процессов нужен общий cache store.
-- Изменение `Page.path` или `slug` проекта, модели либо статьи создаёт прямой редирект со старого URL. Проверяйте canonical, sitemap и внутренние ссылки при работе с адресами.
+- Изменение `Page.path` или `slug` проекта либо статьи создаёт прямой редирект со старого URL. Проверяйте canonical, sitemap и внутренние ссылки при работе с адресами.
 - Яндекс Метрика включается только в production через `PUBLIC_ANALYTICS_ENABLED=true` и `PUBLIC_METRIKA_ID`. Уже есть события открытия/начала/результата формы и просмотра/расчёта проекта. Контакты и содержимое заявки в события не отправляются.
 - Подробные правила SEO и блока проектов находятся в [SEO.md](SEO.md).
 

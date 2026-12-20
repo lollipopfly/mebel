@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\{Page, Project, Article, Review, Faq, Setting, FurnitureModel};
+use App\Models\{Page, Project, Article, Review, Faq, Setting};
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -170,10 +170,6 @@ HTML;
                 $project->update(['price_includes' => 'Мебель, согласованная фурнитура, доставка и сборка']);
             }
         }
-        foreach ([
-            ['kuhnya-svetlye-fasady','Кухня со светлыми фасадами','kitchen',['/kuhni/','/kuhni/pryamye/'],'/images/kitchen-hero.jpg','Прямая композиция с закрытым хранением и местом для встроенной техники.'],
-            ['shkaf-s-razdvizhnymi-dveryami','Шкаф с раздвижными дверями','wardrobe',['/shkafy/','/shkafy/kupe/'],'/images/wardrobe.jpg','Секции для одежды и белья с раздвижными дверями, которые не занимают проход.'],
-        ] as $i=>[$slug,$title,$kind,$paths,$image,$summary]) FurnitureModel::firstOrCreate(['slug'=>$slug], ['title'=>$title,'kind'=>$kind,'summary'=>$summary,'category_paths'=>$paths,'specs'=>['Размеры'=>'Под размеры помещения','Материалы'=>'Выбираются при расчёте'],'images'=>[['src'=>$image,'alt'=>$title,'caption'=>'Пример конфигурации']],'price'=>null,'price_type'=>'request','price_includes'=>'Корпус, фасады, фурнитура и согласованные работы','published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
         foreach ([['Анна К.','Саратов','Кухня',5,'Понравилось, что на этапе проекта показали разные варианты хранения. Мы смогли сравнить комплектации и выбрать удобную для нашей семьи.',1],['Дмитрий М.','Энгельс','Шкаф в прихожую',5,'При замере обсудили проход и расположение дверей. В итоге осталось место для обуви и крупной верхней одежды.',4],['Елена С.','Балаково','Монтаж кухни',5,'Перед установкой ещё раз сверили состав заказа. После сборки показали, как регулировать дверцы и ухаживать за поверхностями.',2],['Ольга П.','Саратов','Шкаф-купе',5,'Понравилось, что проект уточнили по месту установки. Шкаф собрали без лишних зазоров, а полки и штанги расположили так, как мы обсуждали.',4]] as $i=>[$author,$city,$subject,$rating,$body,$projectId]) Review::firstOrCreate(['author'=>$author], ['city'=>$city,'subject'=>$subject,'rating'=>$rating,'body'=>$body,'project_id'=>$projectId,'published'=>true,'is_demo'=>true,'sort_order'=>$i]);
         $faqGroups = [
             '/' => [

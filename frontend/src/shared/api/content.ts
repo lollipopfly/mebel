@@ -49,28 +49,6 @@ const projectPageSchema = z.object({
   last_page: z.number(),
   total: z.number(),
 })
-const furnitureModelSchema = z.object({
-  id: z.number(),
-  slug: z.string(),
-  kind: z.string(),
-  title: z.string(),
-  summary: z.string(),
-  category_paths: z.array(z.string()).nullable(),
-  specs: z.record(z.string(), z.unknown()).nullable(),
-  images: z.array(z.object({
-    src: z.string(),
-    alt: z.string(),
-    caption: z.string().optional(),
-  })).nullable(),
-  price: z.number().nullable(),
-  price_type: z.string(),
-  price_includes: z.string().nullable(),
-  seo_title: z.string().nullable(),
-  seo_description: z.string().nullable(),
-  published: z.boolean(),
-  indexable: z.boolean(),
-  updated_at: z.string(),
-})
 const articleSchema = z.object({
   id: z.number(),
   slug: z.string(),
@@ -119,7 +97,6 @@ const siteSchema = z.object({
 export type Page = z.infer<typeof pageSchema>
 export type Project = z.infer<typeof projectSchema>
 export type ProjectPage = z.infer<typeof projectPageSchema>
-export type FurnitureModel = z.infer<typeof furnitureModelSchema>
 export type Article = z.infer<typeof articleSchema>
 export type Review = z.infer<typeof reviewSchema>
 export type HoneypotPayload = z.infer<typeof honeypotSchema>
@@ -166,10 +143,6 @@ export const api = {
     ? `&path=${encodeURIComponent(path)}`
     : ''}`, projectPageSchema),
   project: (slug: string) => get(`projects/${encodeURIComponent(slug)}`, projectSchema),
-  models: (path?: string) => get(`models${path
-    ? `?path=${encodeURIComponent(path)}`
-    : ''}`, z.array(furnitureModelSchema)),
-  model: (slug: string) => get(`models/${encodeURIComponent(slug)}`, furnitureModelSchema),
   articles: () => get('articles', z.array(articleSchema)),
   article: (slug: string) => get(`articles/${encodeURIComponent(slug)}`, articleSchema),
   redirect: (path: string) => get(`redirect?path=${encodeURIComponent(path)}`, z.object({

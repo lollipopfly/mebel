@@ -5,7 +5,6 @@ export enum LeadIntent {
   ThreeDProject = '3d_project',
   CatalogHelp = 'catalog_help',
   ProjectRequest = 'project_request',
-  ModelRequest = 'model_request',
   Contact = 'contact',
   Measurement = 'measurement',
 }
