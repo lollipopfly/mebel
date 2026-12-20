@@ -1,21 +1,26 @@
 ---
+import { CtaPlacement } from '../lib/ctaPlacement'
 import Button from './Button.vue'
 import MobileMenu from './MobileMenu.vue'
 
+interface DirectionLink {
+  path: string
+  crumb: string
+}
 interface Props {
   brand: string
   phone: string
+  directions: DirectionLink[]
 }
-const { brand, phone } = Astro.props
+const { brand, phone, directions } = Astro.props
 const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
 const path = Astro.url.pathname
 const links = [
-  ['/kuhni/', 'Кухни'],
-  ['/shkafy/', 'Шкафы'],
+  ...directions.map(direction => [direction.path, direction.crumb] as const),
   ['/raboty/', 'Наши работы'],
   ['/o-nas/', 'О нас'],
   ['/kontakty/', 'Контакты'],
-];
+] as const;
 ---
 
 <header class="fixed inset-x-0 top-0 z-30 h-[60px] border-b border-line bg-canvas lg:h-16 xl:h-[72px]">
@@ -49,14 +54,14 @@ const links = [
     </nav>
     <a
       href={phoneHref}
-      data-cta-placement="header"
+      data-cta-placement={CtaPlacement.Header}
       class="ml-auto hidden whitespace-nowrap text-sm font-medium text-ink hover:text-accent lg:inline xl:ml-6"
     >
       {phone}
     </a>
     <Button
       href={phoneHref}
-      data-cta-placement="header"
+      data-cta-placement={CtaPlacement.Header}
       styling="secondary"
       size="sm"
       className="ml-auto h-11 lg:hidden"
@@ -65,6 +70,6 @@ const links = [
     </Button>
     <slot name="lead-action" />
     <slot name="lead-popup" />
-    <MobileMenu client:load phone={phone} />
+    <MobileMenu client:load phone={phone} directions={directions} />
   </div>
 </header>

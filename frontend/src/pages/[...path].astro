@@ -1,8 +1,6 @@
 ---
-import type { Article, FurnitureModel, Page, Project, ProjectPage, Site } from '../shared/api/content'
+import type { Article, Page, Project, ProjectPage, Site } from '../shared/api/content'
 import BlogPage from '../features/blog/components/BlogPage.astro'
-import ThreeDProjectSection from '../features/leads/components/ThreeDProjectSection.astro'
-import WorksPage from '../features/projects/components/WorksPage.astro'
 import Base from '../layouts/Base.astro'
 import PageRenderer from '../layouts/PageRenderer.astro'
 import { api, ApiError } from '../shared/api/content'
@@ -20,7 +18,6 @@ let site: Site | null = null
 let page: Page | null = null
 let pages: Page[] = []
 let projects: Project[] = []
-let models: FurnitureModel[] = []
 let articles: Article[] = []
 let pager: ProjectPage | null = null
 let routeKind = 'page'
@@ -31,29 +28,25 @@ try {
   if (!Number.isInteger(pageNumber) || pageNumber < 1)
     throw new ApiError(404, 'Некорректная страница')
   site = await api.site()
-  if (path === '/raboty/') {
-    routeKind = 'works'
-    pager = await api.projectsPage(pageNumber)
-    projects = pager.data
-  }
- else if (path === '/blog/') {
+  if (path === '/blog/') {
     routeKind = 'blog'
     articles = await api.articles()
   }
  else {
     page = await api.page(path)
 
-    if (page.template === 'category') {
+    if (page.template === 'works') {
+      projects = await api.projects()
+    }
+    else if (page.template === 'category') {
       const result = await Promise.all([
-        api.pages(),
+        api.categories(),
         api.projectsPage(pageNumber, path),
-        api.models(path),
       ])
 
       pages = result[0]
       pager = result[1]
       projects = pager.data
-      models = result[2]
     }
   }
 }
@@ -76,21 +69,12 @@ try {
 }
 if (status !== 200)
 Astro.response.status = status
-const brand = site?.settings.brand || {}
-const title
-  = page?.title
-    || (routeKind === 'works'
-    ? 'Наши работы — кухни и шкафы на заказ | Mebel'
-    : 'Полезные статьи о кухнях и шкафах | Mebel')
-const description
-  = page?.description || 'Проекты мебели по размерам для Саратова и Саратовской области.'
+const title = page?.title || 'Полезные статьи о кухнях и шкафах | Mebel'
+const description = page?.description || 'Проекты мебели по размерам для Саратова и Саратовской области.'
 const cover = page?.cover || '/images/kitchen-hero.jpg'
-const indexable = page
-? page.indexable
-: ['works', 'blog'].includes(routeKind)
+const indexable = page ? page.indexable : routeKind === 'blog'
 const crumbs = [
 { name: 'Главная', path: '/' },
-...(routeKind === 'works' ? [{ name: 'Наши работы', path: '/raboty/' }] : []),
 ...(routeKind === 'blog' ? [{ name: 'Блог', path: '/blog/' }] : []),
 ]
 const breadcrumbSchema = crumbs.length > 1
@@ -105,13 +89,13 @@ const breadcrumbSchema = crumbs.length > 1
   }]
 : []
 const canonicalPath = pageNumber > 1 && pager
-? `${path}?page=${pageNumber}`
-: path
+  ? `${path}?page=${pageNumber}`
+  : path
 ---
 
 {status === 200 && site
 ? (
-  routeKind === 'works'
+  routeKind === 'blog'
     ? (
       <Base
         title={title}
@@ -123,44 +107,22 @@ const canonicalPath = pageNumber > 1 && pager
         schema={breadcrumbSchema}
       >
         <Breadcrumbs items={crumbs} />
-        <WorksPage projects={projects} pager={pager} path={path} />
-        <ThreeDProjectSection
-          path={path}
-          honeypot={site.honeypot}
-          phone={String(brand.phone || '')}
-          hours={String(brand.hours || '')}
-        />
+        <BlogPage articles={articles} />
       </Base>
     )
-    : routeKind === 'blog'
+    : page
       ? (
-        <Base
-          title={title}
-          description={description}
-          path={canonicalPath}
+        <PageRenderer
           site={site}
-          image={cover}
-          indexable={indexable}
-          schema={breadcrumbSchema}
-        >
-          <Breadcrumbs items={crumbs} />
-          <BlogPage articles={articles} />
-        </Base>
+          page={page}
+          path={path}
+          pages={pages}
+          projects={projects}
+          pager={pager}
+          pageNumber={pageNumber}
+        />
       )
-      : page
-        ? (
-          <PageRenderer
-            site={site}
-            page={page}
-            path={path}
-            pages={pages}
-            projects={projects}
-            models={models}
-            pager={pager}
-            pageNumber={pageNumber}
-          />
-        )
-        : null
+      : null
 )
 : (
   <ErrorPage status={status === 404

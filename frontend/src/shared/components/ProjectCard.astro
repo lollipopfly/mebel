@@ -1,5 +1,7 @@
 ---
 import type { Project } from '../api/content'
+import type { CtaPlacement } from '../lib/ctaPlacement'
+import { CtaPlacement as CtaPlacementValue } from '../lib/ctaPlacement'
 import { formatRuDateWithSuffix } from '../lib/dates'
 import { srcsetFor } from '../lib/images'
 import ProjectLeadPopupTrigger from './ProjectLeadPopupTrigger.vue'
@@ -8,22 +10,19 @@ interface Props {
   project: Project
   sizes?: string
   priority?: boolean
-  ctaPlacement?: string
+  ctaPlacement?: CtaPlacement
 }
 
 const {
   project,
   sizes = '(min-width: 1280px) 416px, (min-width: 768px) 50vw, 100vw',
   priority = false,
-  ctaPlacement = 'project_card',
+  ctaPlacement = CtaPlacementValue.ProjectCard,
 } = Astro.props
 const href = `/raboty/${project.slug}/`
 const image = project.images?.[0]
-const imageSrc = image?.src
-  || (project.kind === 'kitchen'
-    ? '/images/kitchen-hero.jpg'
-    : '/images/wardrobe.jpg')
-const kind = project.kind === 'kitchen' ? 'Кухня' : 'Шкаф'
+const imageSrc = image?.src || '/images/kitchen-hero.jpg'
+const kind = project.direction_label || 'Проект'
 const dimensions = String(project.specs?.['Размеры'] || '')
 const materials = String(project.specs?.['Материалы и наполнение'] || project.summary)
 const price = project.price
@@ -88,7 +87,7 @@ const priceDate = formatRuDateWithSuffix(priceDateIso)
           client:load
           projectId={project.id}
           projectTitle={project.title}
-          kind={project.kind === 'kitchen' ? 'kitchen' : 'wardrobe'}
+          kind={project.direction_label || undefined}
           ctaPlacement={ctaPlacement}
         />
         <span class="inline-flex min-h-11 items-center gap-2 text-xs leading-[1.45] text-muted transition-colors duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-on-dark-muted">

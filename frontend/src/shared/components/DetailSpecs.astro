@@ -1,21 +1,19 @@
 ---
-import type { FurnitureModel, Project } from '../api/content'
+import type { Project } from '../api/content'
 import { formatRuDateWithSuffix } from '../lib/dates'
 import Button from './Button.vue'
 
 interface Props {
-  item: Project | FurnitureModel
-  project: Project | null
+  item: Project
 }
-const { item, project } = Astro.props
+const { item } = Astro.props
 const specs = Object.entries(item.specs || {})
-const priceDate = project?.price_date?.slice(0, 10) || ''
+const priceDate = item.price_date?.slice(0, 10) || ''
 const formattedPriceDate = formatRuDateWithSuffix(priceDate)
 ---
 
 <section class="min-w-0 rounded-panel bg-surface p-6 xl:p-8" aria-labelledby="detail-specs-title">
   <h2 id="detail-specs-title" class="font-display text-3xl font-[350] leading-tight tracking-[-.025em]">Комплектация</h2>
-  {!project && <p class="mt-4 text-sm leading-6 text-muted">Размеры, материалы и наполнение уточняем по вашему плану и при замере. Итоговый состав фиксируем в расчёте.</p>}
   {specs.length > 0 && (
     <dl class="mt-6 border-t border-line">
       {specs.map(([key, value]) => (
@@ -28,20 +26,20 @@ const formattedPriceDate = formatRuDateWithSuffix(priceDate)
   )}
   <div class="mt-6">
     <p class="font-display text-3xl font-[350] leading-tight tracking-[-.03em] tabular-nums">{item.price ? `${item.price.toLocaleString('ru-RU')} ₽` : 'По расчёту'}</p>
-    {project && item.price && priceDate && formattedPriceDate && (
+    {item.price && priceDate && formattedPriceDate && (
       <p class="mt-2 text-sm leading-5 text-muted">Цена комплектации на <time datetime={priceDate}>{formattedPriceDate}</time>.</p>
     )}
-    {project && !item.price && <p class="mt-2 text-sm leading-5 text-muted">Стоимость зависит от размеров и комплектации.</p>}
+    {!item.price && <p class="mt-2 text-sm leading-5 text-muted">Стоимость зависит от размеров и комплектации.</p>}
     {item.price_includes && <p class="mt-2 text-sm leading-6 text-muted">{item.price_includes}</p>}
     <Button
       href="#raschet"
       styling="primary"
       size="md"
       className="mt-6"
-      data-analytics={project ? 'project_calculate_click' : undefined}
-      data-project-id={project?.id}
+      data-analytics="project_calculate_click"
+      data-project-id={item.id}
     >
-      {project ? 'Рассчитать похожий проект' : 'Рассчитать эту конфигурацию'}
+      Рассчитать похожий проект
     </Button>
   </div>
 </section>

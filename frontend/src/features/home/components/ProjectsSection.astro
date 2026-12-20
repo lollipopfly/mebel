@@ -2,6 +2,7 @@
 import type { Project } from '../../../shared/api/content'
 import Button from '../../../shared/components/Button.vue'
 import ProjectCard from '../../../shared/components/ProjectCard.astro'
+import { CtaPlacement } from '../../../shared/lib/ctaPlacement'
 
 interface Props {
   projects: Project[]
@@ -22,7 +23,7 @@ const { projects } = Astro.props
           id="projects-title"
           class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] md:text-4xl xl:text-5xl"
         >
-          Проекты кухонь и шкафов
+          Проекты по индивидуальным размерам
         </h2>
         <p class="mt-4 max-w-[58ch] text-base leading-7 text-muted">
           Размеры, материалы и стоимость комплектаций. Рассчитаем похожий проект по вашим размерам.
@@ -37,7 +38,7 @@ const { projects } = Astro.props
             <ProjectCard
               project={project}
               sizes="(min-width: 1280px) 416px, (min-width: 768px) 50vw, 100vw"
-              ctaPlacement="home_projects"
+              ctaPlacement={CtaPlacement.HomeProjects}
             />
           ))}
         </div>

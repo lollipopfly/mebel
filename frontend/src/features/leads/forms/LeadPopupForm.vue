@@ -147,7 +147,7 @@ interface Props {
   sourcePath: string
   honeypot: HoneypotPayload
   projectId?: number
-  kind?: 'kitchen' | 'wardrobe'
+  kind?: string
   intent?: LeadIntent
   showFiles?: boolean
 }

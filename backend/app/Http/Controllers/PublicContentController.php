@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Page, Project, Article, Review, Faq, Setting, Redirect, FurnitureModel};
+use App\Models\{Page, Category, Project, Article, Review, Faq, Setting, Redirect};
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -11,6 +11,50 @@ use Spatie\Honeypot\Honeypot;
 
 class PublicContentController extends Controller
 {
+    private ?array $categoryList = null;
+
+    private function categoryMap(): array
+    {
+        if ($this->categoryList === null) {
+            $this->categoryList = Category::query()
+                ->with('parent')
+                ->where('published', true)
+                ->when(app()->isProduction(), fn ($q) => $q->where('is_demo', false))
+                ->orderBy('sort_order')
+                ->get()
+                ->keyBy('path')
+                ->all();
+        }
+
+        return $this->categoryList;
+    }
+
+    private function directionLabel(Project $project): ?string
+    {
+        $project->loadMissing('categories.parent');
+
+        foreach ($project->categories as $category) {
+            return $category->parent?->crumb ?: $category->crumb;
+        }
+
+        return null;
+    }
+
+    private function filterByCategory($query, ?string $path)
+    {
+        if (! $path) return $query;
+
+        $category = $this->categoryMap()[$path] ?? null;
+        if (! $category) return $query->whereRaw('0 = 1');
+
+        return $query->whereHas('categories', function ($query) use ($category) {
+            $query->where('categories.id', $category->id);
+            if ($category->parent_id === null) {
+                $query->orWhere('categories.parent_id', $category->id);
+            }
+        });
+    }
+
     private function mediaUrl(mixed $value): ?string
     {
         if ($value === null || $value === '') return null;
@@ -47,6 +91,12 @@ class PublicContentController extends Controller
             $image['src'] = $this->mediaUrl($image['src'] ?? null);
             return $image;
         }, $data['images'] ?? []);
+        $data['direction_label'] = $this->directionLabel($project);
+        $data['category_paths'] = $project->categories->pluck('path')->values()->all();
+        if (is_array($data['specs'] ?? null) && array_is_list($data['specs'])) {
+            $data['specs'] = (object) $data['specs'];
+        }
+        unset($data['categories']);
         return $data;
     }
 
@@ -72,6 +122,34 @@ class PublicContentController extends Controller
         }
         $data['blocks'] = (object) $blocks;
         return $data;
+    }
+
+    private function categoryData(Category $category): array
+    {
+        $blocks = $category->blocks ?? [];
+        if (is_string($blocks['body'] ?? null)) {
+            $blocks['body'] = $this->richMedia($blocks['body']);
+        }
+
+        return [
+            'id' => $category->id,
+            'path' => $category->path,
+            'slug' => $category->slug,
+            'parent_path' => $category->parent?->path ?: '/',
+            'template' => 'category',
+            'title' => $category->title,
+            'h1' => $category->h1,
+            'crumb' => $category->crumb,
+            'description' => $category->description,
+            'intro' => $category->intro,
+            'blocks' => (object) $blocks,
+            'faq' => (array) ($blocks['faq'] ?? []),
+            'cover' => $this->mediaUrl($category->cover),
+            'cover_alt' => $this->mediaAlt($category->cover),
+            'published' => $category->published,
+            'indexable' => $category->indexable,
+            'updated_at' => $category->updated_at,
+        ];
     }
 
     private function reviewData(Review $review): array
@@ -100,8 +178,8 @@ class PublicContentController extends Controller
             $visible = fn ($query) => $query->where('published', true)->where('indexable', true)->when(app()->isProduction(), fn ($q) => $q->where('is_demo', false));
             return [
                 ...$visible(Page::query())->get(['path','updated_at'])->map(fn ($item) => ['path'=>$item->path,'lastmod'=>$item->updated_at?->toDateString()])->all(),
+                ...$visible(Category::query())->get(['path','updated_at'])->map(fn ($item) => ['path'=>$item->path,'lastmod'=>$item->updated_at?->toDateString()])->all(),
                 ...$visible(Project::query())->get(['slug','updated_at'])->map(fn ($item) => ['path'=>'/raboty/'.$item->slug.'/','lastmod'=>$item->updated_at?->toDateString()])->all(),
-                ...$visible(FurnitureModel::query())->get(['slug','updated_at'])->map(fn ($item) => ['path'=>'/modeli/'.$item->slug.'/','lastmod'=>$item->updated_at?->toDateString()])->all(),
                 ...$visible(Article::query())->get(['slug','updated_at'])->map(fn ($item) => ['path'=>'/blog/'.$item->slug.'/','lastmod'=>$item->updated_at?->toDateString()])->all(),
             ];
         });
@@ -110,11 +188,33 @@ class PublicContentController extends Controller
     public function site(): JsonResponse
     {
         abort_if(app()->isProduction() && Setting::query()->where('is_demo',true)->exists(), 503, 'Демонстрационные настройки не заменены');
-        $response = $this->cached('site', fn () => [
-            'settings'=>Setting::query()->pluck('value','key'),
-            'reviews'=>Review::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['id','author','city','avatar','rating','subject','body','project_id','is_demo'])->map(fn ($review) => $this->reviewData($review)),
-            'faqs'=>Faq::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['page_path','question','answer']),
-        ]);
+        $response = $this->cached('site', function () {
+            $categories = collect(array_values($this->categoryMap()));
+            $byParent = $categories->groupBy('parent_id');
+            $directions = $categories
+                ->whereNull('parent_id')
+                ->map(fn ($category) => [
+                    'path' => $category->path,
+                    'crumb' => $category->crumb,
+                    'h1' => $category->h1,
+                    'intro' => $category->intro,
+                    'cover' => $this->mediaUrl($category->cover),
+                    'cover_alt' => $this->mediaAlt($category->cover),
+                    'children' => ($byParent[$category->id] ?? collect())
+                        ->map(fn ($child) => ['path' => $child->path, 'crumb' => $child->crumb])
+                        ->values()
+                        ->all(),
+                ])
+                ->values()
+                ->all();
+
+            return [
+                'settings'=>Setting::query()->pluck('value','key'),
+                'reviews'=>Review::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['id','author','city','avatar','rating','subject','body','project_id','is_demo'])->map(fn ($review) => $this->reviewData($review)),
+                'faqs'=>Faq::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['page_path','question','answer']),
+                'directions'=>$directions,
+            ];
+        });
         $data = $response->getData(true);
         $data['honeypot'] = app(Honeypot::class)->toArray();
 
@@ -126,12 +226,20 @@ class PublicContentController extends Controller
         return $this->cached('pages', fn () => Page::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get()->map(fn ($page) => $this->pageData($page)));
     }
 
+    public function categories(): JsonResponse
+    {
+        return $this->cached('categories', fn () => Category::query()->with('parent')->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get()->map(fn ($category) => $this->categoryData($category)));
+    }
+
     public function page(Request $request): JsonResponse
     {
         $path = $request->validate(['path'=>'required|string|max:255'])['path'];
-        $page = Page::query()->where('path',$path)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
-        $data=$this->pageData($page);
-        return response()->json($data)->header('Cache-Control','public, max-age=30');
+        $page = Page::query()->where('path',$path)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->first();
+        if ($page) {
+            return response()->json($this->pageData($page))->header('Cache-Control','public, max-age=30');
+        }
+        $category = Category::query()->with('parent')->where('path',$path)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
+        return response()->json($this->categoryData($category))->header('Cache-Control','public, max-age=30');
     }
 
     public function projects(Request $request): JsonResponse
@@ -142,13 +250,19 @@ class PublicContentController extends Controller
         ]);
         $path = $data['path'] ?? null;
         $home = (bool) ($data['home'] ?? false);
-        $limit = $home ? 6 : 24;
         $key = 'projects:'.($path ?: 'all').':'.($home ? 'home' : 'all');
-        return $this->cached($key, function () use ($path, $home, $limit) {
-            $query = Project::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order');
-            if ($path) $query->whereJsonContains('category_paths',$path);
-            if ($home) $query->where('show_on_home', true);
-            return $query->limit($limit)->get()->map(fn ($project) => $this->projectData($project));
+        return $this->cached($key, function () use ($path, $home) {
+            $query = Project::query()->with('categories.parent')->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false));
+            $query = $this->filterByCategory($query, $path);
+            if ($home) {
+                $query->where('show_on_home', true)->orderBy('sort_order')->limit(6);
+            } else {
+                $query->orderByDesc('is_featured')
+                    ->orderByRaw('CASE WHEN is_featured = 1 THEN sort_order ELSE 0 END')
+                    ->orderByDesc('created_at')
+                    ->orderByDesc('id');
+            }
+            return $query->get()->map(fn ($project) => $this->projectData($project));
         });
     }
 
@@ -158,8 +272,8 @@ class PublicContentController extends Controller
         $path = $data['path'] ?? null;
         $page = (int) ($data['page'] ?? 1);
         return $this->cached('projects-page:'.($path ?: 'all').':'.$page, function () use ($path, $page) {
-            $query = Project::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->orderBy('id');
-            if ($path) $query->whereJsonContains('category_paths', $path);
+            $query = Project::query()->with('categories.parent')->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->orderBy('id');
+            $query = $this->filterByCategory($query, $path);
             $result = $query->paginate(12, ['*'], 'page', $page);
             abort_if($page > $result->lastPage(), 404);
             return ['data' => $result->getCollection()->map(fn ($project) => $this->projectData($project)), 'current_page' => $page, 'last_page' => $result->lastPage(), 'total' => $result->total()];
@@ -168,34 +282,8 @@ class PublicContentController extends Controller
 
     public function project(string $slug): JsonResponse
     {
-        $project = Project::query()->where('slug',$slug)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
+        $project = Project::query()->with('categories.parent')->where('slug',$slug)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
         return response()->json($this->projectData($project))->header('Cache-Control','public, max-age=30');
-    }
-
-    public function models(Request $request): JsonResponse
-    {
-        $path = $request->query('path');
-        return $this->cached('models:'.($path ?: 'all'), function () use ($path) {
-            $query = FurnitureModel::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order');
-            if ($path) $query->whereJsonContains('category_paths',$path);
-            return $query->limit(24)->get()->map(fn ($model) => $this->modelData($model));
-        });
-    }
-
-    public function model(string $slug): JsonResponse
-    {
-        $model = FurnitureModel::query()->where('slug',$slug)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
-        return response()->json($this->modelData($model))->header('Cache-Control','public, max-age=30');
-    }
-
-    private function modelData(FurnitureModel $model): array
-    {
-        $data = $model->toArray();
-        $data['images'] = array_map(function ($image) {
-            $image['src'] = $this->mediaUrl($image['src'] ?? null);
-            return $image;
-        }, $data['images'] ?? []);
-        return $data;
     }
 
     public function articles(): JsonResponse

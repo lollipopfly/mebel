@@ -79,11 +79,11 @@ const schema = crumbs.length
     schema={schema}
   >
     <Breadcrumbs items={crumbs} />
-    <DetailPage item={project} type="project" />
+    <DetailPage item={project} />
     <ThreeDProjectSection
       path={path}
       honeypot={site.honeypot}
-      kind={project.kind}
+      kind={project.direction_label || undefined}
       projectId={project.id}
       phone={String(brand.phone || '')}
       hours={String(brand.hours || '')}

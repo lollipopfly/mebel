@@ -4,7 +4,7 @@ import { computed, ref } from 'vue'
 export interface LeadPopupContext {
   projectId?: number
   projectTitle?: string
-  kind?: 'kitchen' | 'wardrobe'
+  kind?: string
   title?: string
   description?: string
   intent?: LeadIntent

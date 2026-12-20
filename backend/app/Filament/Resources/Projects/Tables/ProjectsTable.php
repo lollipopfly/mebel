@@ -7,6 +7,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
 class ProjectsTable
@@ -14,6 +15,7 @@ class ProjectsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultPaginationPageOption(50)
             ->columns([
                 TextColumn::make('slug')
                     ->searchable(),
@@ -21,6 +23,8 @@ class ProjectsTable
                     ->searchable(),
                 TextColumn::make('title')
                     ->searchable(),
+                ToggleColumn::make('is_featured')
+                    ->label('Сверху'),
                 TextColumn::make('price')
                     ->money()
                     ->sortable(),

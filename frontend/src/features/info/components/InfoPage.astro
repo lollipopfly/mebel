@@ -33,7 +33,7 @@ const blockCtas = Object.entries(infoCtaActions)
 {body && (
   <TextBlock
     body={body}
-    class="mx-auto mb-6 w-[calc(100%-32px)] max-w-[1280px] lg:mb-8 lg:w-[calc(100%-48px)] xl:mb-12 xl:w-[calc(100%-64px)]"
+    class="mx-auto w-[calc(100%-32px)] max-w-[1280px] lg:w-[calc(100%-48px)] xl:w-[calc(100%-64px)]"
   >
     {blockCtas.map(([action, preset]) => (
       <div slot={`lead-cta-${action}`} class="my-4">

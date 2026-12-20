@@ -4,17 +4,16 @@ const canonicalRoot = new URL(process.env.MEBEL_CANONICAL_URL || origin);
 const backend = process.env.MEBEL_BACKEND_URL || 'http://127.0.0.1:8000';
 const errors = [];
 const checked = new Set();
-const content = await Promise.all(['pages', 'projects', 'models', 'articles'].map(async type => {
+const content = await Promise.all(['pages', 'projects', 'articles'].map(async type => {
   const response = await fetch(new URL(`/api/v1/${type}`, backend));
   if (!response.ok) throw new Error(`${type} returned ${response.status}`);
   return response.json();
 }));
-const [pages, projects, models, articles] = content;
+const [pages, projects, articles] = content;
 const paths = [...new Set([
   '/', '/raboty/', '/blog/',
   ...pages.map(item => item.path),
   ...projects.map(item => `/raboty/${item.slug}/`),
-  ...models.map(item => `/modeli/${item.slug}/`),
   ...articles.map(item => `/blog/${item.slug}/`),
 ])];
 const links = new Set();
@@ -40,7 +39,7 @@ for (const path of links) {
 }
 const missing = await fetch(new URL('/unknown-local-audit/', root), { redirect: 'manual' });
 if (missing.status !== 404) errors.push(`unknown URL: HTTP ${missing.status}`);
-for (const [prefix, entries] of [['raboty', projects], ['modeli', models], ['blog', articles]]) {
+for (const [prefix, entries] of [['raboty', projects], ['blog', articles]]) {
   if (!entries.length) continue;
   const detailPath = `/${prefix}/${entries[0].slug}/`;
   const extra = await fetch(new URL(`${detailPath}extra/`, root), { redirect: 'manual' });

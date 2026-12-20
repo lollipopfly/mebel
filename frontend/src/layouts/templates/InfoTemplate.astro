@@ -19,9 +19,11 @@ const crumbs = [
   { name: 'Главная', path: '/' },
 ]
 
-if (page.parent_path && page.parent_path !== '/') {
+const parentDirection = site.directions.find(direction => direction.path === page.parent_path)
+
+if (page.parent_path && page.parent_path !== '/' && parentDirection) {
   crumbs.push({
-    name: page.parent_path.startsWith('/kuhni') ? 'Кухни' : 'Шкафы',
+    name: parentDirection.crumb,
     path: page.parent_path,
   })
 }
@@ -60,7 +62,7 @@ const schema = [
 
   <InfoPage page={page} path={path} />
 
-  <FaqSection faqs={page.faq} />
+  <FaqSection faqs={page.faq} compact />
 
   <ThreeDProjectSection
     path={path}

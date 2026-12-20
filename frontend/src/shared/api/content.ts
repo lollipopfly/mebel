@@ -25,12 +25,11 @@ const projectSchema = z.object({
   title: z.string(),
   summary: z.string(),
   story: z.string().nullable(),
-  category_paths: z.array(z.string()).nullable(),
   specs: z.record(z.string(), z.unknown()).nullable(),
   images: z.array(z.object({
     src: z.string(),
     alt: z.string(),
-    caption: z.string().optional(),
+    caption: z.string().nullable().optional(),
   })).nullable(),
   price: z.number().nullable(),
   price_type: z.string(),
@@ -38,6 +37,8 @@ const projectSchema = z.object({
   price_includes: z.string().nullable(),
   seo_title: z.string().nullable(),
   seo_description: z.string().nullable(),
+  direction_label: z.string().nullable().optional().default(null),
+  category_paths: z.array(z.string()).optional().default([]),
   published: z.boolean(),
   show_on_home: z.boolean().default(false),
   indexable: z.boolean(),
@@ -48,28 +49,6 @@ const projectPageSchema = z.object({
   current_page: z.number(),
   last_page: z.number(),
   total: z.number(),
-})
-const furnitureModelSchema = z.object({
-  id: z.number(),
-  slug: z.string(),
-  kind: z.string(),
-  title: z.string(),
-  summary: z.string(),
-  category_paths: z.array(z.string()).nullable(),
-  specs: z.record(z.string(), z.unknown()).nullable(),
-  images: z.array(z.object({
-    src: z.string(),
-    alt: z.string(),
-    caption: z.string().optional(),
-  })).nullable(),
-  price: z.number().nullable(),
-  price_type: z.string(),
-  price_includes: z.string().nullable(),
-  seo_title: z.string().nullable(),
-  seo_description: z.string().nullable(),
-  published: z.boolean(),
-  indexable: z.boolean(),
-  updated_at: z.string(),
 })
 const articleSchema = z.object({
   id: z.number(),
@@ -113,13 +92,24 @@ const siteSchema = z.object({
     question: z.string(),
     answer: z.string(),
   })),
+  directions: z.array(z.object({
+    path: z.string(),
+    crumb: z.string(),
+    h1: z.string(),
+    intro: z.string().nullable().optional().default(null),
+    cover: z.string().nullable().optional().default(null),
+    cover_alt: z.string().nullable().optional().default(null),
+    children: z.array(z.object({
+      path: z.string(),
+      crumb: z.string(),
+    })),
+  })),
   honeypot: honeypotSchema,
 })
 
 export type Page = z.infer<typeof pageSchema>
 export type Project = z.infer<typeof projectSchema>
 export type ProjectPage = z.infer<typeof projectPageSchema>
-export type FurnitureModel = z.infer<typeof furnitureModelSchema>
 export type Article = z.infer<typeof articleSchema>
 export type Review = z.infer<typeof reviewSchema>
 export type HoneypotPayload = z.infer<typeof honeypotSchema>
@@ -158,6 +148,7 @@ export const api = {
   site: () => get('site', siteSchema),
   pages: () => get('pages', z.array(pageSchema)),
   page: (path: string) => get(`page?path=${encodeURIComponent(path)}`, pageSchema),
+  categories: () => get('categories', z.array(pageSchema)),
   projects: (path?: string) => get(`projects${path
     ? `?path=${encodeURIComponent(path)}`
     : ''}`, z.array(projectSchema)),
@@ -166,10 +157,6 @@ export const api = {
     ? `&path=${encodeURIComponent(path)}`
     : ''}`, projectPageSchema),
   project: (slug: string) => get(`projects/${encodeURIComponent(slug)}`, projectSchema),
-  models: (path?: string) => get(`models${path
-    ? `?path=${encodeURIComponent(path)}`
-    : ''}`, z.array(furnitureModelSchema)),
-  model: (slug: string) => get(`models/${encodeURIComponent(slug)}`, furnitureModelSchema),
   articles: () => get('articles', z.array(articleSchema)),
   article: (slug: string) => get(`articles/${encodeURIComponent(slug)}`, articleSchema),
   redirect: (path: string) => get(`redirect?path=${encodeURIComponent(path)}`, z.object({

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\{Page, Project, Article, Review, Faq, Setting, FurnitureModel};
+use App\Models\{Page, Category, Project, Article, Review, Faq, Setting};
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -37,6 +37,7 @@ class DatabaseSeeder extends Seeder
             '/zamer/' => 'Замер',
             '/dostavka-i-sborka/' => 'Доставка и сборка',
             '/kontakty/' => 'Контакты',
+            '/raboty/' => 'Наши работы',
             '/otzyvy/' => 'Отзывы',
             '/privacy/' => 'Политика конфиденциальности',
             '/consent/' => 'Согласие',
@@ -68,6 +69,29 @@ class DatabaseSeeder extends Seeder
             '/shkafy/v-prihozhuyu/' => ['title'=>'Порядок у входа в дом','body'=>'Для узкой прихожей важны свободный проход, место для верхней одежды и обуви. Зеркало, открытые полки и глубину шкафа согласуем с шириной коридора.','question'=>'Что выбрать для узкого коридора: купе или распашные двери?','answer'=>'Раздвижные двери не занимают проход, распашные дают полный доступ к секции. Выбор зависит от глубины шкафа и свободного места перед ним.'],
             '/shkafy/na-balkon/' => ['title'=>'Хранение с учётом условий лоджии','body'=>'Перед проектом оценим остекление, утепление, влажность и перепады температуры. Обычная мебель подходит не для каждого балкона; материал выбираем по фактическим условиям.','question'=>'Можно ли поставить шкаф на неутеплённой лоджии?','answer'=>'Решение зависит от влажности, температуры и выбранных материалов. Сначала оценим условия и только после этого предложим конструкцию.'],
         ];
+        $categoryIds = [];
+        $categoryPages = array_values(array_filter($pages, fn ($page) => $page[2] === 'category'));
+        $pages = array_values(array_filter($pages, fn ($page) => $page[2] !== 'category'));
+
+        foreach ($categoryPages as $i => [$path, $parent, $template, $title, $h1, $description, $intro]) {
+            $category = Category::firstOrCreate(['path' => $path], [
+                'parent_id' => $categoryIds[$parent] ?? null,
+                'slug' => trim($path, '/'),
+                'title' => $title,
+                'h1' => $h1,
+                'crumb' => $pageCrumbs[$path] ?? $h1,
+                'description' => $description,
+                'intro' => $intro,
+                'blocks' => $topics[$path] ?? [],
+                'cover' => null,
+                'sort_order' => $i,
+                'published' => true,
+                'indexable' => false,
+                'is_demo' => true,
+            ]);
+            $categoryIds[$path] = $category->id;
+        }
+
         $consentBody = <<<'HTML'
 <p><strong>Редакция от 8 декабря 2026 года.</strong> Действует для форм на сайте [адрес сайта].</p>
 <p>Я свободно, своей волей и в своём интересе даю согласие [фамилия, имя, отчество полностью], зарегистрированному(ой) по адресу: [адрес регистрации] (далее — «Оператор»), на обработку моих персональных данных на указанных ниже условиях.</p>
@@ -115,6 +139,22 @@ class DatabaseSeeder extends Seeder
 <p>С <a href="/privacy/">Политикой конфиденциальности</a> я ознакомлен(а).</p>
 HTML;
         foreach ($pages as $i=>[$path,$parent,$template,$title,$h1,$description,$intro]) Page::firstOrCreate(['path'=>$path], ['parent_path'=>$parent,'template'=>$template,'title'=>$title,'h1'=>$h1,'crumb'=>$pageCrumbs[$path]??$h1,'description'=>$description,'intro'=>$intro,'blocks'=>$topics[$path]??[],'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
+
+        Page::firstOrCreate(['path' => '/raboty/'], [
+            'parent_path' => '/',
+            'template' => 'works',
+            'title' => 'Наши работы — кухни и шкафы на заказ | Mebel',
+            'h1' => 'Наши работы',
+            'crumb' => 'Наши работы',
+            'description' => 'Проекты мебели по размерам для Саратова и Саратовской области.',
+            'intro' => 'Кухни и шкафы по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость комплектации.',
+            'blocks' => null,
+            'cover' => null,
+            'sort_order' => 2,
+            'published' => true,
+            'indexable' => true,
+            'is_demo' => true,
+        ]);
 
         $information = [
             '/o-nas/' => ['О нас — кухни и шкафы на заказ в Саратове и области | Mebel','О нас','Кухни и шкафы по размерам помещения: замер, проект, комплектация и монтаж в Саратове и области. Условия и цену согласуем до заказа.','Заказ начинается с разговора о помещении: какие вещи нужно хранить, какая техника остаётся, где проходят коммуникации и как вы пользуетесь мебелью каждый день.\nПосле предварительного расчёта проводим замер, уточняем проект и фиксируем материалы, фурнитуру, цену и порядок установки.'],
@@ -165,15 +205,12 @@ HTML;
             ['shkaf-uteplennaya-lodzhiya','wardrobe','Шкаф для утеплённой лоджии','1200 × 2300 × 500 мм',69000,['/shkafy/','/shkafy/na-balkon/'],'Корпусные секции для утеплённой лоджии, полки и распашные двери'],
         ];
         foreach ($projects as $i=>[$slug,$kind,$title,$size,$price,$paths,$materials]) {
-            $project = Project::firstOrCreate(['slug'=>$slug], ['kind'=>$kind,'title'=>$title,'summary'=>"Проект по размерам {$size}. {$materials}.",'story'=>'При проектировании учли размеры помещения, сценарии хранения и расположение мебели. Итоговая комплектация согласуется до изготовления.','category_paths'=>$paths,'specs'=>['Размеры'=>$size,'Материалы и наполнение'=>$materials],'images'=>[['src'=>$slug==='shkaf-uteplennaya-lodzhiya'?'/images/balcony.jpg':($kind==='kitchen'?'/images/kitchen-hero.jpg':'/images/wardrobe.jpg'),'alt'=>$title,'caption'=>'Общий вид мебели'],['src'=>$kind==='kitchen'?'/images/kitchen-detail.jpg':'/images/wardrobe-detail.jpg','alt'=>'Деталь проекта: '.($kind==='kitchen'?'выдвижное хранение кухни':'внутреннее наполнение шкафа'),'caption'=>'Детали хранения']],'price'=>$price,'price_type'=>'historical','price_date'=>'2026-11-09','price_includes'=>'Мебель, согласованная фурнитура, доставка и сборка','published'=>true,'show_on_home'=>in_array($slug,['uglovaya-kuhnya-mdf','pryamaya-kuhnya-studiya','malenkaya-uglovaya-kuhnya','vstroennyy-shkaf-kupe-prihozhaya','raspashnoy-shkaf-do-potolka','uglovoy-shkaf-spalnya'],true),'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
+            $project = Project::firstOrCreate(['slug'=>$slug], ['kind'=>$kind,'title'=>$title,'summary'=>"Проект по размерам {$size}. {$materials}.",'story'=>'При проектировании учли размеры помещения, сценарии хранения и расположение мебели. Итоговая комплектация согласуется до изготовления.','specs'=>['Размеры'=>$size,'Материалы и наполнение'=>$materials],'images'=>[['src'=>$slug==='shkaf-uteplennaya-lodzhiya'?'/images/balcony.jpg':($kind==='kitchen'?'/images/kitchen-hero.jpg':'/images/wardrobe.jpg'),'alt'=>$title,'caption'=>'Общий вид мебели'],['src'=>$kind==='kitchen'?'/images/kitchen-detail.jpg':'/images/wardrobe-detail.jpg','alt'=>'Деталь проекта: '.($kind==='kitchen'?'выдвижное хранение кухни':'внутреннее наполнение шкафа'),'caption'=>'Детали хранения']],'price'=>$price,'price_type'=>'historical','price_date'=>'2026-11-09','price_includes'=>'Мебель, согласованная фурнитура, доставка и сборка','published'=>true,'show_on_home'=>in_array($slug,['uglovaya-kuhnya-mdf','pryamaya-kuhnya-studiya','malenkaya-uglovaya-kuhnya','vstroennyy-shkaf-kupe-prihozhaya','raspashnoy-shkaf-do-potolka','uglovoy-shkaf-spalnya'],true),'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
+            $project->categories()->sync(Category::query()->whereIn('path', $paths)->pluck('id')->all());
             if ($project->is_demo && $project->price_includes === 'Мебель, согласованная фурнитура, доставка и сборка для тестового примера') {
                 $project->update(['price_includes' => 'Мебель, согласованная фурнитура, доставка и сборка']);
             }
         }
-        foreach ([
-            ['kuhnya-svetlye-fasady','Кухня со светлыми фасадами','kitchen',['/kuhni/','/kuhni/pryamye/'],'/images/kitchen-hero.jpg','Прямая композиция с закрытым хранением и местом для встроенной техники.'],
-            ['shkaf-s-razdvizhnymi-dveryami','Шкаф с раздвижными дверями','wardrobe',['/shkafy/','/shkafy/kupe/'],'/images/wardrobe.jpg','Секции для одежды и белья с раздвижными дверями, которые не занимают проход.'],
-        ] as $i=>[$slug,$title,$kind,$paths,$image,$summary]) FurnitureModel::firstOrCreate(['slug'=>$slug], ['title'=>$title,'kind'=>$kind,'summary'=>$summary,'category_paths'=>$paths,'specs'=>['Размеры'=>'Под размеры помещения','Материалы'=>'Выбираются при расчёте'],'images'=>[['src'=>$image,'alt'=>$title,'caption'=>'Пример конфигурации']],'price'=>null,'price_type'=>'request','price_includes'=>'Корпус, фасады, фурнитура и согласованные работы','published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
         foreach ([['Анна К.','Саратов','Кухня',5,'Понравилось, что на этапе проекта показали разные варианты хранения. Мы смогли сравнить комплектации и выбрать удобную для нашей семьи.',1],['Дмитрий М.','Энгельс','Шкаф в прихожую',5,'При замере обсудили проход и расположение дверей. В итоге осталось место для обуви и крупной верхней одежды.',4],['Елена С.','Балаково','Монтаж кухни',5,'Перед установкой ещё раз сверили состав заказа. После сборки показали, как регулировать дверцы и ухаживать за поверхностями.',2],['Ольга П.','Саратов','Шкаф-купе',5,'Понравилось, что проект уточнили по месту установки. Шкаф собрали без лишних зазоров, а полки и штанги расположили так, как мы обсуждали.',4]] as $i=>[$author,$city,$subject,$rating,$body,$projectId]) Review::firstOrCreate(['author'=>$author], ['city'=>$city,'subject'=>$subject,'rating'=>$rating,'body'=>$body,'project_id'=>$projectId,'published'=>true,'is_demo'=>true,'sort_order'=>$i]);
         $faqGroups = [
             '/' => [

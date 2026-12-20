@@ -14,6 +14,7 @@ class ReviewsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultPaginationPageOption(50)
             ->columns([
                 TextColumn::make('author')
                     ->searchable(),

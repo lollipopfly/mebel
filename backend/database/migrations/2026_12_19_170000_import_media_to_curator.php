@@ -51,7 +51,7 @@ return new class extends Migration {
             }
         }
 
-        foreach (['projects', 'furniture_models'] as $table) {
+        foreach (['projects'] as $table) {
             foreach (DB::table($table)->get(['id', 'images']) as $record) {
                 $images = json_decode((string) $record->images, true);
 

@@ -89,6 +89,7 @@ ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: t
       <Header
         brand={String(brand.name || '')}
         phone={String(brand.phone || '')}
+        directions={site.directions}
       >
         <div slot="lead-action" class="contents">
           <LeadPopupTrigger client:load />
@@ -112,6 +113,7 @@ ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: t
         phone={String(brand.phone || '')}
         hours={String(brand.hours || '')}
         year={new Date().getFullYear()}
+        directions={site.directions}
       />
       <BackToTop client:load />
     </div>

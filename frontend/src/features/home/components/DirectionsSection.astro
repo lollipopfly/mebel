@@ -1,71 +1,54 @@
 ---
-import { kitchenIntro, wardrobeIntro } from '../directionCopy'
+import type { Site } from '../../../shared/api/content'
 import DirectionCard from './DirectionCard.astro'
 
-const kitchenLinks = [
-  { href: '/kuhni/uglovye/', label: 'Угловые кухни' },
-  { href: '/kuhni/pryamye/', label: 'Прямые кухни' },
-  { href: '/kuhni/malenkie/', label: 'Маленькие кухни' },
-] as const
-const wardrobeLinks = [
-  { href: '/shkafy/kupe/', label: 'Шкафы-купе' },
-  { href: '/shkafy/vstroennye/', label: 'Встроенные шкафы' },
-  { href: '/shkafy/raspashnye/', label: 'Распашные шкафы' },
-  { href: '/shkafy/uglovye/', label: 'Угловые шкафы' },
-  { href: '/shkafy/v-prihozhuyu/', label: 'Шкафы в прихожую' },
-  { href: '/shkafy/na-balkon/', label: 'Шкафы на балкон' },
-] as const
-const directions = [
-  {
-    href: '/kuhni/',
-    title: 'Кухни на заказ',
-    intro: kitchenIntro,
-    ctaLabel: 'Выбрать кухню',
-    imageSrc: '/images/kitchen-detail.jpg',
-    imageAlt: 'Кухня с рабочей поверхностью и местом для хранения',
-    imageWidth: 1536,
-    imageHeight: 1024,
-    imageSizes: '(min-width: 1024px) 55vw, 100vw',
-    links: kitchenLinks,
-    linksLabel: 'Категории кухонь',
-  },
-  {
-    href: '/shkafy/',
-    title: 'Шкафы на заказ',
-    intro: wardrobeIntro,
-    ctaLabel: 'Выбрать шкаф',
-    imageSrc: '/images/wardrobe.jpg',
-    imageAlt: 'Шкаф по размерам помещения',
-    imageWidth: 1200,
-    imageHeight: 800,
-    imageSizes: '(min-width: 1280px) 45vw, (min-width: 1024px) 55vw, 100vw',
-    links: wardrobeLinks,
-    linksLabel: 'Категории шкафов',
-  },
-] as const;
+interface Props {
+  directions: Site['directions']
+}
+const { directions } = Astro.props
+const fallbackImages = ['/images/kitchen-detail.jpg', '/images/wardrobe.jpg', '/images/kitchen-hero.jpg']
+const cards = directions.map((direction, index) => ({
+  href: direction.path,
+  title: `${direction.crumb} на заказ`,
+  intro: direction.intro || '',
+  ctaLabel: `Смотреть ${direction.crumb.toLowerCase()}`,
+  imageSrc: direction.cover || fallbackImages[index] || fallbackImages[2],
+  imageAlt: direction.cover_alt || direction.h1,
+  imageWidth: 1200,
+  imageHeight: 900,
+  imageSizes: '(min-width: 1024px) 55vw, 100vw',
+  links: direction.children.map(child => ({ href: child.path, label: child.crumb })),
+  linksLabel: `Категории: ${direction.crumb}`,
+}))
+const names = directions.map(direction => direction.crumb.toLowerCase())
+const heading = names.length
+  ? `${names[0].charAt(0).toUpperCase()}${names[0].slice(1)}${names.length > 1 ? ` и ${names.slice(1).join(', ')}` : ''} по индивидуальным размерам`
+  : 'Направления'
 ---
 
-<section
-  class="px-4 py-12 lg:px-6 lg:py-16 xl:px-8 xl:py-24"
-  aria-labelledby="directions-title"
->
-  <div data-reveal class="mx-auto max-w-[1280px]">
-    <div class="mb-8 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:items-center">
-      <h2
-        id="directions-title"
-        class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl"
-      >
-        Кухни и шкафы по индивидуальным размерам
-      </h2>
+{directions.length > 0 && (
+  <section
+    class="px-4 py-12 lg:px-6 lg:py-16 xl:px-8 xl:py-24"
+    aria-labelledby="directions-title"
+  >
+    <div data-reveal class="mx-auto max-w-[1280px]">
+      <div class="mb-8 grid gap-6 lg:grid-cols-[1fr_.7fr] lg:items-center">
+        <h2
+          id="directions-title"
+          class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl"
+        >
+          {heading}
+        </h2>
 
-      <p class="max-w-[38ch] text-base leading-7 text-muted lg:ml-auto">
-        Выберите кухню или шкаф. Конфигурацию, размеры и наполнение подберём под
-        ваше помещение и привычки.
-      </p>
-    </div>
+        <p class="max-w-[38ch] text-base leading-7 text-muted lg:ml-auto">
+          Выберите раздел. Конфигурацию, размеры и наполнение подберём под ваше
+          помещение и привычки.
+        </p>
+      </div>
 
-    <div class="grid gap-6 xl:grid-cols-[1.1fr_.9fr]">
-      {directions.map(direction => <DirectionCard {...direction} />)}
+      <div class="grid gap-6 xl:grid-cols-2">
+        {cards.map(card => <DirectionCard {...card} />)}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+)}

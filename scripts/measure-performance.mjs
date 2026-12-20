@@ -6,7 +6,7 @@ const chrome = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Conte
 const origin = process.env.MEBEL_FRONTEND_URL || 'http://127.0.0.1:4321';
 const routes = {
   home: '/', category: '/kuhni/uglovye/', works: '/raboty/',
-  project: '/raboty/uglovaya-kuhnya-mdf/', model: '/modeli/kuhnya-svetlye-fasady/',
+  project: '/raboty/uglovaya-kuhnya-mdf/',
   blog: '/blog/', article: '/blog/kak-podgotovit-razmery-kuhni/', info: '/o-nas/',
 };
 const selected = process.env.MEBEL_TEMPLATES?.split(',') || Object.keys(routes);

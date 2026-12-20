@@ -1,4 +1,5 @@
 import { track } from './analytics'
+import { CtaPlacement } from './ctaPlacement'
 
 const appWindow = window as Window & {
   __mebelAnalyticsBound?: boolean
@@ -69,7 +70,7 @@ if (!appWindow.__mebelAnalyticsBound) {
 
       track('project_calculate_click', {
         project_id: Number(projectId),
-        cta_placement: cta.dataset.ctaPlacement || 'project_detail',
+        cta_placement: cta.dataset.ctaPlacement || CtaPlacement.ProjectDetail,
       })
     }
   })

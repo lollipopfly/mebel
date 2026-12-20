@@ -9,13 +9,12 @@ Route::prefix('v1')->group(function () {
     Route::get('/site', [PublicContentController::class, 'site']);
     Route::get('/pages', [PublicContentController::class, 'pages']);
     Route::get('/page', [PublicContentController::class, 'page']);
+    Route::get('/categories', [PublicContentController::class, 'categories']);
     Route::get('/redirect', [PublicContentController::class, 'redirect']);
     Route::get('/sitemap', [PublicContentController::class, 'sitemap']);
     Route::get('/projects', [PublicContentController::class, 'projects']);
     Route::get('/projects-page', [PublicContentController::class, 'projectsPage']);
     Route::get('/projects/{slug}', [PublicContentController::class, 'project']);
-    Route::get('/models', [PublicContentController::class, 'models']);
-    Route::get('/models/{slug}', [PublicContentController::class, 'model']);
     Route::get('/articles', [PublicContentController::class, 'articles']);
     Route::get('/articles/{slug}', [PublicContentController::class, 'article']);
     Route::post('/leads', [LeadController::class, 'store'])
