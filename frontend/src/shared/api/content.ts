@@ -29,7 +29,7 @@ const projectSchema = z.object({
   images: z.array(z.object({
     src: z.string(),
     alt: z.string(),
-    caption: z.string().optional(),
+    caption: z.string().nullable().optional(),
   })).nullable(),
   price: z.number().nullable(),
   price_type: z.string(),
@@ -38,6 +38,7 @@ const projectSchema = z.object({
   seo_title: z.string().nullable(),
   seo_description: z.string().nullable(),
   direction_label: z.string().nullable().optional().default(null),
+  category_paths: z.array(z.string()).optional().default([]),
   published: z.boolean(),
   show_on_home: z.boolean().default(false),
   indexable: z.boolean(),

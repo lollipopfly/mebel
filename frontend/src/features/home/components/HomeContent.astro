@@ -1,7 +1,7 @@
 ---
 import type { Page, Project, Site } from '../../../shared/api/content'
 import FaqSection from '../../../shared/components/FaqSection.astro'
-// import ScrollRevealController from "../../../shared/components/ScrollRevealController.vue";
+import ScrollRevealController from '../../../shared/components/ScrollRevealController.vue'
 import AboutSection from './AboutSection.astro'
 import DirectionsSection from './DirectionsSection.astro'
 // import MaterialsSection from "./MaterialsSection.astro";
@@ -22,7 +22,7 @@ const brand = site.settings.brand || {};
 ---
 
 <HeroSection page={page} />
-<!-- <ScrollRevealController client:load /> -->
+<ScrollRevealController client:load />
 <DirectionsSection directions={site.directions} />
 <ProjectsSection projects={projects} />
 <AboutSection />

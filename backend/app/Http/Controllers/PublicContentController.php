@@ -92,6 +92,11 @@ class PublicContentController extends Controller
             return $image;
         }, $data['images'] ?? []);
         $data['direction_label'] = $this->directionLabel($project);
+        $data['category_paths'] = $project->categories->pluck('path')->values()->all();
+        if (is_array($data['specs'] ?? null) && array_is_list($data['specs'])) {
+            $data['specs'] = (object) $data['specs'];
+        }
+        unset($data['categories']);
         return $data;
     }
 
@@ -245,13 +250,19 @@ class PublicContentController extends Controller
         ]);
         $path = $data['path'] ?? null;
         $home = (bool) ($data['home'] ?? false);
-        $limit = $home ? 6 : 24;
         $key = 'projects:'.($path ?: 'all').':'.($home ? 'home' : 'all');
-        return $this->cached($key, function () use ($path, $home, $limit) {
-            $query = Project::query()->with('categories.parent')->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order');
+        return $this->cached($key, function () use ($path, $home) {
+            $query = Project::query()->with('categories.parent')->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false));
             $query = $this->filterByCategory($query, $path);
-            if ($home) $query->where('show_on_home', true);
-            return $query->limit($limit)->get()->map(fn ($project) => $this->projectData($project));
+            if ($home) {
+                $query->where('show_on_home', true)->orderBy('sort_order')->limit(6);
+            } else {
+                $query->orderByDesc('is_featured')
+                    ->orderByRaw('CASE WHEN is_featured = 1 THEN sort_order ELSE 0 END')
+                    ->orderByDesc('created_at')
+                    ->orderByDesc('id');
+            }
+            return $query->get()->map(fn ($project) => $this->projectData($project));
         });
     }
 

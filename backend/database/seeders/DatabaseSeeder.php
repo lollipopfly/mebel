@@ -37,6 +37,7 @@ class DatabaseSeeder extends Seeder
             '/zamer/' => 'Замер',
             '/dostavka-i-sborka/' => 'Доставка и сборка',
             '/kontakty/' => 'Контакты',
+            '/raboty/' => 'Наши работы',
             '/otzyvy/' => 'Отзывы',
             '/privacy/' => 'Политика конфиденциальности',
             '/consent/' => 'Согласие',
@@ -138,6 +139,22 @@ class DatabaseSeeder extends Seeder
 <p>С <a href="/privacy/">Политикой конфиденциальности</a> я ознакомлен(а).</p>
 HTML;
         foreach ($pages as $i=>[$path,$parent,$template,$title,$h1,$description,$intro]) Page::firstOrCreate(['path'=>$path], ['parent_path'=>$parent,'template'=>$template,'title'=>$title,'h1'=>$h1,'crumb'=>$pageCrumbs[$path]??$h1,'description'=>$description,'intro'=>$intro,'blocks'=>$topics[$path]??[],'published'=>true,'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
+
+        Page::firstOrCreate(['path' => '/raboty/'], [
+            'parent_path' => '/',
+            'template' => 'works',
+            'title' => 'Наши работы — кухни и шкафы на заказ | Mebel',
+            'h1' => 'Наши работы',
+            'crumb' => 'Наши работы',
+            'description' => 'Проекты мебели по размерам для Саратова и Саратовской области.',
+            'intro' => 'Кухни и шкафы по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость комплектации.',
+            'blocks' => null,
+            'cover' => null,
+            'sort_order' => 2,
+            'published' => true,
+            'indexable' => true,
+            'is_demo' => true,
+        ]);
 
         $information = [
             '/o-nas/' => ['О нас — кухни и шкафы на заказ в Саратове и области | Mebel','О нас','Кухни и шкафы по размерам помещения: замер, проект, комплектация и монтаж в Саратове и области. Условия и цену согласуем до заказа.','Заказ начинается с разговора о помещении: какие вещи нужно хранить, какая техника остаётся, где проходят коммуникации и как вы пользуетесь мебелью каждый день.\nПосле предварительного расчёта проводим замер, уточняем проект и фиксируем материалы, фурнитуру, цену и порядок установки.'],

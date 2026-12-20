@@ -3,9 +3,10 @@ import FaqAccordion from './FaqAccordion.vue'
 
 interface Props {
   faqs: { question: string, answer: string }[]
+  compact?: boolean
 }
 
-const { faqs } = Astro.props
+const { faqs, compact = false } = Astro.props
 const faqSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -22,7 +23,10 @@ const faqSchema = JSON.stringify({
 
 {faqs.length > 0 && (
   <section
-    class="px-4 py-12 lg:px-6 lg:py-16 xl:px-8 xl:py-24"
+    class:list={[
+      'px-4 lg:px-6 xl:px-8',
+      compact ? 'pt-10 pb-8 lg:pt-12 xl:pt-16' : 'py-12 lg:py-16 xl:py-24',
+    ]}
     aria-labelledby="faq-title"
   >
     <script type="application/ld+json" set:html={faqSchema} />

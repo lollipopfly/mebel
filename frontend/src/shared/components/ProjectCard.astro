@@ -1,5 +1,7 @@
 ---
 import type { Project } from '../api/content'
+import type { CtaPlacement } from '../lib/ctaPlacement'
+import { CtaPlacement as CtaPlacementValue } from '../lib/ctaPlacement'
 import { formatRuDateWithSuffix } from '../lib/dates'
 import { srcsetFor } from '../lib/images'
 import ProjectLeadPopupTrigger from './ProjectLeadPopupTrigger.vue'
@@ -8,14 +10,14 @@ interface Props {
   project: Project
   sizes?: string
   priority?: boolean
-  ctaPlacement?: string
+  ctaPlacement?: CtaPlacement
 }
 
 const {
   project,
   sizes = '(min-width: 1280px) 416px, (min-width: 768px) 50vw, 100vw',
   priority = false,
-  ctaPlacement = 'project_card',
+  ctaPlacement = CtaPlacementValue.ProjectCard,
 } = Astro.props
 const href = `/raboty/${project.slug}/`
 const image = project.images?.[0]

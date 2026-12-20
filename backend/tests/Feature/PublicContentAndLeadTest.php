@@ -293,6 +293,21 @@ class PublicContentAndLeadTest extends TestCase
         $this->getJson('/api/v1/projects-page?page=3')->assertNotFound();
     }
 
+    public function test_works_are_sorted_featured_then_newest(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $featuredFirst = Project::where('slug', 'pryamaya-kuhnya-studiya')->firstOrFail();
+        $featuredFirst->update(['is_featured' => true, 'sort_order' => 1]);
+        $featuredSecond = Project::where('slug', 'uglovaya-kuhnya-mdf')->firstOrFail();
+        $featuredSecond->update(['is_featured' => true, 'sort_order' => 2]);
+        $newest = Project::where('slug', 'shkaf-uteplennaya-lodzhiya')->firstOrFail();
+        $newest->update(['created_at' => '2026-12-20 12:00:00']);
+
+        $ids = collect($this->getJson('/api/v1/projects')->assertOk()->json())->pluck('id')->all();
+
+        $this->assertSame([$featuredFirst->id, $featuredSecond->id, $newest->id], array_slice($ids, 0, 3));
+    }
+
     public function test_sitemap_feed_lists_only_published_indexable_records(): void
     {
         $this->seed(DatabaseSeeder::class);

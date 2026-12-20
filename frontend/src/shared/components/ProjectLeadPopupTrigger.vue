@@ -17,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import type { CtaPlacement } from '../lib/ctaPlacement'
 import { useLeadPopup } from '../lib/useLeadPopup'
 import Button from './Button.vue'
 
@@ -24,7 +25,7 @@ interface Props {
   projectId: number
   projectTitle: string
   kind?: string
-  ctaPlacement: string
+  ctaPlacement: CtaPlacement
 }
 
 const props = defineProps<Props>()

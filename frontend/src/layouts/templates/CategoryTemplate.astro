@@ -81,11 +81,7 @@ const schema = [
     pager={pager}
     faqs={site.faqs}
   >
-    <ProjectGrid
-      slot="projects"
-      projects={projects}
-      title={isDirection ? 'Примеры и комплектации' : 'Подходящие проекты'}
-    />
+    <ProjectGrid slot="projects" projects={projects} />
   </CategoryContent>
   <ThreeDProjectSection
     path={path}

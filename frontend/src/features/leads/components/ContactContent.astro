@@ -1,5 +1,6 @@
 ---
 import type { HoneypotPayload } from '../../../shared/api/content'
+import { CtaPlacement } from '../../../shared/lib/ctaPlacement'
 import { srcsetFor } from '../../../shared/lib/images'
 import ContactPageLeadForm from '../forms/ContactPageLeadForm.vue'
 
@@ -36,7 +37,7 @@ const cardFade = 'transition-colors duration-[500ms] ease-gratto-reveal group-fo
         return (
           <CardTag
             href={href}
-            data-cta-placement={href ? (label === 'Телефон' ? 'contact_page_phone' : 'contact_page_email') : undefined}
+            data-cta-placement={href ? (label === 'Телефон' ? CtaPlacement.ContactPagePhone : CtaPlacement.ContactPageEmail) : undefined}
             class:list={[
               'flex min-h-0 flex-col rounded-card bg-surface p-4 no-underline lg:min-h-[180px] lg:p-6',
               href && cardInteractive,

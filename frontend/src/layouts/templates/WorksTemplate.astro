@@ -1,0 +1,86 @@
+---
+import type { Page, Project, Site } from '../../shared/api/content'
+import ThreeDProjectSection from '../../features/leads/components/ThreeDProjectSection.astro'
+import ProjectGrid from '../../features/projects/components/ProjectGrid.astro'
+import WorksCatalog from '../../features/projects/components/WorksCatalog.vue'
+import Breadcrumbs from '../../shared/components/Breadcrumbs.astro'
+import PageHero from '../../shared/components/PageHero.astro'
+import Base from '../Base.astro'
+
+interface Props {
+  site: Site
+  page: Page
+  projects: Project[]
+  path: string
+}
+const { site, page, projects, path } = Astro.props
+const brand = site.settings.brand || {}
+const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
+const directionNames = site.directions.map(direction => direction.crumb.toLowerCase())
+const fallbackLead = directionNames.length
+  ? `${directionNames[0].charAt(0).toUpperCase()}${directionNames[0].slice(1)}${directionNames.length > 1 ? ` и ${directionNames.slice(1).join(', ')}` : ''} по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость комплектации.`
+  : 'Мебель по индивидуальным размерам. В карточках указаны материалы, габариты и стоимость комплектации.'
+const lead = page.intro || fallbackLead
+const crumbs = [
+  { name: 'Главная', path: '/' },
+  { name: page.crumb, path: '/raboty/' },
+]
+const projectListId = new URL('/raboty/#projects', origin).toString()
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    'itemListElement': crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'name': crumb.name,
+      'item': new URL(crumb.path, origin).toString(),
+    })),
+  },
+  {
+    '@type': 'CollectionPage',
+    'name': page.h1,
+    'description': page.description,
+    'url': new URL(page.path, origin).toString(),
+    'mainEntity': { '@id': projectListId },
+  },
+  {
+    '@type': 'ItemList',
+    '@id': projectListId,
+    'numberOfItems': projects.length,
+    'itemListElement': projects.map((project, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'url': new URL(`/raboty/${project.slug}/`, origin).toString(),
+      'name': project.title,
+    })),
+  },
+]
+---
+
+<Base
+  title={page.title}
+  description={page.description}
+  path={path}
+  site={site}
+  image={page.cover || '/images/kitchen-hero.jpg'}
+  indexable={page.indexable}
+  schema={schema}
+>
+  <Breadcrumbs items={crumbs} />
+  <PageHero title={page.h1} lead={lead} image={page.cover} imageAlt={page.cover_alt || ''} />
+
+  <WorksCatalog
+    client:load
+    directions={site.directions}
+    initialVisible={8}
+  >
+    <ProjectGrid projects={projects} portfolio />
+  </WorksCatalog>
+
+  <ThreeDProjectSection
+    path={path}
+    honeypot={site.honeypot}
+    phone={String(brand.phone || '')}
+    hours={String(brand.hours || '')}
+  />
+</Base>

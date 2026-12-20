@@ -11,7 +11,7 @@ const { item } = Astro.props
 const kind = item.direction_label || 'Мебель'
 ---
 
-<section class="px-4 pt-8 pb-12 lg:px-6 lg:pt-12 lg:pb-16 xl:px-8 xl:pb-24" data-project-id={item.id}>
+<section class="px-4 pt-8 pb-6 lg:px-6 lg:pt-12 lg:pb-8 xl:px-8" data-project-id={item.id}>
   <div class="mx-auto max-w-[1280px]">
     <PageHeading title={item.title} lead={item.summary} label={`Проект / ${kind}`} />
     <div class="mt-6 grid items-start gap-6 lg:mt-8 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] xl:gap-8">
