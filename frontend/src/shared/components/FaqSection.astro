@@ -4,9 +4,11 @@ import FaqAccordion from './FaqAccordion.vue'
 interface Props {
   faqs: { question: string, answer: string }[]
   compact?: boolean
+  intro?: string
 }
 
-const { faqs, compact = false } = Astro.props
+const { faqs, compact = false, intro } = Astro.props
+const subtitle = intro?.trim()
 const faqSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -41,9 +43,11 @@ const faqSchema = JSON.stringify({
         >
           Частые вопросы
         </h2>
-        <p class="mt-6 max-w-[34ch] text-base leading-7 text-muted">
-          Собрали ответы о расчёте, замере, изготовлении и доставке.
-        </p>
+        {subtitle && (
+          <p class="mt-6 max-w-[34ch] text-base leading-7 text-muted">
+            {subtitle}
+          </p>
+        )}
       </div>
 
       <FaqAccordion faqs={faqs} client:load />

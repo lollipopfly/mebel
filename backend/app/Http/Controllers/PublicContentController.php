@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Page, Category, Project, Article, Review, Faq, Setting, Redirect};
+use App\Models\{Page, Category, Project, Article, Review, Setting, Redirect};
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -211,7 +211,7 @@ class PublicContentController extends Controller
             return [
                 'settings'=>Setting::query()->pluck('value','key'),
                 'reviews'=>Review::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['id','author','city','avatar','rating','subject','body','project_id','is_demo'])->map(fn ($review) => $this->reviewData($review)),
-                'faqs'=>Faq::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['page_path','question','answer']),
+                'faqs'=>collect(Page::query()->where('path','/')->where('published',true)->first()?->faq ?? [])->map(fn ($item) => ['page_path'=>'/','question'=>$item['question'],'answer'=>$item['answer']])->values()->all(),
                 'directions'=>$directions,
             ];
         });

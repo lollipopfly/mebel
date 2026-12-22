@@ -12,11 +12,21 @@ interface Props {
 const { site, page, projects } = Astro.props
 const brand = site.settings.brand || {}
 const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
+const phone = String(brand.phone || '').trim()
+const region = String(brand.region || '').trim()
+const hours = String(brand.hours || '').trim()
+const hoursMatch = hours.match(/(\d{1,2}):(\d{2}).*?(\d{1,2}):(\d{2})/)
+const openingHours = hoursMatch
+  ? `Mo-Su ${hoursMatch[1].padStart(2, '0')}:${hoursMatch[2]}-${hoursMatch[3].padStart(2, '0')}:${hoursMatch[4]}`
+  : undefined
 const org = {
   '@type': 'Organization',
   '@id': new URL('/#organization', origin).toString(),
-  'name': String(brand.name || 'Mebel'),
+  'name': String(brand.name || ''),
   'url': origin,
+  ...(phone ? { telephone: phone } : {}),
+  ...(region ? { areaServed: region } : {}),
+  ...(openingHours ? { openingHours } : {}),
 }
 ---
 
@@ -30,6 +40,7 @@ const org = {
   schema={[org]}
 >
   <HomeContent site={site} page={page} projects={projects} />
+
   <ThreeDProjectSection
     path="/"
     honeypot={site.honeypot}

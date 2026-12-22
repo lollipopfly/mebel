@@ -30,4 +30,4 @@ const brand = site.settings.brand || {};
 <ProcessSection />
 <Testimonials reviews={site.reviews} isDemo={Boolean(brand.demo)} />
 <!-- <RegionSection /> -->
-<FaqSection faqs={site.faqs.filter(item => item.page_path === '/')} />
+<FaqSection faqs={page.faq} intro={page.faq_intro ?? undefined} />

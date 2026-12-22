@@ -12,6 +12,7 @@ const pageSchema = z.object({
   intro: z.string().nullable(),
   blocks: z.record(z.string(), z.unknown()).nullable(),
   faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+  faq_intro: z.string().nullable().default(null),
   cover: z.string().nullable(),
   cover_alt: z.string().nullable().default(null),
   published: z.boolean(),

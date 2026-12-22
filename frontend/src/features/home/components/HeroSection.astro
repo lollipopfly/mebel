@@ -1,17 +1,14 @@
 ---
 import type { Page } from '../../../shared/api/content'
+import { Image } from 'astro:assets'
+import heroImage from '../../../assets/images/hero-bg.jpg'
 import Button from '../../../shared/components/Button.vue'
-import { srcsetFor } from '../../../shared/lib/images'
 
 interface Props {
   page: Page
 }
 
 const { page } = Astro.props
-const heroSrcset = srcsetFor('/images/hero-bg.jpg', {
-  widths: [640, 960, 1600, 2400],
-  originalWidth: 2752,
-});
 ---
 
 <section
@@ -19,13 +16,13 @@ const heroSrcset = srcsetFor('/images/hero-bg.jpg', {
   aria-labelledby="home-title"
 >
   <div class="relative isolate mx-auto min-h-[420px] w-full max-w-[1880px] overflow-hidden rounded-panel bg-dark sm:min-h-0 lg:min-h-[600px] xl:min-h-[660px]">
-    <img
-      src="/images/hero-bg-1600.webp"
-      srcset={heroSrcset}
+    <Image
+      src={heroImage}
+      widths={[640, 960, 1280, 1600, 1920, 2400]}
       sizes="(min-width: 1944px) 1880px, (min-width: 1280px) calc(100vw - 64px), (min-width: 1024px) calc(100vw - 48px), calc(100vw - 32px)"
+      format="webp"
+      quality={78}
       alt="Светлая кухня с матовыми фасадами, мраморной столешницей, островом и барными стульями"
-      width="2752"
-      height="1687"
       loading="eager"
       fetchpriority="high"
       decoding="async"

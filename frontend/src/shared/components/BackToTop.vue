@@ -1,6 +1,6 @@
 <template>
   <Button
-    styling="secondary"
+    :styling="overFooter ? 'ghost-light' : 'secondary'"
     size="icon"
     aria-label="Наверх"
     title="Наверх"
@@ -18,9 +18,13 @@ import Button from './Button.vue'
 import Icon from './Icon.vue'
 
 const visible = ref(false)
+const overFooter = ref(false)
 
 function updateVisibility() {
   visible.value = window.scrollY > 500
+  const footer = document.querySelector('footer')
+
+  overFooter.value = Boolean(footer && footer.getBoundingClientRect().top < window.innerHeight)
 }
 
 function scrollToTop() {
@@ -35,9 +39,11 @@ function scrollToTop() {
 onMounted(() => {
   updateVisibility()
   window.addEventListener('scroll', updateVisibility, { passive: true })
+  window.addEventListener('resize', updateVisibility)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateVisibility)
+  window.removeEventListener('resize', updateVisibility)
 })
 </script>

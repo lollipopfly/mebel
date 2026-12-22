@@ -37,7 +37,6 @@ const { projects } = Astro.props
           {projects.map(project => (
             <ProjectCard
               project={project}
-              sizes="(min-width: 1280px) 416px, (min-width: 768px) 50vw, 100vw"
               ctaPlacement={CtaPlacement.HomeProjects}
             />
           ))}

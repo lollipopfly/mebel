@@ -23,7 +23,6 @@ const { projects, portfolio = false } = Astro.props
           >
             <ProjectCard
               project={project}
-              sizes="(min-width: 1360px) 410px, (min-width: 1280px) 32vw, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
               priority={index === 0}
               ctaPlacement={portfolio ? CtaPlacement.WorksGrid : CtaPlacement.CategoryProjects}
             />
