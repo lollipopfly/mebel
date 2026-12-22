@@ -15,7 +15,7 @@ interface Props {
 
 const {
   project,
-  sizes = '(min-width: 1280px) 416px, (min-width: 768px) 50vw, 100vw',
+  sizes = '(min-width: 1280px) 400px, (min-width: 768px) calc(50vw - 48px), calc(100vw - 48px)',
   priority = false,
   ctaPlacement = CtaPlacementValue.ProjectCard,
 } = Astro.props

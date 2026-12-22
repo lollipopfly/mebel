@@ -39,7 +39,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-export type ButtonStyling = 'primary' | 'contrast' | 'dark' | 'light' | 'secondary'
+export type ButtonStyling = 'primary' | 'contrast' | 'dark' | 'light' | 'secondary' | 'ghost-light'
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon'
 
 interface Props {
@@ -74,11 +74,12 @@ const props = withDefaults(defineProps<Props>(), {
 const baseClasses = 'group inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full border text-sm font-medium leading-none tracking-[-.01em] no-underline transition-[background-color,border-color,color,transform] duration-short ease-gratto-reveal focus-visible:outline-2 focus-visible:outline-offset-3 motion-safe:active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none'
 
 const stylingClasses: Record<ButtonStyling, string> = {
-  primary: 'border-brand bg-brand text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark',
-  contrast: 'border-brand bg-brand text-white focus-visible:outline-on-dark [@media(hover:hover)]:hover:border-on-dark [@media(hover:hover)]:hover:bg-on-dark [@media(hover:hover)]:hover:text-dark',
-  dark: 'border-dark bg-dark text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-brand [@media(hover:hover)]:hover:bg-brand',
-  light: 'border-transparent bg-white text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
-  secondary: 'border-ink bg-transparent text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
+  'primary': 'border-brand bg-brand text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark',
+  'contrast': 'border-brand bg-brand text-white focus-visible:outline-on-dark [@media(hover:hover)]:hover:border-on-dark [@media(hover:hover)]:hover:bg-on-dark [@media(hover:hover)]:hover:text-dark',
+  'dark': 'border-dark bg-dark text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-brand [@media(hover:hover)]:hover:bg-brand',
+  'light': 'border-transparent bg-white text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
+  'secondary': 'border-ink bg-transparent text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
+  'ghost-light': 'border-on-dark/25 bg-transparent text-on-dark focus-visible:outline-brand [@media(hover:hover)]:hover:border-on-dark [@media(hover:hover)]:hover:bg-on-dark [@media(hover:hover)]:hover:text-dark',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -93,26 +94,29 @@ const sizeClass = computed(() => props.multiline
   : sizeClasses[props.size])
 
 const dotBaseClasses: Record<ButtonStyling, string> = {
-  primary: 'bg-white',
-  contrast: 'bg-white',
-  dark: 'bg-brand',
-  light: 'bg-brand',
-  secondary: 'bg-brand',
+  'primary': 'bg-white',
+  'contrast': 'bg-white',
+  'dark': 'bg-brand',
+  'light': 'bg-brand',
+  'secondary': 'bg-brand',
+  'ghost-light': 'bg-on-dark',
 }
 
 const dotAnimationClasses: Record<ButtonStyling, string> = {
-  primary: 'group-focus-visible:w-5 group-focus-visible:bg-brand [@media(hover:hover)]:group-hover:w-5 [@media(hover:hover)]:group-hover:bg-brand',
-  contrast: 'group-focus-visible:w-5 group-focus-visible:bg-brand [@media(hover:hover)]:group-hover:w-5 [@media(hover:hover)]:group-hover:bg-brand',
-  dark: 'group-focus-visible:w-5 group-focus-visible:bg-white [@media(hover:hover)]:group-hover:w-5 [@media(hover:hover)]:group-hover:bg-white',
-  light: 'group-focus-visible:w-5 [@media(hover:hover)]:group-hover:w-5',
-  secondary: 'group-focus-visible:w-5 [@media(hover:hover)]:group-hover:w-5',
+  'primary': 'group-focus-visible:w-5 group-focus-visible:bg-brand [@media(hover:hover)]:group-hover:w-5 [@media(hover:hover)]:group-hover:bg-brand',
+  'contrast': 'group-focus-visible:w-5 group-focus-visible:bg-brand [@media(hover:hover)]:group-hover:w-5 [@media(hover:hover)]:group-hover:bg-brand',
+  'dark': 'group-focus-visible:w-5 group-focus-visible:bg-white [@media(hover:hover)]:group-hover:w-5 [@media(hover:hover)]:group-hover:bg-white',
+  'light': 'group-focus-visible:w-5 [@media(hover:hover)]:group-hover:w-5',
+  'secondary': 'group-focus-visible:w-5 [@media(hover:hover)]:group-hover:w-5',
+  'ghost-light': 'group-focus-visible:w-5 [@media(hover:hover)]:group-hover:w-5',
 }
 
 const desktopDotAnimationClasses: Record<ButtonStyling, string> = {
-  primary: 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-brand lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-brand',
-  contrast: 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-brand lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-brand',
-  dark: 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-white lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-white',
-  light: 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
-  secondary: 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
+  'primary': 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-brand lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-brand',
+  'contrast': 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-brand lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-brand',
+  'dark': 'lg:group-focus-visible:w-5 lg:group-focus-visible:bg-white lg:[@media(hover:hover)]:group-hover:w-5 lg:[@media(hover:hover)]:group-hover:bg-white',
+  'light': 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
+  'secondary': 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
+  'ghost-light': 'lg:group-focus-visible:w-5 lg:[@media(hover:hover)]:group-hover:w-5',
 }
 </script>

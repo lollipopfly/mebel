@@ -6,9 +6,10 @@ import { ClientRouter } from 'astro:transitions'
 import LeadPopup from '../features/leads/components/LeadPopup.vue'
 import LeadPopupTrigger from '../features/leads/components/LeadPopupTrigger.vue'
 import BackToTop from '../shared/components/BackToTop.vue'
-import Footer from '../shared/components/Footer.astro'
 import Header from '../shared/components/Header.astro'
 import { leadPopupTexts } from '../shared/lib/leadPopupTexts'
+// import Footer from '../shared/components/Footer.astro'
+import Footer from './Footer.astro'
 import '../styles/global.css'
 
 interface Props {
@@ -108,12 +109,16 @@ ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: t
       <main class="pt-[60px] lg:pt-16 xl:pt-[72px]">
         <slot />
       </main>
-      <Footer
+      {/* <Footer
         brand={String(brand.name || '')}
         phone={String(brand.phone || '')}
         hours={String(brand.hours || '')}
         year={new Date().getFullYear()}
         directions={site.directions}
+      /> */}
+      <Footer
+        brand={brand}
+        year={new Date().getFullYear()}
       />
       <BackToTop client:load />
     </div>
