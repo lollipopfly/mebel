@@ -222,7 +222,14 @@ HTML;
                 ['Можно ли выбрать другое наполнение?','Да. Покажем варианты полок, ящиков, штанг и механизмов, затем включим выбранные позиции в расчёт.'],
             ],
         ];
-        foreach ($faqGroups as $faqPath => $faqItems) foreach ($faqItems as $i => [$question, $answer]) Faq::firstOrCreate(['page_path'=>$faqPath,'question'=>$question], ['answer'=>$answer,'published'=>true,'sort_order'=>$i,'is_demo'=>true]);
+        $homePage = Page::where('path', '/')->first();
+        if ($homePage) {
+            $homeBlocks = $homePage->blocks ?? [];
+            if (empty($homeBlocks['faq'])) {
+                $homeBlocks['faq'] = collect($faqGroups['/'] ?? [])->map(fn ($item) => ['question' => $item[0], 'answer' => $item[1]])->all();
+                $homePage->update(['blocks' => $homeBlocks]);
+            }
+        }
         Article::firstOrCreate(['slug'=>'kak-podgotovit-razmery-kuhni'], ['title'=>'Как подготовить размеры кухни для первого расчёта','summary'=>'Что измерить и сфотографировать, чтобы обсудить планировку ещё до замера.','body'=>'<p>Для предварительного расчёта отметьте длину стен, высоту помещения, окна, двери и расположение коммуникаций. Если точных размеров пока нет, приложите план квартиры или фотографии.</p><h2>Что влияет на проект</h2><p>Укажите, где находятся вода, вентиляция и розетки. Напишите, какую технику планируете оставить или приобрести.</p><h2>После предварительного расчёта</h2><p>Перед изготовлением размеры проверяются на замере. Так можно учесть неровности стен и точное положение коммуникаций.</p>','cover'=>'/images/kitchen-hero.jpg','author'=>'Редакция Mebel','related_paths'=>['/kuhni/','/zamer/'],'published'=>true,'indexable'=>false,'is_demo'=>true,'published_at'=>'2026-11-09']);
     }
 }

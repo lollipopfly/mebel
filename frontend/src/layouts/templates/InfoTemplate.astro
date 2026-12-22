@@ -62,7 +62,7 @@ const schema = [
 
   <InfoPage page={page} path={path} />
 
-  <FaqSection faqs={page.faq} compact />
+  <FaqSection faqs={page.faq} intro={page.faq_intro ?? undefined} compact />
 
   <ThreeDProjectSection
     path={path}

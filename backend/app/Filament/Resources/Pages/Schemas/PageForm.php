@@ -32,6 +32,7 @@ class PageForm
         $hasFaq = fn (Get $get): bool => in_array($get('template'), [
             PageTemplate::Info->value,
             PageTemplate::About->value,
+            PageTemplate::Home->value,
         ], true);
 
         return $schema
@@ -100,6 +101,12 @@ class PageForm
                                     ->native(false)
                                     ->default('none')
                                     ->visible(fn (Get $get): bool => $get('template') === PageTemplate::Info->value),
+                                Textarea::make('faq_intro')
+                                    ->label('Текст под заголовком FAQ')
+                                    ->helperText('Показывается над вопросами. Оставьте пустым для общего текста.')
+                                    ->rows(2)
+                                    ->visible($hasFaq)
+                                    ->columnSpanFull(),
                                 Repeater::make('faq')
                                     ->label('Вопросы и ответы')
                                     ->helperText('Показываются на странице между текстом и формой заявки.')
