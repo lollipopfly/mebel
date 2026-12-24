@@ -9,4 +9,6 @@ export enum CtaPlacement {
   WorksGrid = 'works_grid',
   CategoryProjects = 'category_projects',
   HomeProjects = 'home_projects',
+  InfoHero = 'info_hero',
+  InfoBlock = 'info_block',
 }

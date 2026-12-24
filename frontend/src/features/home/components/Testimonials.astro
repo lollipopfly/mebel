@@ -1,6 +1,6 @@
 ---
 import type { Site } from '../../../shared/api/content'
-import Button from '../../../shared/components/Button.vue'
+// import Button from '../../../shared/components/Button.vue'
 import TestimonialsCarousel from './TestimonialsCarousel.vue'
 
 interface Props {
@@ -30,14 +30,14 @@ const { reviews, isDemo } = Astro.props;
         <TestimonialsCarousel client:load reviews={reviews} isDemo={isDemo} />
       </div>
 
-      <Button
+      {/* <Button
         href="/otzyvy/"
         styling="secondary"
         size="md"
         className="mt-6 justify-self-center lg:col-start-2 lg:row-start-1 lg:mt-0 lg:justify-self-end"
       >
         Смотреть все отзывы
-      </Button>
+      </Button> */}
     </div>
   </section>
 )}

@@ -1,30 +1,39 @@
 ---
 import { CtaPlacement } from '../lib/ctaPlacement'
-import Button from './Button.vue'
+import Icon from './Icon.astro'
 import MobileMenu from './MobileMenu.vue'
 
 interface DirectionLink {
   path: string
   crumb: string
+  children: { path: string, crumb: string }[]
 }
 interface Props {
   brand: string
   phone: string
+  hours: string
   directions: DirectionLink[]
 }
-const { brand, phone, directions } = Astro.props
+const { brand, phone, hours, directions } = Astro.props
+const hoursLabel = hours.replace(/\s*[–-]\s*/g, ' – ')
 const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
 const path = Astro.url.pathname
 const links = [
-  ...directions.map(direction => [direction.path, direction.crumb] as const),
-  ['/raboty/', 'Наши работы'],
-  ['/o-nas/', 'О нас'],
   ['/kontakty/', 'Контакты'],
-] as const;
+] as const
+const buyerLinks = [
+  { path: '/zamer/', crumb: 'Замер' },
+  { path: '/dostavka-i-sborka/', crumb: 'Доставка и сборка' },
+]
+const isBuyerPath = buyerLinks.some(link => link.path === path)
+
+function isDirectionActive(direction: DirectionLink) {
+  return path === direction.path || direction.children.some(child => child.path === path)
+}
 ---
 
 <header class="fixed inset-x-0 top-0 z-30 h-[60px] border-b border-line bg-canvas lg:h-16 xl:h-[72px]">
-  <div class="mx-auto flex h-full max-w-[1360px] items-center gap-6 px-4 lg:px-6 xl:px-8">
+  <div class="mx-auto flex h-full max-w-[1360px] items-center gap-4 px-4 lg:px-6 xl:px-8">
     <a
       href="/"
       class="shrink-0 text-2xl font-semibold leading-none tracking-[-.06em] text-ink lg:text-3xl"
@@ -35,8 +44,115 @@ const links = [
     </a>
     <nav
       aria-label="Главное меню"
-      class="ml-auto hidden items-center gap-6 text-sm font-medium xl:flex"
+      class="mx-auto hidden items-center gap-3 text-sm font-medium lg:flex xl:gap-6"
     >
+      {directions.map(direction => (
+        <div class="group relative">
+          <div class="flex items-center gap-1">
+            <a
+              href={direction.path}
+              aria-current={isDirectionActive(direction) ? 'page' : undefined}
+              class:list={[
+                'border-b-2 py-2 transition-colors hover:text-accent',
+                isDirectionActive(direction)
+                  ? 'border-accent text-accent'
+                  : 'border-transparent text-ink',
+              ]}
+            >
+              {direction.crumb}
+            </a>
+            {direction.children.length > 0 && (
+              <button
+                type="button"
+                class="flex size-6 cursor-pointer items-center justify-center transition-colors hover:text-accent"
+                aria-label={`Открыть категории: ${direction.crumb}`}
+              >
+                <span class="transition-transform duration-short group-focus-within:rotate-180 group-hover:rotate-180 motion-reduce:transition-none">
+                  <Icon name="chevron-down" size={14} />
+                </span>
+              </button>
+            )}
+          </div>
+          {direction.children.length > 0 && (
+            <div class="invisible absolute left-0 top-full z-40 pt-2 opacity-0 transition-[opacity,visibility] duration-short group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 motion-reduce:transition-none">
+              <ul class="grid min-w-56 rounded-2xl bg-surface p-2 shadow-xl">
+                {direction.children.map(child => (
+                  <li>
+                    <a
+                      href={child.path}
+                      aria-current={path === child.path ? 'page' : undefined}
+                      class:list={[
+                        'block rounded-xl px-3 py-2 transition-colors hover:bg-surface-soft hover:text-accent',
+                        path === child.path ? 'bg-surface-soft text-accent' : 'text-ink',
+                      ]}
+                    >
+                      {child.crumb}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ))}
+      <a
+        href="/raboty/"
+        aria-current={path === '/raboty/' ? 'page' : undefined}
+        class:list={[
+          'border-b-2 py-2 transition-colors hover:text-accent',
+          path === '/raboty/'
+            ? 'border-accent text-accent'
+            : 'border-transparent text-ink',
+        ]}
+      >
+        Наши работы
+      </a>
+      <a
+        href="/o-nas/"
+        aria-current={path === '/o-nas/' ? 'page' : undefined}
+        class:list={[
+          'border-b-2 py-2 transition-colors hover:text-accent',
+          path === '/o-nas/'
+            ? 'border-accent text-accent'
+            : 'border-transparent text-ink',
+        ]}
+      >
+        О нас
+      </a>
+      <div class="group relative">
+        <button
+          type="button"
+          class:list={[
+            'flex cursor-pointer items-center gap-1 border-b-2 py-2 transition-colors hover:text-accent',
+            isBuyerPath
+              ? 'border-accent text-accent'
+              : 'border-transparent text-ink',
+          ]}
+        >
+          Покупателям
+          <span class="transition-transform duration-short group-focus-within:rotate-180 group-hover:rotate-180 motion-reduce:transition-none">
+            <Icon name="chevron-down" size={14} />
+          </span>
+        </button>
+        <div class="invisible absolute left-0 top-full z-40 pt-2 opacity-0 transition-[opacity,visibility] duration-short group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 motion-reduce:transition-none">
+          <ul class="grid min-w-56 rounded-2xl bg-surface p-2 shadow-xl">
+            {buyerLinks.map(link => (
+              <li>
+                <a
+                  href={link.path}
+                  aria-current={path === link.path ? 'page' : undefined}
+                  class:list={[
+                    'block rounded-xl px-3 py-2 transition-colors hover:bg-surface-soft hover:text-accent',
+                    path === link.path ? 'bg-surface-soft text-accent' : 'text-ink',
+                  ]}
+                >
+                  {link.crumb}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
       {links.map(([href, label]) => (
         <a
           href={href}
@@ -52,24 +168,24 @@ const links = [
         </a>
       ))}
     </nav>
-    <a
-      href={phoneHref}
-      data-cta-placement={CtaPlacement.Header}
-      class="ml-auto hidden whitespace-nowrap text-sm font-medium text-ink hover:text-accent lg:inline xl:ml-6"
-    >
-      {phone}
-    </a>
-    <Button
-      href={phoneHref}
-      data-cta-placement={CtaPlacement.Header}
-      styling="secondary"
-      size="sm"
-      className="ml-auto h-11 lg:hidden"
-    >
-      Позвонить
-    </Button>
-    <slot name="lead-action" />
+    <div class="contents lg:flex lg:items-center lg:gap-3 xl:gap-6">
+      <div class="hidden flex-col items-end gap-0.5 lg:flex">
+        <a
+          href={phoneHref}
+          data-cta-placement={CtaPlacement.Header}
+          class="whitespace-nowrap text-base font-medium text-ink hover:text-accent xl:text-lg"
+        >
+          {phone}
+        </a>
+        <span class="whitespace-nowrap text-xs text-muted">
+          Саратов и область{hoursLabel && <span class="hidden xl:inline"> · {hoursLabel}</span>}
+        </span>
+      </div>
+      <div class="hidden items-center lg:flex">
+        <slot name="lead-action" />
+      </div>
+    </div>
     <slot name="lead-popup" />
-    <MobileMenu client:load phone={phone} directions={directions} />
+    <MobileMenu client:load phone={phone} hours={hours} path={path} directions={directions} />
   </div>
 </header>

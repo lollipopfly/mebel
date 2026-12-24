@@ -16,6 +16,7 @@
       :project-id="context.projectId"
       :kind="context.kind"
       :intent="context.intent || (context.projectId ? LeadIntent.ProjectRequest : LeadIntent.HeaderCalc)"
+      :cta-placement="context.ctaPlacement"
       :show-files="context.showFiles !== false"
       @success="onSuccess"
     />

@@ -135,6 +135,7 @@
 
 <script setup lang="ts">
 import type { HoneypotPayload } from '../../../shared/api/content'
+import type { CtaPlacement } from '../../../shared/lib/ctaPlacement'
 import { computed, nextTick, ref, watch } from 'vue'
 import Button from '../../../shared/components/Button.vue'
 import Checkbox from '../../../shared/components/Checkbox.vue'
@@ -149,6 +150,7 @@ interface Props {
   projectId?: number
   kind?: string
   intent?: LeadIntent
+  ctaPlacement?: CtaPlacement
   showFiles?: boolean
 }
 
@@ -160,6 +162,7 @@ const props = withDefaults(defineProps<Props>(), {
   projectId: undefined,
   kind: undefined,
   intent: LeadIntent.HeaderCalc,
+  ctaPlacement: undefined,
   showFiles: true,
 })
 
@@ -194,6 +197,7 @@ const {
   placement: 'popup',
   formElement: () => formElement.value,
   kind: () => props.kind,
+  ctaPlacement: () => props.ctaPlacement,
   projectId: () => props.projectId,
   filesInputId: 'lead-popup-files',
   filesInvalid: () => filesInvalid.value,

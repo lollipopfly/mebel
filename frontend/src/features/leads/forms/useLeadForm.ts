@@ -1,3 +1,4 @@
+import type { CtaPlacement } from '../../../shared/lib/ctaPlacement'
 import type { LeadIntent } from '../../../shared/lib/leadIntent'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { track } from '../../../shared/lib/analytics'
@@ -12,6 +13,7 @@ interface Options {
   filesInputId?: string
   filesInvalid?: () => boolean
   kind?: () => string | undefined
+  ctaPlacement?: () => CtaPlacement | undefined
   projectId?: () => number | undefined
 }
 
@@ -74,11 +76,13 @@ export function useLeadForm(options: Options) {
 
   function analyticsData(extra: { error_stage?: 'validation' | 'server' | 'network' } = {}) {
     const projectId = options.projectId?.()
+    const ctaPlacement = options.ctaPlacement?.()
 
     return {
       placement: options.placement,
       form_intent: options.intent(),
       ...(projectId ? { project_id: projectId } : {}),
+      ...(ctaPlacement ? { cta_placement: ctaPlacement } : {}),
       ...extra,
     }
   }

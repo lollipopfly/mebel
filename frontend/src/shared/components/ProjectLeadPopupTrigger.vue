@@ -36,6 +36,7 @@ function openPopup() {
     projectId: props.projectId,
     projectTitle: props.projectTitle,
     kind: props.kind,
+    ctaPlacement: props.ctaPlacement,
   })
 }
 </script>

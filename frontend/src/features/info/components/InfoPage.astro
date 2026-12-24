@@ -4,6 +4,7 @@ import HeroLeadButton from '../../../features/leads/components/HeroLeadButton.vu
 import { infoCtaActions, resolveInfoCta } from '../../../features/leads/lib/ctaActions'
 import PageHero from '../../../shared/components/PageHero.astro'
 import TextBlock from '../../../shared/components/TextBlock.astro'
+import { CtaPlacement } from '../../../shared/lib/ctaPlacement'
 
 interface Props {
   page: Page
@@ -25,6 +26,7 @@ const blockCtas = Object.entries(infoCtaActions)
       title={cta.title}
       description={cta.description}
       intent={cta.intent}
+      cta-placement={CtaPlacement.InfoHero}
       show-files={cta.showFiles}
     />
   )}
@@ -43,6 +45,7 @@ const blockCtas = Object.entries(infoCtaActions)
           title={preset.title}
           description={preset.description}
           intent={preset.intent}
+          cta-placement={CtaPlacement.InfoBlock}
           show-files={preset.showFiles}
         />
       </div>

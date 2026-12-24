@@ -1,16 +1,139 @@
 ---
+import FooterCalcButton from '../../features/leads/components/FooterCalcButton.vue'
 import { CtaPlacement } from '../lib/ctaPlacement'
 
-interface Props { brand: string, phone: string, hours: string, year: number, directions: { path: string, crumb: string }[] }
-const { brand, phone, hours, year, directions } = Astro.props
-const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`
----
-<footer class="bg-dark px-4 pt-12 pb-8 text-on-dark lg:px-6 xl:px-8 xl:pt-24">
-  <div class="mx-auto grid max-w-[1280px] gap-8 lg:grid-cols-[2fr_1fr_1fr]">
-    <div><a href="/" class="text-4xl font-semibold leading-none tracking-[-.06em]">{brand}<span class="text-brand">.</span></a><p class="mt-6 max-w-[36ch] text-sm leading-6 text-on-dark-muted">Кухни и шкафы по индивидуальным размерам для Саратова, городов, посёлков, сёл и деревень всей области.</p></div>
-    <nav aria-label="Разделы" class="grid content-start gap-4 text-sm">{directions.map(direction => <a class="hover:underline" href={direction.path}>{direction.crumb}</a>)}<a class="hover:underline" href="/raboty/">Наши работы</a><a class="hover:underline" href="/blog/">Полезные статьи</a></nav>
-    <nav aria-label="Информация" class="grid content-start gap-4 text-sm"><a class="hover:underline" href="/o-nas/">О нас</a><a class="hover:underline" href="/zamer/">Замер</a><a class="hover:underline" href="/dostavka-i-sborka/">Доставка и сборка</a><a class="hover:underline" href="/kontakty/">Контакты</a></nav>
-  </div>
+interface Props {
+  brand: Record<string, unknown>
+  year: number
+}
 
-  <div class="mx-auto mt-16 flex max-w-[1280px] flex-wrap justify-between gap-6 border-t border-on-dark/25 pt-6 text-xs leading-5 text-on-dark-muted"><span>© {year} {brand}</span><span><a href={phoneHref} data-cta-placement={CtaPlacement.Footer} class="hover:text-on-dark">{phone}</a> · {hours}</span><span><a href="/privacy/" class="hover:text-on-dark">Политика конфиденциальности</a> · <a href="/consent/" class="hover:text-on-dark">Согласие</a></span></div>
+const { brand, year } = Astro.props
+const brandName = String(brand.name || 'Mebel')
+const phone = String(brand.phone || '').trim()
+const hours = String(brand.hours || '').trim()
+const phoneHref = phone ? `tel:${phone.replace(/[^+\d]/g, '')}` : undefined
+// const telegramUrl = String(brand.telegram || 'https://t.me/')
+// const socialLinks = [
+//   { label: 'VK', href: String(brand.vk || 'https://vk.com/') },
+//   { label: 'Telegram', href: telegramUrl },
+//   { label: 'Дзен', href: String(brand.dzen || 'https://dzen.ru/') },
+//   { label: 'Яндекс Карты', href: String(brand.maps || 'https://yandex.ru/maps/') },
+// ]
+const navColumns = [
+  {
+    title: 'Каталог',
+    links: [
+      { label: 'Кухни', href: '/kuhni/' },
+      { label: 'Шкафы', href: '/shkafy/' },
+      { label: 'Наши работы', href: '/raboty/' },
+    ],
+  },
+  {
+    title: 'Покупателям',
+    links: [
+      { label: 'О нас', href: '/o-nas/' },
+      { label: 'Замер', href: '/zamer/' },
+      { label: 'Доставка и сборка', href: '/dostavka-i-sborka/' },
+      { label: 'Контакты', href: '/kontakty/' },
+    ],
+  },
+  {
+    title: 'Конфиденциальность',
+    links: [
+      { label: 'Политика конфиденциальности', href: '/privacy/' },
+      { label: 'Согласие на обработку данных', href: '/consent/' },
+    ],
+  },
+]
+const footerImage = '/images/footer-img.jpg'
+// const inn = String(brand.inn || '—')
+// const ogrn = String(brand.ogrn || '—')
+const linkClass = 'block py-2.5 text-sm leading-5 text-on-dark-muted transition-colors duration-short ease-gratto-quick hover:text-on-dark motion-reduce:transition-none md:py-0 md:leading-6'
+---
+
+<footer class="mt-8 rounded-t-3xl bg-dark px-4 pb-8 pt-10 text-on-dark md:px-6 lg:px-8 xl:pt-16">
+  <div class="mx-auto max-w-[1280px]">
+    <div class="flex flex-col gap-8 border-b border-on-dark/10 pb-10 md:flex-row md:items-end md:justify-between md:pb-12">
+      <a
+        href="/"
+        aria-label={`${brandName} — главная`}
+        class="inline-block shrink-0 font-display text-[clamp(64px,11vw,152px)] font-medium leading-[.9] tracking-[-.04em] text-on-dark"
+      >
+        {brandName}<span class="text-brand">.</span>
+      </a>
+      <p class="max-w-[42ch] text-sm leading-6 text-on-dark-muted md:max-w-none md:shrink-0 md:whitespace-nowrap md:text-right md:text-base md:leading-7">
+        Кухни и шкафы на заказ.<br />
+        Без салонных наценок в Саратове и области.
+      </p>
+    </div>
+
+    <div class="grid gap-10 border-b border-on-dark/10 py-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:gap-16 lg:py-12">
+      <nav aria-label="Навигация в подвале" class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+        {navColumns.map(column => (
+          <div class="flex flex-col gap-4">
+            <p class="font-mono text-xs uppercase tracking-[.08em] text-on-dark/50">{column.title}</p>
+            <ul class="flex flex-col md:gap-2.5">
+              {column.links.map(link => (
+                <li>
+                  <a href={link.href} class={linkClass}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <address class="flex flex-col gap-5 not-italic lg:items-end lg:text-right">
+        {phone && (
+          <a
+            href={phoneHref}
+            data-cta-placement={CtaPlacement.Footer}
+            class="inline-flex min-h-11 items-center text-3xl font-normal leading-tight tracking-[-.03em] text-on-dark transition-colors duration-short ease-gratto-quick hover:text-brand md:text-5xl lg:justify-end motion-reduce:transition-none"
+          >
+            {phone}
+          </a>
+        )}
+        <p class="text-sm leading-6 text-on-dark-muted">
+          {hours || 'Ежедневно с 09:00 до 20:00'}<span class="hidden sm:inline"> · </span><br class="sm:hidden" /><span class="whitespace-nowrap">Саратов и область</span>
+        </p>
+      </address>
+    </div>
+
+    <div class="grid gap-8 border-b border-on-dark/10 py-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end lg:gap-10 xl:gap-12">
+      <img
+        src={footerImage}
+        alt="Современная кухня с островом и тёплой подсветкой"
+        width="683"
+        height="490"
+        loading="lazy"
+        fetchpriority="low"
+        decoding="async"
+        class="aspect-[16/10] w-full rounded-xl object-cover ring-1 ring-black/10"
+      />
+      <h2 class="max-w-[18ch] text-balance text-2xl font-normal leading-[1.15] tracking-[-.025em] md:text-4xl lg:max-w-[14ch]">
+        Есть эскиз или размеры?
+      </h2>
+      <div class="flex min-w-0 flex-col gap-4">
+        <!-- <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Мы в соцсетях">
+          {socialLinks.map(link => (
+            <li>
+              <a href={link.href} target="_blank" rel="noopener noreferrer" class="text-on-dark-muted underline-offset-4 transition-colors duration-short ease-gratto-quick hover:text-on-dark hover:underline motion-reduce:transition-none">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul> -->
+        <p class="max-w-[44ch] text-sm leading-6 text-on-dark-muted">
+          Пришлите размеры или план помещения - рассчитаем стоимость по Вашим размерам.
+        </p>
+        <div class="self-start">
+          <FooterCalcButton client:load />
+        </div>
+      </div>
+    </div>
+
+    <div class="flex text-center flex-col gap-1 pt-6 text-xs leading-5 text-on-dark-muted">
+      <p>© {year} {brandName}. Все права защищены.</p>
+    </div>
+  </div>
 </footer>
