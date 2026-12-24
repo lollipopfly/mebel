@@ -12,6 +12,7 @@
 </template>
 
 <script setup lang="ts">
+import type { CtaPlacement } from '../../../shared/lib/ctaPlacement'
 import type { LeadIntent } from '../../../shared/lib/leadIntent'
 import Button from '../../../shared/components/Button.vue'
 import { useLeadPopup } from '../../../shared/lib/useLeadPopup'
@@ -21,6 +22,7 @@ interface Props {
   title: string
   description: string
   intent: LeadIntent
+  ctaPlacement?: CtaPlacement
   showFiles?: boolean
   analyticsId?: string
 }
@@ -36,6 +38,7 @@ function openPopup() {
     title: props.title,
     description: props.description,
     intent: props.intent,
+    ctaPlacement: props.ctaPlacement,
     showFiles: props.showFiles,
   })
 }

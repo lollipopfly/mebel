@@ -1,3 +1,4 @@
+import type { CtaPlacement } from './ctaPlacement'
 import type { LeadIntent } from './leadIntent'
 import { computed, ref } from 'vue'
 
@@ -9,6 +10,7 @@ export interface LeadPopupContext {
   description?: string
   intent?: LeadIntent
   showFiles?: boolean
+  ctaPlacement?: CtaPlacement
 }
 
 interface LeadPopupState {
