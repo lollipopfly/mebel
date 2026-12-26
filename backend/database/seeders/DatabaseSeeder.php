@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\{Page, Category, Project, Article, Review, Faq, Setting};
+use App\Models\{Page, Category, Project, ProjectTag, Article, Review, Faq, Setting};
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -209,9 +209,31 @@ HTML;
             ['uglovoy-shkaf-spalnya','wardrobe','Угловой шкаф для спальни','1400 × 1400 × 2500 мм',99000,['/shkafy/','/shkafy/uglovye/'],'Угловое хранение, полки, штанги и ящики'],
             ['shkaf-uteplennaya-lodzhiya','wardrobe','Шкаф для утеплённой лоджии','1200 × 2300 × 500 мм',69000,['/shkafy/','/shkafy/na-balkon/'],'Корпусные секции для утеплённой лоджии, полки и распашные двери'],
         ];
+        $projectTags = [
+            ['name' => 'МДФ / эмаль', 'slug' => 'mdf-enamel', 'direction' => 'all', 'sort_order' => 1],
+            ['name' => 'Пластик / HPL', 'slug' => 'plastic-hpl', 'direction' => 'all', 'sort_order' => 2],
+            ['name' => 'До потолка', 'slug' => 'floor-to-ceiling', 'direction' => 'all', 'sort_order' => 3],
+            ['name' => 'Маленькие', 'slug' => 'small', 'direction' => 'kuhni', 'sort_order' => 4],
+        ];
+        foreach ($projectTags as $tag) {
+            ProjectTag::firstOrCreate(['slug' => $tag['slug']], [...$tag, 'published' => true]);
+        }
+        $tagIds = ProjectTag::query()->pluck('id', 'slug');
+        $projectTagMap = [
+            'uglovaya-kuhnya-mdf' => ['mdf-enamel'],
+            'pryamaya-kuhnya-studiya' => ['plastic-hpl', 'small'],
+            'malenkaya-uglovaya-kuhnya' => ['mdf-enamel', 'small'],
+            'vstroennyy-shkaf-kupe-prihozhaya' => ['floor-to-ceiling'],
+            'raspashnoy-shkaf-do-potolka' => ['mdf-enamel', 'floor-to-ceiling'],
+            'uglovoy-shkaf-spalnya' => ['floor-to-ceiling'],
+            'shkaf-uteplennaya-lodzhiya' => ['plastic-hpl'],
+        ];
         foreach ($projects as $i=>[$slug,$kind,$title,$size,$price,$paths,$materials]) {
             $project = Project::firstOrCreate(['slug'=>$slug], ['kind'=>$kind,'title'=>$title,'summary'=>"Проект по размерам {$size}. {$materials}.",'story'=>'При проектировании учли размеры помещения, сценарии хранения и расположение мебели. Итоговая комплектация согласуется до изготовления.','specs'=>['Размеры'=>$size,'Материалы и наполнение'=>$materials],'images'=>[['src'=>$slug==='shkaf-uteplennaya-lodzhiya'?'/images/balcony.jpg':($kind==='kitchen'?'/images/kitchen-hero.jpg':'/images/wardrobe.jpg'),'alt'=>$title,'caption'=>'Общий вид мебели'],['src'=>$kind==='kitchen'?'/images/kitchen-detail.jpg':'/images/wardrobe-detail.jpg','alt'=>'Деталь проекта: '.($kind==='kitchen'?'выдвижное хранение кухни':'внутреннее наполнение шкафа'),'caption'=>'Детали хранения']],'price'=>$price,'price_type'=>'historical','price_date'=>'2026-11-09','price_includes'=>'Мебель, согласованная фурнитура, доставка и сборка','published'=>true,'show_on_home'=>in_array($slug,['uglovaya-kuhnya-mdf','pryamaya-kuhnya-studiya','malenkaya-uglovaya-kuhnya','vstroennyy-shkaf-kupe-prihozhaya','raspashnoy-shkaf-do-potolka','uglovoy-shkaf-spalnya'],true),'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
             $project->categories()->sync(Category::query()->whereIn('path', $paths)->pluck('id')->all());
+            $project->tags()->syncWithoutDetaching(
+                collect($projectTagMap[$slug] ?? [])->map(fn ($tagSlug) => $tagIds[$tagSlug] ?? null)->filter()->values()->all()
+            );
             if ($project->is_demo && $project->price_includes === 'Мебель, согласованная фурнитура, доставка и сборка для тестового примера') {
                 $project->update(['price_includes' => 'Мебель, согласованная фурнитура, доставка и сборка']);
             }

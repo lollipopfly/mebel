@@ -1,0 +1,16 @@
+---
+interface Props {
+  name: string
+  className?: string
+}
+const { name, className = 'size-6' } = Astro.props
+const icons = import.meta.glob('/src/assets/icons/category/*.svg', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>
+const raw = icons[`/src/assets/icons/category/${name}.svg`]
+const svg = raw?.replace('<svg', `<svg class="${className}" aria-hidden="true" focusable="false"`)
+---
+
+{svg && <Fragment set:html={svg} />}

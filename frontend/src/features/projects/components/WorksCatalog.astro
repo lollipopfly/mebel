@@ -13,22 +13,30 @@ interface Direction {
   crumb: string
   children: DirectionChild[]
 }
+interface CatalogTag {
+  slug: string
+  name: string
+}
 interface Props {
   projects: Project[]
-  directions: Direction[]
+  directions?: Direction[]
+  tags?: CatalogTag[]
   initialDirection?: string
   initialVisible?: number
   showDirectionTabs?: boolean
   isBigChips?: boolean
+  showFilters?: boolean
   portfolio?: boolean
 }
 const {
   projects,
-  directions,
+  directions = [],
+  tags = [],
   initialDirection = '',
   initialVisible = WORKS_INITIAL_VISIBLE,
   showDirectionTabs = true,
   isBigChips = false,
+  showFilters = true,
   portfolio = false,
 } = Astro.props
 ---
@@ -37,10 +45,12 @@ const {
   <WorksCatalogChips
     client:load
     directions={directions}
+    tags={tags}
     initialDirection={initialDirection}
     initialVisible={initialVisible}
     showDirectionTabs={showDirectionTabs}
     isBigChips={isBigChips}
+    showFilters={showFilters}
   />
 
   <div class="order-2">

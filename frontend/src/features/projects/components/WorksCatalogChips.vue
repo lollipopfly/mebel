@@ -1,6 +1,6 @@
 <template>
   <div ref="root" class="contents">
-    <section class="order-1 px-4 lg:px-6 xl:px-8">
+    <section v-if="hasFilters" class="order-1 px-4 lg:px-6 xl:px-8">
       <div class="mx-auto max-w-[1280px]">
         <WorksFilterButtons
           :tabs="tabs"
@@ -8,7 +8,7 @@
           :active-direction="activeDirection"
           :active-subcategory="activeSubcategory"
           :sub-tags-label="subTagsLabel"
-          :show-direction-tabs="showDirectionTabs"
+          :show-direction-tabs="tagMode || showDirectionTabs"
           :is-big-chips="isBigChips"
           @select-direction="selectDirection"
           @select-subcategory="selectSubcategory"
@@ -39,23 +39,31 @@ interface Direction {
   crumb: string
   children: DirectionChild[]
 }
+interface CatalogTag {
+  slug: string
+  name: string
+}
 interface Props {
   directions: Direction[]
+  tags?: CatalogTag[]
   initialDirection?: string
   initialVisible?: number
   showDirectionTabs?: boolean
   isBigChips?: boolean
+  showFilters?: boolean
 }
-interface Tag {
+interface Tab {
   path: string
   label: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  tags: () => [],
   initialDirection: '',
   initialVisible: WORKS_INITIAL_VISIBLE,
   showDirectionTabs: true,
   isBigChips: false,
+  showFilters: true,
 })
 
 const root = ref<HTMLElement | null>(null)
@@ -65,10 +73,17 @@ const visibleLimit = ref(props.initialVisible)
 const cards = ref<HTMLElement[]>([])
 const matchedCount = ref(0)
 
-const tabs = computed(() => [
-  { path: '', label: 'Все' },
-  ...props.directions.map(direction => ({ path: direction.path, label: direction.crumb })),
-])
+const tagMode = computed(() => props.tags.length > 0)
+const hasFilters = computed(() => props.showFilters && (tagMode.value || props.directions.length > 0))
+const tabs = computed<Tab[]>(() => tagMode.value
+  ? [
+      { path: '', label: 'Все проекты' },
+      ...props.tags.map(tag => ({ path: tag.slug, label: tag.name })),
+    ]
+  : [
+      { path: '', label: 'Все' },
+      ...props.directions.map(direction => ({ path: direction.path, label: direction.crumb })),
+    ])
 const activeDirectionItem = computed(() => props.directions.find(direction => direction.path === activeDirection.value) || null)
 const rootByPath = computed(() => {
   const map = new Map<string, string>()
@@ -81,7 +96,10 @@ const rootByPath = computed(() => {
 
   return map
 })
-const subTags = computed<Tag[]>(() => {
+const subTags = computed<Tab[]>(() => {
+  if (tagMode.value)
+    return []
+
   const current = activeDirectionItem.value
 
   if (!current)
@@ -147,22 +165,24 @@ function showMore() {
 
 function collectCards() {
   const catalog = root.value?.closest<HTMLElement>('[data-works-catalog]')
-
   cards.value = Array.from(catalog?.querySelectorAll<HTMLElement>('[data-work-card]') || [])
 }
 
-function cardMatches(card: HTMLElement) {
-  let paths: string[] = []
-
+function parseList(value: string | undefined) {
   try {
-    const parsed = JSON.parse(card.dataset.categoryPaths || '[]')
-
-    if (Array.isArray(parsed))
-      paths = parsed.filter((item): item is string => typeof item === 'string')
+    const parsed = JSON.parse(value || '[]')
+    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : []
   }
   catch {
-    paths = []
+    return []
   }
+}
+
+function cardMatches(card: HTMLElement) {
+  if (tagMode.value)
+    return !activeDirection.value || parseList(card.dataset.projectTags).includes(activeDirection.value)
+
+  const paths = parseList(card.dataset.categoryPaths)
 
   if (activeSubcategory.value)
     return paths.includes(activeSubcategory.value)

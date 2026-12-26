@@ -19,6 +19,7 @@ const { projects, portfolio = false } = Astro.props
           <div
             data-work-card
             data-category-paths={JSON.stringify(project.category_paths || [])}
+            data-project-tags={JSON.stringify((project.tags || []).map(tag => tag.slug))}
             class="h-full min-w-0 transition-[opacity,translate] duration-1000 ease-gratto-reveal motion-reduce:transition-none"
           >
             <ProjectCard

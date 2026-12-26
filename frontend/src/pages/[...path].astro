@@ -18,6 +18,7 @@ let site: Site | null = null
 let page: Page | null = null
 let pages: Page[] = []
 let projects: Project[] = []
+let filters: { slug: string, name: string }[] = []
 let articles: Article[] = []
 const pager: ProjectPage | null = null
 let routeKind = 'page'
@@ -42,10 +43,12 @@ try {
       const result = await Promise.all([
         api.categories(),
         api.projects(path),
+        page.parent_path === '/' ? api.catalogFilters(path) : Promise.resolve([]),
       ])
 
       pages = result[0]
       projects = result[1]
+      filters = result[2]
     }
   }
 }
@@ -117,6 +120,7 @@ const canonicalPath = pageNumber > 1 && pager
           path={path}
           pages={pages}
           projects={projects}
+          filters={filters}
           pager={pager}
           pageNumber={pageNumber}
         />

@@ -18,10 +18,11 @@ interface Props {
   path: string
   pages: Page[]
   projects: Project[]
+  filters: { slug: string, name: string }[]
   pager: ProjectPage | null
   pageNumber: number
 }
-const { site, page, path, pages, projects, pager, pageNumber } = Astro.props
+const { site, page, path, pages, projects, filters, pager, pageNumber } = Astro.props
 const brand = site.settings.brand || {}
 const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
 const title = pageNumber > 1 && pager ? `${page.title} — страница ${pageNumber}` : page.title
@@ -49,15 +50,6 @@ if (page.parent_path && page.parent_path !== '/' && parent) {
 crumbs.push({ name: page.crumb, path: page.path })
 const direction = isDirection ? page : parent
 const catalogDetails = getCatalogDetails(page.path || '')
-const filterDirections = direction
-  ? [{
-      path: direction.path,
-      crumb: direction.crumb,
-      children: pages
-        .filter(p => p.parent_path === direction.path)
-        .map(p => ({ path: p.path, crumb: p.crumb })),
-    }]
-  : []
 const selectedFaqs = page.faq
 
 const canonicalPath = pageNumber > 1 && pager ? `${path}?page=${pageNumber}` : path
@@ -97,11 +89,9 @@ const schema = [
 
   <WorksCatalog
     projects={projects}
-    directions={filterDirections}
-    initialDirection={direction?.path || ''}
+    tags={isDirection ? filters : []}
     initialVisible={WORKS_INITIAL_VISIBLE}
-    showDirectionTabs={false}
-    isBigChips
+    showFilters={isDirection}
   />
 
   {catalogDetails && (
@@ -120,8 +110,6 @@ const schema = [
   </section> -->
 
   <!-- <CategoryMaterials page={page} /> -->
-
-  <!-- <OrderSteps /> -->
 
   <FaqSection faqs={selectedFaqs} intro={page.faq_intro ?? undefined} compact />
 

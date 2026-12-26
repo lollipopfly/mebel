@@ -13,6 +13,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/redirect', [PublicContentController::class, 'redirect']);
     Route::get('/sitemap', [PublicContentController::class, 'sitemap']);
     Route::get('/projects', [PublicContentController::class, 'projects']);
+    Route::get('/catalog-filters', [PublicContentController::class, 'catalogFilters']);
     Route::get('/projects-page', [PublicContentController::class, 'projectsPage']);
     Route::get('/projects/{slug}', [PublicContentController::class, 'project']);
     Route::get('/articles', [PublicContentController::class, 'articles']);

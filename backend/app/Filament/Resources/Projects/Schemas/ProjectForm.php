@@ -45,6 +45,36 @@ class ProjectForm
                                     ->native(false)
                                     ->helperText('Можно выбрать несколько категорий. Родительская категория подтягивает проекты подкатегорий автоматически.')
                                     ->columnSpanFull(),
+                                Select::make('tags')
+                                    ->label('Теги фильтра')
+                                    ->relationship('tags', 'name')
+                                    ->multiple()
+                                    ->searchable()
+                                    ->preload()
+                                    ->native(false)
+                                    ->createOptionForm([
+                                        TextInput::make('name')->label('Название')->required(),
+                                        TextInput::make('slug')->label('Код (slug)')
+                                            ->required()
+                                            ->unique(table: 'project_tags', column: 'slug')
+                                            ->helperText('Латиницей, без пробелов.'),
+                                        Select::make('direction')->label('Направление')
+                                            ->options([
+                                                'all' => 'Все направления',
+                                                'kuhni' => 'Кухни',
+                                                'shkafy' => 'Шкафы',
+                                            ])
+                                            ->default('all')
+                                            ->required()
+                                            ->native(false),
+                                        TextInput::make('sort_order')->label('Порядок')
+                                            ->numeric()
+                                            ->default(0),
+                                        Toggle::make('published')->label('Опубликовано')
+                                            ->default(true),
+                                    ])
+                                    ->helperText('Используются для фильтрации на главных страницах направлений.')
+                                    ->columnSpanFull(),
                                 TextInput::make('price_type')->label('Тип цены')
                                     ->required()
                                     ->default('historical'),
