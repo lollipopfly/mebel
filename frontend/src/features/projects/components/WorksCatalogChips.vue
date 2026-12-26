@@ -1,6 +1,6 @@
 <template>
   <div ref="root" class="contents">
-    <section v-if="hasFilters" class="order-1 px-4 lg:px-6 xl:px-8">
+    <section v-if="hasFilters" class="order-1 px-4 pt-6 lg:px-6 xl:px-8">
       <div class="mx-auto max-w-[1280px]">
         <WorksFilterButtons
           :tabs="tabs"
@@ -165,12 +165,14 @@ function showMore() {
 
 function collectCards() {
   const catalog = root.value?.closest<HTMLElement>('[data-works-catalog]')
+
   cards.value = Array.from(catalog?.querySelectorAll<HTMLElement>('[data-work-card]') || [])
 }
 
 function parseList(value: string | undefined) {
   try {
     const parsed = JSON.parse(value || '[]')
+
     return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : []
   }
   catch {

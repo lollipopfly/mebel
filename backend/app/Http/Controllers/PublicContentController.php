@@ -152,6 +152,7 @@ class PublicContentController extends Controller
             'faq_intro' => $blocks['faq_intro'] ?? null,
             'cover' => $this->mediaUrl($category->cover),
             'cover_alt' => $this->mediaAlt($category->cover),
+            'icon' => $category->icon,
             'published' => $category->published,
             'indexable' => $category->indexable,
             'updated_at' => $category->updated_at,

@@ -96,7 +96,7 @@ frontend/src/
 
 ## Данные и публичные маршруты
 
-- `Page`: главная `/` и информационные страницы: `/o-nas/`, `/zamer/`, `/dostavka-i-sborka/`, `/kontakty/`, `/otzyvy/`, `/privacy/`, `/consent/`. Начальный набор маршрутов задан в `backend/database/seeders/DatabaseSeeder.php`.
+- `Page`: главная `/` и информационные страницы: `/o-nas/`, `/zamer/`, `/dostavka/`, `/kontakty/`, `/otzyvy/`, `/privacy/`, `/consent/`. Начальный набор маршрутов задан в `backend/database/seeders/DatabaseSeeder.php`.
 - `Category`: дерево направлений и категорий (`/kuhni/` и `/shkafy/` с подкатегориями) хранится отдельно от `Page`; проекты связаны с категориями через `project_category`.
 - `Project`: `/raboty/` и `/raboty/{slug}/`; каталог разбит на страницы по 12 карточек. В демоверсии семь проектов. Для главной редактор выбирает до шести опубликованных записей флагом `show_on_home`; порядок задаётся `sort_order`. На `/raboty/` закреплённые флагом `is_featured` проекты идут первыми по `sort_order`, остальные сортируются от новых к старым по `created_at`.
 - `Article`: `/blog/` и `/blog/{slug}/`; в демоверсии одна статья с ссылками на коммерческие разделы.

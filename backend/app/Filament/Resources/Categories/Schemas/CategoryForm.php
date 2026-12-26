@@ -50,6 +50,20 @@ class CategoryForm
                                 TextInput::make('crumb')->label('Название в хлебных крошках')
                                     ->helperText('Например, «Кухни» или «Угловые кухни».')
                                     ->required(),
+                                Select::make('icon')->label('Иконка категории')
+                                    ->options([
+                                        'corner' => 'Угловая',
+                                        'straight' => 'Прямая',
+                                        'compact' => 'Компактная',
+                                        'sliding' => 'Купе',
+                                        'built-in' => 'Встроенная',
+                                        'hinged' => 'Распашная',
+                                        'hallway' => 'Прихожая',
+                                        'balcony' => 'Балкон',
+                                    ])
+                                    ->helperText('Если не выбрана, используется иконка по адресу категории.')
+                                    ->native(false)
+                                    ->nullable(),
                                 Textarea::make('intro')->label('Вступление')
                                     ->columnSpanFull(),
                                 Textarea::make('faq_intro')

@@ -15,6 +15,7 @@ const pageSchema = z.object({
   faq_intro: z.string().nullable().default(null),
   cover: z.string().nullable(),
   cover_alt: z.string().nullable().default(null),
+  icon: z.string().nullable().default(null),
   published: z.boolean(),
   indexable: z.boolean(),
   updated_at: z.string(),

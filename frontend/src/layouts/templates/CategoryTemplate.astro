@@ -83,9 +83,9 @@ const schema = [
 >
   <Breadcrumbs items={crumbs} />
 
-  <CategoryHero page={page} cover={cover} />
-
-  <SiblingGrid siblings={siblings} />
+  <CategoryHero page={page} cover={cover}>
+    <SiblingGrid siblings={siblings} />
+  </CategoryHero>
 
   <WorksCatalog
     projects={projects}
@@ -111,7 +111,7 @@ const schema = [
 
   <!-- <CategoryMaterials page={page} /> -->
 
-  <FaqSection faqs={selectedFaqs} intro={page.faq_intro ?? undefined} compact />
+  <FaqSection faqs={selectedFaqs} intro={page.faq_intro ?? undefined} compact connected={Boolean(catalogDetails)} />
 
   <ThreeDProjectSection
     path={path}

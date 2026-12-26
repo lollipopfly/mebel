@@ -27,6 +27,7 @@ interface Props {
   isBigChips?: boolean
   showFilters?: boolean
   portfolio?: boolean
+  title?: string
 }
 const {
   projects,
@@ -38,10 +39,17 @@ const {
   isBigChips = false,
   showFilters = true,
   portfolio = false,
+  title = 'Реализованные проекты',
 } = Astro.props
 ---
 
-<div data-works-catalog class="flex flex-col pb-6 lg:pb-8">
+<div data-works-catalog class="flex flex-col">
+  <section class="order-0 px-4 pt-4 lg:px-6 xl:px-8">
+    <div class="mx-auto max-w-[1280px]">
+      <h2 class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl">{title}</h2>
+    </div>
+  </section>
+
   <WorksCatalogChips
     client:load
     directions={directions}

@@ -27,7 +27,7 @@ return new class extends Migration {
             '/shkafy/vstroennye/' => 'Встроенные шкафы',
             '/o-nas/' => 'О нас',
             '/zamer/' => 'Замер',
-            '/dostavka-i-sborka/' => 'Доставка и сборка',
+            '/dostavka/' => 'Доставка',
             '/kontakty/' => 'Контакты',
             '/otzyvy/' => 'Отзывы',
             '/privacy/' => 'Политика конфиденциальности',
