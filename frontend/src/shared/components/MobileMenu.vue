@@ -175,7 +175,7 @@ const links = [
 ]
 const buyerLinks = [
   { href: '/zamer/', label: 'Замер' },
-  { href: '/dostavka-i-sborka/', label: 'Доставка и сборка' },
+  { href: '/dostavka/', label: 'Доставка' },
 ]
 const phoneHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`
 const { show: showLeadDialog } = useLeadPopup()

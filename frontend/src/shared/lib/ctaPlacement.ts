@@ -11,4 +11,5 @@ export enum CtaPlacement {
   HomeProjects = 'home_projects',
   InfoHero = 'info_hero',
   InfoBlock = 'info_block',
+  CategoryDetails = 'category_details',
 }

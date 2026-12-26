@@ -4,10 +4,11 @@ import FaqAccordion from './FaqAccordion.vue'
 interface Props {
   faqs: { question: string, answer: string }[]
   compact?: boolean
+  connected?: boolean
   intro?: string
 }
 
-const { faqs, compact = false, intro } = Astro.props
+const { faqs, compact = false, connected = false, intro } = Astro.props
 const subtitle = intro?.trim()
 const faqSchema = JSON.stringify({
   '@context': 'https://schema.org',
@@ -27,7 +28,7 @@ const faqSchema = JSON.stringify({
   <section
     class:list={[
       'px-4 lg:px-6 xl:px-8',
-      compact ? 'pt-10 pb-8 lg:pt-12 xl:pt-16' : 'py-12 lg:py-16 xl:py-24',
+      connected ? 'pt-0 pb-0' : compact ? 'pt-10 pb-8 lg:pt-12 xl:pt-16' : 'py-12 lg:py-16 xl:py-24',
     ]}
     aria-labelledby="faq-title"
   >

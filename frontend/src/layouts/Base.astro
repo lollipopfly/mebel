@@ -85,12 +85,6 @@ ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: t
 )}
   </head>
   <body>
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-dark"
-    >
-      К содержанию
-    </a>
     <div id="site-shell">
       <Header
         brand={String(brand.name || '')}
@@ -112,9 +106,11 @@ ym(metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: t
           />
         </div>
       </Header>
+
       <main id="main-content" tabindex="-1" class="pt-[60px] outline-none lg:pt-16 xl:pt-[72px]">
         <slot />
       </main>
+
       <Footer
         brand={brand}
         year={new Date().getFullYear()}

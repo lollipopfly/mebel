@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Page, Category, Project, Article, Review, Setting, Redirect};
+use App\Models\{Page, Category, Project, ProjectTag, Article, Review, Setting, Redirect};
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -96,7 +96,12 @@ class PublicContentController extends Controller
         if (is_array($data['specs'] ?? null) && array_is_list($data['specs'])) {
             $data['specs'] = (object) $data['specs'];
         }
-        unset($data['categories']);
+        unset($data['categories'], $data['tags']);
+        $data['tags'] = $project->tags
+            ->sortBy('sort_order')
+            ->map(fn ($tag) => ['slug' => $tag->slug, 'name' => $tag->name])
+            ->values()
+            ->all();
         return $data;
     }
 
@@ -144,8 +149,10 @@ class PublicContentController extends Controller
             'intro' => $category->intro,
             'blocks' => (object) $blocks,
             'faq' => (array) ($blocks['faq'] ?? []),
+            'faq_intro' => $blocks['faq_intro'] ?? null,
             'cover' => $this->mediaUrl($category->cover),
             'cover_alt' => $this->mediaAlt($category->cover),
+            'icon' => $category->icon,
             'published' => $category->published,
             'indexable' => $category->indexable,
             'updated_at' => $category->updated_at,
@@ -252,7 +259,7 @@ class PublicContentController extends Controller
         $home = (bool) ($data['home'] ?? false);
         $key = 'projects:'.($path ?: 'all').':'.($home ? 'home' : 'all');
         return $this->cached($key, function () use ($path, $home) {
-            $query = Project::query()->with('categories.parent')->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false));
+            $query = Project::query()->with('categories.parent', 'tags')->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false));
             $query = $this->filterByCategory($query, $path);
             if ($home) {
                 $query->where('show_on_home', true)->orderBy('sort_order')->limit(6);
@@ -272,7 +279,7 @@ class PublicContentController extends Controller
         $path = $data['path'] ?? null;
         $page = (int) ($data['page'] ?? 1);
         return $this->cached('projects-page:'.($path ?: 'all').':'.$page, function () use ($path, $page) {
-            $query = Project::query()->with('categories.parent')->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->orderBy('id');
+            $query = Project::query()->with('categories.parent', 'tags')->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->orderBy('id');
             $query = $this->filterByCategory($query, $path);
             $result = $query->paginate(12, ['*'], 'page', $page);
             abort_if($page > $result->lastPage(), 404);
@@ -280,9 +287,32 @@ class PublicContentController extends Controller
         });
     }
 
+    public function catalogFilters(Request $request): JsonResponse
+    {
+        $path = $request->validate(['path' => 'required|string|max:255'])['path'];
+        $segment = explode('/', trim($path, '/'))[0] ?? '';
+        $direction = in_array($segment, ['kuhni', 'shkafy'], true) ? $segment : 'all';
+        return $this->cached('catalog-filters:'.$path, function () use ($path, $direction) {
+            return ProjectTag::query()
+                ->where('published', true)
+                ->whereIn('direction', [$direction, 'all'])
+                ->whereHas('projects', function ($query) use ($path) {
+                    $query->where('published', true)
+                        ->when(app()->isProduction(), fn ($q) => $q->where('is_demo', false));
+                    $this->filterByCategory($query, $path);
+                })
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get(['slug', 'name'])
+                ->map(fn ($tag) => ['slug' => $tag->slug, 'name' => $tag->name])
+                ->values()
+                ->all();
+        });
+    }
+
     public function project(string $slug): JsonResponse
     {
-        $project = Project::query()->with('categories.parent')->where('slug',$slug)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
+        $project = Project::query()->with('categories.parent', 'tags')->where('slug',$slug)->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->firstOrFail();
         return response()->json($this->projectData($project))->header('Cache-Control','public, max-age=30');
     }
 

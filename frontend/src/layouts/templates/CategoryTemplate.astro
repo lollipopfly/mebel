@@ -1,9 +1,15 @@
 ---
 import type { Page, Project, ProjectPage, Site } from '../../shared/api/content'
-import CategoryContent from '../../features/catalog/components/CategoryContent.astro'
+import { getCatalogDetails } from '../../features/catalog/catalogDetails'
+import CategoryHero from '../../features/catalog/components/CategoryHero.astro'
+import EquipmentNarrative from '../../features/catalog/components/EquipmentNarrative.astro'
+import FacadeMaterials from '../../features/catalog/components/FacadeMaterials.astro'
+import SiblingGrid from '../../features/catalog/components/SiblingGrid.astro'
 import ThreeDProjectSection from '../../features/leads/components/ThreeDProjectSection.astro'
-import ProjectGrid from '../../features/projects/components/ProjectGrid.astro'
+import WorksCatalog from '../../features/projects/components/WorksCatalog.astro'
 import Breadcrumbs from '../../shared/components/Breadcrumbs.astro'
+import FaqSection from '../../shared/components/FaqSection.astro'
+import { WORKS_INITIAL_VISIBLE } from '../../shared/lib/constants'
 import Base from '../Base.astro'
 
 interface Props {
@@ -12,10 +18,11 @@ interface Props {
   path: string
   pages: Page[]
   projects: Project[]
+  filters: { slug: string, name: string }[]
   pager: ProjectPage | null
   pageNumber: number
 }
-const { site, page, path, pages, projects, pager, pageNumber } = Astro.props
+const { site, page, path, pages, projects, filters, pager, pageNumber } = Astro.props
 const brand = site.settings.brand || {}
 const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
 const title = pageNumber > 1 && pager ? `${page.title} — страница ${pageNumber}` : page.title
@@ -42,6 +49,8 @@ if (page.parent_path && page.parent_path !== '/' && parent) {
 
 crumbs.push({ name: page.crumb, path: page.path })
 const direction = isDirection ? page : parent
+const catalogDetails = getCatalogDetails(page.path || '')
+const selectedFaqs = page.faq
 
 const canonicalPath = pageNumber > 1 && pager ? `${path}?page=${pageNumber}` : path
 const schema = [
@@ -73,16 +82,37 @@ const schema = [
   schema={schema}
 >
   <Breadcrumbs items={crumbs} />
-  <CategoryContent
-    page={page}
-    path={path}
-    cover={cover}
-    siblings={siblings}
-    pager={pager}
-    faqs={site.faqs}
-  >
-    <ProjectGrid slot="projects" projects={projects} />
-  </CategoryContent>
+
+  <CategoryHero page={page} cover={cover}>
+    <SiblingGrid siblings={siblings} />
+  </CategoryHero>
+
+  <WorksCatalog
+    projects={projects}
+    tags={isDirection ? filters : []}
+    initialVisible={WORKS_INITIAL_VISIBLE}
+    showFilters={isDirection}
+  />
+
+  {catalogDetails && (
+    <>
+      {catalogDetails.materials && <FacadeMaterials details={catalogDetails.materials} />}
+      <EquipmentNarrative details={catalogDetails.narrative} connected={Boolean(catalogDetails.materials)} />
+    </>
+  )}
+
+  <!-- <section class="px-4 py-12 lg:px-6 lg:py-16 xl:px-8 xl:py-24">
+    <div class="mx-auto max-w-[1280px]">
+      <h2>«Почему наша кромка не боится пара, воды и времени»</h2>
+      <p>Показываем изнутри, как мы обрабатываем каждый торец детали на промышленном оборудовании, чтобы мебель не разбухала и выглядела монолитной.</p>
+      <EdgeBandingFigure client:visible />
+    </div>
+  </section> -->
+
+  <!-- <CategoryMaterials page={page} /> -->
+
+  <FaqSection faqs={selectedFaqs} intro={page.faq_intro ?? undefined} compact connected={Boolean(catalogDetails)} />
+
   <ThreeDProjectSection
     path={path}
     honeypot={site.honeypot}

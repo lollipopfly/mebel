@@ -1,27 +1,54 @@
 ---
 import type { Page } from '../../../shared/api/content'
-import Icon from '../../../shared/components/Icon.astro'
+import CategoryIcon from './CategoryIcon.astro'
 
 interface Props {
   siblings: Page[]
 }
 const { siblings } = Astro.props
+const label = siblings[0]?.path.startsWith('/shkafy/') ? 'Выберите формат шкафа' : 'Выберите формат кухни'
+
+const pathMeta: Record<string, { icon: string, subtitle: string }> = {
+  '/kuhni/uglovye/': { icon: 'corner', subtitle: 'Максимум рабочей зоны' },
+  '/kuhni/pryamye/': { icon: 'straight', subtitle: 'Вдоль одной стены' },
+  '/kuhni/malenkie/': { icon: 'compact', subtitle: 'Для небольших помещений' },
+  '/shkafy/kupe/': { icon: 'sliding', subtitle: 'Для узких проходов' },
+  '/shkafy/vstroennye/': { icon: 'built-in', subtitle: 'Точная посадка в нишу' },
+  '/shkafy/raspashnye/': { icon: 'hinged', subtitle: 'Полный доступ к секциям' },
+  '/shkafy/uglovye/': { icon: 'corner', subtitle: 'Полезный угол' },
+  '/shkafy/v-prihozhuyu/': { icon: 'hallway', subtitle: 'Для прихожей и коридора' },
+  '/shkafy/na-balkon/': { icon: 'balcony', subtitle: 'С учётом микроклимата' },
+}
 ---
 
 {siblings.length > 0 && (
-  <section class="px-4 pb-6 lg:px-6 lg:pb-8 xl:px-8" aria-labelledby="catalog-categories-title">
-    <div class="mx-auto max-w-[1280px]">
-      <h2 id="catalog-categories-title" class="mb-6 font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl">По форме и задаче</h2>
-      <ul class="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-        {siblings.map(sibling => (
+  <nav class="mt-6 flex flex-col gap-3 border-t border-line pt-5 lg:mt-8 lg:pt-6" aria-label={label}>
+    <p class="font-mono text-xs tracking-[.06em] text-muted uppercase">{label}</p>
+    <ul class="grid gap-3 lg:grid-cols-2 xl:grid-cols-3">
+      {siblings.map((sibling) => {
+        const meta = pathMeta[sibling.path]
+        const icon = sibling.icon || meta?.icon || (sibling.path.startsWith('/shkafy/') ? 'sliding' : 'straight')
+
+        return (
           <li>
-            <a href={sibling.path} class="flex h-full min-h-16 items-center justify-between gap-4 rounded-card border border-line bg-surface px-6 py-4 text-lg font-medium hover:border-control-border hover:text-accent">
-              <span class="min-w-0 wrap-break-word">{sibling.h1.split(' на заказ')[0]}</span>
-              <span class="shrink-0 text-accent"><Icon name="arrow-up-right" size={16} /></span>
+            <a
+              href={sibling.path}
+              class="group flex h-full items-center gap-3 rounded-card bg-canvas px-[18px] py-3.5 transition-colors duration-short hover:bg-surface-soft"
+            >
+              <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-soft text-ink/70">
+                <CategoryIcon name={icon} />
+              </span>
+              <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span class="text-base font-medium text-ink">{sibling.h1.split(' на заказ')[0]}</span>
+                <span class="text-xs text-muted">{meta?.subtitle || 'Перейти в раздел'}</span>
+              </span>
+              <span class="flex h-1.5 w-5 shrink-0 items-center justify-center" aria-hidden="true">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand transition-[width,background-color] duration-short ease-gratto-reveal group-hover:w-5 group-focus-visible:w-5 motion-reduce:transition-none" />
+              </span>
             </a>
           </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+        )
+      })}
+    </ul>
+  </nav>
 )}

@@ -1,0 +1,57 @@
+---
+interface Props {
+  number: string
+}
+const { number } = Astro.props
+const dotDigits: Record<string, string[]> = {
+  0: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+  1: ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+  2: ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
+  3: ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+  4: ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
+  5: ['11111', '10000', '10000', '11110', '00001', '00001', '11110'],
+  6: ['01110', '10000', '10000', '11110', '10001', '10001', '01110'],
+  7: ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+  8: ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
+  9: ['01110', '10001', '10001', '01111', '00001', '00001', '01110'],
+}
+
+function dotNumberPath(value: string) {
+  return value
+    .split('')
+    .flatMap((digit, digitIndex) =>
+      (dotDigits[digit] || []).flatMap((row, rowIndex) =>
+        row
+          .split('')
+          .flatMap((dot, columnIndex) => {
+            if (dot !== '1')
+              return []
+
+            const x = digitIndex * 28 + columnIndex * 4 + 1.5
+            const y = rowIndex * 4 + 1.5
+
+            return [`M${x - 1.45} ${y}a1.45 1.45 0 1 0 2.9 0a1.45 1.45 0 1 0-2.9 0`]
+          }),
+      ),
+    )
+    .join('')
+}
+---
+
+<span class="sr-only">{number}</span>
+<div class="h-[27px] flex-none overflow-hidden transition-[height] duration-[500ms] ease-gratto-reveal group-focus-within:h-[11px] group-hover:h-[11px] motion-reduce:transition-none">
+  <div
+    class="origin-top-left text-brand transition-[color,transform] duration-[500ms] ease-gratto-reveal group-focus-within:scale-[.41] group-focus-within:text-white group-hover:scale-[.41] group-hover:text-white motion-reduce:transition-none"
+    aria-hidden="true"
+  >
+    <svg
+      width="46"
+      height="27"
+      viewBox="0 0 46 27"
+      fill="currentColor"
+      class="block"
+    >
+      <path d={dotNumberPath(number)} />
+    </svg>
+  </div>
+</div>

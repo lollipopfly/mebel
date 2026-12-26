@@ -5,7 +5,7 @@ namespace App\Filament\Resources\Categories\Schemas;
 use App\Models\Category;
 use App\Support\ImageUpload;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
-use Filament\Forms\Components\KeyValue;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -50,10 +50,37 @@ class CategoryForm
                                 TextInput::make('crumb')->label('Название в хлебных крошках')
                                     ->helperText('Например, «Кухни» или «Угловые кухни».')
                                     ->required(),
+                                Select::make('icon')->label('Иконка категории')
+                                    ->options([
+                                        'corner' => 'Угловая',
+                                        'straight' => 'Прямая',
+                                        'compact' => 'Компактная',
+                                        'sliding' => 'Купе',
+                                        'built-in' => 'Встроенная',
+                                        'hinged' => 'Распашная',
+                                        'hallway' => 'Прихожая',
+                                        'balcony' => 'Балкон',
+                                    ])
+                                    ->helperText('Если не выбрана, используется иконка по адресу категории.')
+                                    ->native(false)
+                                    ->nullable(),
                                 Textarea::make('intro')->label('Вступление')
                                     ->columnSpanFull(),
-                                KeyValue::make('blocks')->label('Содержимое блоков')
-                                    ->helperText('Например: title, body, question, answer.')
+                                Textarea::make('faq_intro')
+                                    ->label('Текст под заголовком FAQ')
+                                    ->helperText('Показывается над вопросами. Оставьте пустым для общего текста.')
+                                    ->rows(2)
+                                    ->columnSpanFull(),
+                                Repeater::make('faq')
+                                    ->label('Вопросы и ответы')
+                                    ->helperText('Показываются на странице между текстом и формой заявки.')
+                                    ->schema([
+                                        TextInput::make('question')->label('Вопрос')->required(),
+                                        Textarea::make('answer')->label('Ответ')->required()->rows(3),
+                                    ])
+                                    ->defaultItems(0)
+                                    ->collapsible()
+                                    ->itemLabel(fn (array $state): ?string => $state['question'] ?? null)
                                     ->columnSpanFull(),
                                 TextInput::make('sort_order')->label('Порядок')
                                     ->required()

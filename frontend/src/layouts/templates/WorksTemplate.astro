@@ -1,10 +1,10 @@
 ---
 import type { Page, Project, Site } from '../../shared/api/content'
 import ThreeDProjectSection from '../../features/leads/components/ThreeDProjectSection.astro'
-import ProjectGrid from '../../features/projects/components/ProjectGrid.astro'
-import WorksCatalog from '../../features/projects/components/WorksCatalog.vue'
+import WorksCatalog from '../../features/projects/components/WorksCatalog.astro'
 import Breadcrumbs from '../../shared/components/Breadcrumbs.astro'
 import PageHero from '../../shared/components/PageHero.astro'
+import { WORKS_INITIAL_VISIBLE } from '../../shared/lib/constants'
 import Base from '../Base.astro'
 
 interface Props {
@@ -70,12 +70,11 @@ const schema = [
   <PageHero title={page.h1} lead={lead} image={page.cover} imageAlt={page.cover_alt || ''} />
 
   <WorksCatalog
-    client:load
+    projects={projects}
     directions={site.directions}
-    initialVisible={8}
-  >
-    <ProjectGrid projects={projects} portfolio />
-  </WorksCatalog>
+    initialVisible={WORKS_INITIAL_VISIBLE}
+    portfolio
+  />
 
   <ThreeDProjectSection
     path={path}

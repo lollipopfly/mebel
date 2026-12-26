@@ -15,6 +15,7 @@ const pageSchema = z.object({
   faq_intro: z.string().nullable().default(null),
   cover: z.string().nullable(),
   cover_alt: z.string().nullable().default(null),
+  icon: z.string().nullable().default(null),
   published: z.boolean(),
   indexable: z.boolean(),
   updated_at: z.string(),
@@ -40,6 +41,7 @@ const projectSchema = z.object({
   seo_description: z.string().nullable(),
   direction_label: z.string().nullable().optional().default(null),
   category_paths: z.array(z.string()).optional().default([]),
+  tags: z.array(z.object({ slug: z.string(), name: z.string() })).optional().default([]),
   published: z.boolean(),
   show_on_home: z.boolean().default(false),
   indexable: z.boolean(),
@@ -153,6 +155,10 @@ export const api = {
   projects: (path?: string) => get(`projects${path
     ? `?path=${encodeURIComponent(path)}`
     : ''}`, z.array(projectSchema)),
+  catalogFilters: (path: string) => get(`catalog-filters?path=${encodeURIComponent(path)}`, z.array(z.object({
+    slug: z.string(),
+    name: z.string(),
+  }))),
   homeProjects: () => get('projects?home=1', z.array(projectSchema)),
   projectsPage: (page: number, path?: string) => get(`projects-page?page=${page}${path
     ? `&path=${encodeURIComponent(path)}`

@@ -1,5 +1,6 @@
 ---
-import ProcessCard from './ProcessCard.astro'
+import ProcessCard from '../../../shared/components/ProcessCard.astro'
+import ProcessNumber from '../../../shared/components/ProcessNumber.astro'
 
 interface Step {
   number: string
@@ -47,48 +48,15 @@ const steps: Step[] = [
   },
   {
     number: '06',
-    title: 'Доставим и установим мебель',
+    title: 'Доставим мебель до дома',
     description:
-      'Привезём, поднимем, установим и проверим мебель вместе с вами.',
+      'Привезём упакованные детали, проверим комплектность и передадим контакты проверенных сборщиков.',
     link: {
-      href: '/dostavka-i-sborka/',
-      label: 'Доставка и сборка',
+      href: '/dostavka/',
+      label: 'Доставка',
     },
   },
 ]
-const dotDigits: Record<string, string[]> = {
-  0: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
-  1: ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
-  2: ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
-  3: ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
-  4: ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
-  5: ['11111', '10000', '10000', '11110', '00001', '00001', '11110'],
-  6: ['01110', '10000', '10000', '11110', '10001', '10001', '01110'],
-  7: ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
-  8: ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
-  9: ['01110', '10001', '10001', '01111', '00001', '00001', '01110'],
-}
-
-function dotNumberPath(value: string) {
-  return value
-    .split('')
-    .flatMap((digit, digitIndex) =>
-      (dotDigits[digit] || []).flatMap((row, rowIndex) =>
-        row
-          .split('')
-          .flatMap((dot, columnIndex) => {
-            if (dot !== '1')
-              return []
-
-            const x = digitIndex * 28 + columnIndex * 4 + 1.5
-            const y = rowIndex * 4 + 1.5
-
-            return [`M${x - 1.45} ${y}a1.45 1.45 0 1 0 2.9 0a1.45 1.45 0 1 0-2.9 0`]
-          }),
-      ),
-    )
-    .join('')
-}
 ---
 
 <section
@@ -118,23 +86,7 @@ function dotNumberPath(value: string) {
       {steps.map(step => (
         <ProcessCard href={step.link?.href}>
           <Fragment slot="number">
-            <span class="sr-only">{step.number}</span>
-            <div class="h-[27px] flex-none overflow-hidden transition-[height] duration-[500ms] ease-gratto-reveal group-focus-within:h-[11px] group-hover:h-[11px] motion-reduce:transition-none">
-              <div
-                class="origin-top-left text-brand transition-[color,transform] duration-[500ms] ease-gratto-reveal group-focus-within:scale-[.41] group-focus-within:text-white group-hover:scale-[.41] group-hover:text-white motion-reduce:transition-none"
-                aria-hidden="true"
-              >
-                <svg
-                  width="46"
-                  height="27"
-                  viewBox="0 0 46 27"
-                  fill="currentColor"
-                  class="block"
-                >
-                  <path d={dotNumberPath(step.number)} />
-                </svg>
-              </div>
-            </div>
+            <ProcessNumber number={step.number} />
           </Fragment>
           <Fragment slot="title">{step.title}</Fragment>
           <Fragment slot="description">{step.description}</Fragment>

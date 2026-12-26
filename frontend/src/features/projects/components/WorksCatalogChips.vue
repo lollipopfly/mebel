@@ -1,6 +1,6 @@
 <template>
-  <div ref="root" class="pb-6 lg:pb-8">
-    <section class="px-4 lg:px-6 xl:px-8">
+  <div ref="root" class="contents">
+    <section v-if="hasFilters" class="order-1 px-4 pt-6 lg:px-6 xl:px-8">
       <div class="mx-auto max-w-[1280px]">
         <WorksFilterButtons
           :tabs="tabs"
@@ -8,28 +8,26 @@
           :active-direction="activeDirection"
           :active-subcategory="activeSubcategory"
           :sub-tags-label="subTagsLabel"
+          :show-direction-tabs="tagMode || showDirectionTabs"
+          :is-big-chips="isBigChips"
           @select-direction="selectDirection"
           @select-subcategory="selectSubcategory"
         />
       </div>
     </section>
 
-    <slot />
-
-    <div v-if="hasMore" class="mt-10 flex justify-center px-4 lg:mt-12">
-      <button
-        type="button"
-        class="inline-flex min-h-11 items-center rounded-full border border-control-border bg-surface px-5 text-sm font-medium text-ink transition-colors duration-short hover:border-accent hover:text-accent"
-        @click="showMore"
-      >
+    <div v-if="hasMore" class="order-3 mt-10 flex justify-center px-4 lg:mt-12">
+      <Button styling="outline" size="md" :show-dot="false" @click="showMore">
         Показать ещё
-      </button>
+      </Button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import Button from '../../../shared/components/Button.vue'
+import { WORKS_INITIAL_VISIBLE } from '../../../shared/lib/constants'
 import WorksFilterButtons from './WorksFilterButtons.vue'
 
 interface DirectionChild {
@@ -41,30 +39,51 @@ interface Direction {
   crumb: string
   children: DirectionChild[]
 }
+interface CatalogTag {
+  slug: string
+  name: string
+}
 interface Props {
   directions: Direction[]
+  tags?: CatalogTag[]
+  initialDirection?: string
   initialVisible?: number
+  showDirectionTabs?: boolean
+  isBigChips?: boolean
+  showFilters?: boolean
 }
-interface Tag {
+interface Tab {
   path: string
   label: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  initialVisible: 12,
+  tags: () => [],
+  initialDirection: '',
+  initialVisible: WORKS_INITIAL_VISIBLE,
+  showDirectionTabs: true,
+  isBigChips: false,
+  showFilters: true,
 })
 
 const root = ref<HTMLElement | null>(null)
-const activeDirection = ref('')
+const activeDirection = ref(props.initialDirection)
 const activeSubcategory = ref('')
 const visibleLimit = ref(props.initialVisible)
 const cards = ref<HTMLElement[]>([])
 const matchedCount = ref(0)
 
-const tabs = computed(() => [
-  { path: '', label: 'Все' },
-  ...props.directions.map(direction => ({ path: direction.path, label: direction.crumb })),
-])
+const tagMode = computed(() => props.tags.length > 0)
+const hasFilters = computed(() => props.showFilters && (tagMode.value || props.directions.length > 0))
+const tabs = computed<Tab[]>(() => tagMode.value
+  ? [
+      { path: '', label: 'Все проекты' },
+      ...props.tags.map(tag => ({ path: tag.slug, label: tag.name })),
+    ]
+  : [
+      { path: '', label: 'Все' },
+      ...props.directions.map(direction => ({ path: direction.path, label: direction.crumb })),
+    ])
 const activeDirectionItem = computed(() => props.directions.find(direction => direction.path === activeDirection.value) || null)
 const rootByPath = computed(() => {
   const map = new Map<string, string>()
@@ -77,7 +96,10 @@ const rootByPath = computed(() => {
 
   return map
 })
-const subTags = computed<Tag[]>(() => {
+const subTags = computed<Tab[]>(() => {
+  if (tagMode.value)
+    return []
+
   const current = activeDirectionItem.value
 
   if (!current)
@@ -142,21 +164,27 @@ function showMore() {
 }
 
 function collectCards() {
-  cards.value = Array.from(root.value?.querySelectorAll<HTMLElement>('[data-work-card]') || [])
+  const catalog = root.value?.closest<HTMLElement>('[data-works-catalog]')
+
+  cards.value = Array.from(catalog?.querySelectorAll<HTMLElement>('[data-work-card]') || [])
+}
+
+function parseList(value: string | undefined) {
+  try {
+    const parsed = JSON.parse(value || '[]')
+
+    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : []
+  }
+  catch {
+    return []
+  }
 }
 
 function cardMatches(card: HTMLElement) {
-  let paths: string[] = []
+  if (tagMode.value)
+    return !activeDirection.value || parseList(card.dataset.projectTags).includes(activeDirection.value)
 
-  try {
-    const parsed = JSON.parse(card.dataset.categoryPaths || '[]')
-
-    if (Array.isArray(parsed))
-      paths = parsed.filter((item): item is string => typeof item === 'string')
-  }
-  catch {
-    paths = []
-  }
+  const paths = parseList(card.dataset.categoryPaths)
 
   if (activeSubcategory.value)
     return paths.includes(activeSubcategory.value)

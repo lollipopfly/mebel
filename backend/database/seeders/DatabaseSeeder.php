@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\{Page, Category, Project, Article, Review, Faq, Setting};
+use App\Models\{Page, Category, Project, ProjectTag, Article, Review, Faq, Setting};
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
             '/shkafy/vstroennye/' => 'Встроенные шкафы',
             '/o-nas/' => 'О нас',
             '/zamer/' => 'Замер',
-            '/dostavka-i-sborka/' => 'Доставка и сборка',
+            '/dostavka/' => 'Доставка',
             '/kontakty/' => 'Контакты',
             '/raboty/' => 'Наши работы',
             '/otzyvy/' => 'Отзывы',
@@ -74,6 +74,11 @@ class DatabaseSeeder extends Seeder
         $pages = array_values(array_filter($pages, fn ($page) => $page[2] !== 'category'));
 
         foreach ($categoryPages as $i => [$path, $parent, $template, $title, $h1, $description, $intro]) {
+            $blocks = $topics[$path] ?? [];
+            if (filled($blocks['question'] ?? null) && filled($blocks['answer'] ?? null)) {
+                $blocks['faq'] = [['question' => $blocks['question'], 'answer' => $blocks['answer']]];
+                unset($blocks['question'], $blocks['answer']);
+            }
             $category = Category::firstOrCreate(['path' => $path], [
                 'parent_id' => $categoryIds[$parent] ?? null,
                 'slug' => trim($path, '/'),
@@ -82,8 +87,19 @@ class DatabaseSeeder extends Seeder
                 'crumb' => $pageCrumbs[$path] ?? $h1,
                 'description' => $description,
                 'intro' => $intro,
-                'blocks' => $topics[$path] ?? [],
+                'blocks' => $blocks,
                 'cover' => null,
+                'icon' => [
+                    '/kuhni/uglovye/' => 'corner',
+                    '/kuhni/pryamye/' => 'straight',
+                    '/kuhni/malenkie/' => 'compact',
+                    '/shkafy/kupe/' => 'sliding',
+                    '/shkafy/vstroennye/' => 'built-in',
+                    '/shkafy/raspashnye/' => 'hinged',
+                    '/shkafy/uglovye/' => 'corner',
+                    '/shkafy/v-prihozhuyu/' => 'hallway',
+                    '/shkafy/na-balkon/' => 'balcony',
+                ][$path] ?? null,
                 'sort_order' => $i,
                 'published' => true,
                 'indexable' => false,
@@ -159,7 +175,7 @@ HTML;
         $information = [
             '/o-nas/' => ['О нас — кухни и шкафы на заказ в Саратове и области | Mebel','О нас','Кухни и шкафы по размерам помещения: замер, проект, комплектация и монтаж в Саратове и области. Условия и цену согласуем до заказа.','Заказ начинается с разговора о помещении: какие вещи нужно хранить, какая техника остаётся, где проходят коммуникации и как вы пользуетесь мебелью каждый день.\nПосле предварительного расчёта проводим замер, уточняем проект и фиксируем материалы, фурнитуру, цену и порядок установки.'],
             '/zamer/' => ['Замер кухни и шкафа в Саратове и области | Mebel','Замер — основа точного проекта','На замере проверяем габариты, углы, коммуникации и особенности помещения. Выезжаем в населённые пункты Саратовской области по согласованным условиям.','До выезда пришлите план, фото или приблизительные размеры. Это поможет обсудить конфигурацию и предварительную стоимость.\nПри оформлении заказа стоимость замера учитывается в заказе. При отказе тестовое условие составляет 2 000 ₽; для дальнего выезда условия уточняем по адресу.'],
-            '/dostavka-i-sborka/' => ['Доставка и сборка мебели по Саратовской области | Mebel','Доставка и сборка без неясных доплат','Организуем доставку и монтаж в Саратове, городах, посёлках, сёлах и деревнях области. Порядок выезда и полный состав работ согласуем по адресу до заказа.','Для расчёта укажите населённый пункт, район и особенности подъезда. Мы уточним условия доставки, подъёма и установки.\nСогласованная итоговая цена включает все перечисленные в расчёте работы. Условия по конкретному адресу фиксируются до оформления заказа.'],
+            '/dostavka/' => ['Доставка мебели по Саратовской области | Mebel','Доставка мебели в Саратове и области','Организуем доставку в Саратове, городах, посёлках, сёлах и деревнях области. Порядок выезда и полный состав работ согласуем по адресу до заказа.','Для расчёта укажите населённый пункт, район и особенности подъезда. Мы уточним условия доставки и подъёма.\nСогласованная итоговая цена включает все перечисленные в расчёте работы. Условия по конкретному адресу фиксируются до оформления заказа.'],
             '/kontakty/' => ['Контакты — мебель на заказ в Саратове и области | Mebel','Контакты','Позвоните или отправьте размеры, план и фото. Работаем с заказами из всего Саратова и Саратовской области.','Укажите населённый пункт, даже если это небольшое село или деревня. Мы обсудим предварительный расчёт и условия выезда.'],
             '/otzyvy/' => ['Отзывы о кухнях и шкафах на заказ | Mebel','Что говорят после установки','Отзывы о проектировании, замере и установке мебели.','Отзывы ниже — демонстрационные записи для согласования макета.'],
             '/privacy/' => ['Политика конфиденциальности | Mebel','Политика конфиденциальности','Порядок обработки данных для ответа на обращения через сайт.','В тестовой версии форма сохраняет имя, телефон, email, сообщение и приложенные файлы в закрытой базе данных. Доступ имеют уполномоченные администраторы.\nПеред публичным запуском владелец утверждает реквизиты оператора, правовые основания, сроки хранения и порядок отзыва согласия.'],
@@ -204,9 +220,31 @@ HTML;
             ['uglovoy-shkaf-spalnya','wardrobe','Угловой шкаф для спальни','1400 × 1400 × 2500 мм',99000,['/shkafy/','/shkafy/uglovye/'],'Угловое хранение, полки, штанги и ящики'],
             ['shkaf-uteplennaya-lodzhiya','wardrobe','Шкаф для утеплённой лоджии','1200 × 2300 × 500 мм',69000,['/shkafy/','/shkafy/na-balkon/'],'Корпусные секции для утеплённой лоджии, полки и распашные двери'],
         ];
+        $projectTags = [
+            ['name' => 'МДФ / эмаль', 'slug' => 'mdf-enamel', 'direction' => 'all', 'sort_order' => 1],
+            ['name' => 'Пластик / HPL', 'slug' => 'plastic-hpl', 'direction' => 'all', 'sort_order' => 2],
+            ['name' => 'До потолка', 'slug' => 'floor-to-ceiling', 'direction' => 'all', 'sort_order' => 3],
+            ['name' => 'Маленькие', 'slug' => 'small', 'direction' => 'kuhni', 'sort_order' => 4],
+        ];
+        foreach ($projectTags as $tag) {
+            ProjectTag::firstOrCreate(['slug' => $tag['slug']], [...$tag, 'published' => true]);
+        }
+        $tagIds = ProjectTag::query()->pluck('id', 'slug');
+        $projectTagMap = [
+            'uglovaya-kuhnya-mdf' => ['mdf-enamel'],
+            'pryamaya-kuhnya-studiya' => ['plastic-hpl', 'small'],
+            'malenkaya-uglovaya-kuhnya' => ['mdf-enamel', 'small'],
+            'vstroennyy-shkaf-kupe-prihozhaya' => ['floor-to-ceiling'],
+            'raspashnoy-shkaf-do-potolka' => ['mdf-enamel', 'floor-to-ceiling'],
+            'uglovoy-shkaf-spalnya' => ['floor-to-ceiling'],
+            'shkaf-uteplennaya-lodzhiya' => ['plastic-hpl'],
+        ];
         foreach ($projects as $i=>[$slug,$kind,$title,$size,$price,$paths,$materials]) {
             $project = Project::firstOrCreate(['slug'=>$slug], ['kind'=>$kind,'title'=>$title,'summary'=>"Проект по размерам {$size}. {$materials}.",'story'=>'При проектировании учли размеры помещения, сценарии хранения и расположение мебели. Итоговая комплектация согласуется до изготовления.','specs'=>['Размеры'=>$size,'Материалы и наполнение'=>$materials],'images'=>[['src'=>$slug==='shkaf-uteplennaya-lodzhiya'?'/images/balcony.jpg':($kind==='kitchen'?'/images/kitchen-hero.jpg':'/images/wardrobe.jpg'),'alt'=>$title,'caption'=>'Общий вид мебели'],['src'=>$kind==='kitchen'?'/images/kitchen-detail.jpg':'/images/wardrobe-detail.jpg','alt'=>'Деталь проекта: '.($kind==='kitchen'?'выдвижное хранение кухни':'внутреннее наполнение шкафа'),'caption'=>'Детали хранения']],'price'=>$price,'price_type'=>'historical','price_date'=>'2026-11-09','price_includes'=>'Мебель, согласованная фурнитура, доставка и сборка','published'=>true,'show_on_home'=>in_array($slug,['uglovaya-kuhnya-mdf','pryamaya-kuhnya-studiya','malenkaya-uglovaya-kuhnya','vstroennyy-shkaf-kupe-prihozhaya','raspashnoy-shkaf-do-potolka','uglovoy-shkaf-spalnya'],true),'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
             $project->categories()->sync(Category::query()->whereIn('path', $paths)->pluck('id')->all());
+            $project->tags()->syncWithoutDetaching(
+                collect($projectTagMap[$slug] ?? [])->map(fn ($tagSlug) => $tagIds[$tagSlug] ?? null)->filter()->values()->all()
+            );
             if ($project->is_demo && $project->price_includes === 'Мебель, согласованная фурнитура, доставка и сборка для тестового примера') {
                 $project->update(['price_includes' => 'Мебель, согласованная фурнитура, доставка и сборка']);
             }
