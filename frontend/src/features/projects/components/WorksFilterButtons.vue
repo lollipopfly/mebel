@@ -1,6 +1,6 @@
 <template>
   <div class="flex min-w-0 flex-col">
-    <div role="group" aria-label="Направления" class="flex flex-wrap items-center gap-2">
+    <div v-if="props.showDirectionTabs" role="group" aria-label="Направления" class="flex flex-wrap items-center gap-2">
       <Chips
         v-for="tab in props.tabs"
         :key="tab.path"
@@ -14,7 +14,7 @@
 
     <div
       class="grid min-w-0 transition-[grid-template-rows,padding-top] duration-200 ease-out"
-      :class="props.subTags.length > 0 ? 'grid-rows-[1fr] pt-3' : 'grid-rows-[0fr] pt-0'"
+      :class="props.subTags.length > 0 ? ['grid-rows-[1fr]', props.showDirectionTabs && 'pt-3'] : 'grid-rows-[0fr] pt-0'"
       :aria-hidden="props.subTags.length === 0"
       :inert="props.subTags.length === 0"
     >
@@ -35,7 +35,7 @@
               <Chips
                 v-for="tag in props.subTags"
                 :key="tag.path"
-                size="sm"
+                :size="props.isBigChips ? 'md' : 'sm'"
                 :active="props.activeSubcategory === tag.path"
                 @click="emit('selectSubcategory', tag.path)"
               >
@@ -68,9 +68,14 @@ interface Props {
   activeDirection: string
   activeSubcategory: string
   subTagsLabel?: string
+  showDirectionTabs?: boolean
+  isBigChips?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  showDirectionTabs: true,
+  isBigChips: false,
+})
 const emit = defineEmits<{
   selectDirection: [path: string]
   selectSubcategory: [path: string]

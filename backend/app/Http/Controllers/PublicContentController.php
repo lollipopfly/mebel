@@ -144,6 +144,7 @@ class PublicContentController extends Controller
             'intro' => $category->intro,
             'blocks' => (object) $blocks,
             'faq' => (array) ($blocks['faq'] ?? []),
+            'faq_intro' => $blocks['faq_intro'] ?? null,
             'cover' => $this->mediaUrl($category->cover),
             'cover_alt' => $this->mediaAlt($category->cover),
             'published' => $category->published,

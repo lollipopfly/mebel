@@ -1,6 +1,6 @@
 <template>
-  <div ref="root" class="pb-6 lg:pb-8">
-    <section class="px-4 lg:px-6 xl:px-8">
+  <div ref="root" class="contents">
+    <section class="order-1 px-4 lg:px-6 xl:px-8">
       <div class="mx-auto max-w-[1280px]">
         <WorksFilterButtons
           :tabs="tabs"
@@ -8,28 +8,26 @@
           :active-direction="activeDirection"
           :active-subcategory="activeSubcategory"
           :sub-tags-label="subTagsLabel"
+          :show-direction-tabs="showDirectionTabs"
+          :is-big-chips="isBigChips"
           @select-direction="selectDirection"
           @select-subcategory="selectSubcategory"
         />
       </div>
     </section>
 
-    <slot />
-
-    <div v-if="hasMore" class="mt-10 flex justify-center px-4 lg:mt-12">
-      <button
-        type="button"
-        class="inline-flex min-h-11 items-center rounded-full border border-control-border bg-surface px-5 text-sm font-medium text-ink transition-colors duration-short hover:border-accent hover:text-accent"
-        @click="showMore"
-      >
+    <div v-if="hasMore" class="order-3 mt-10 flex justify-center px-4 lg:mt-12">
+      <Button styling="outline" size="md" :show-dot="false" @click="showMore">
         Показать ещё
-      </button>
+      </Button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import Button from '../../../shared/components/Button.vue'
+import { WORKS_INITIAL_VISIBLE } from '../../../shared/lib/constants'
 import WorksFilterButtons from './WorksFilterButtons.vue'
 
 interface DirectionChild {
@@ -43,7 +41,10 @@ interface Direction {
 }
 interface Props {
   directions: Direction[]
+  initialDirection?: string
   initialVisible?: number
+  showDirectionTabs?: boolean
+  isBigChips?: boolean
 }
 interface Tag {
   path: string
@@ -51,11 +52,14 @@ interface Tag {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  initialVisible: 12,
+  initialDirection: '',
+  initialVisible: WORKS_INITIAL_VISIBLE,
+  showDirectionTabs: true,
+  isBigChips: false,
 })
 
 const root = ref<HTMLElement | null>(null)
-const activeDirection = ref('')
+const activeDirection = ref(props.initialDirection)
 const activeSubcategory = ref('')
 const visibleLimit = ref(props.initialVisible)
 const cards = ref<HTMLElement[]>([])
@@ -142,7 +146,9 @@ function showMore() {
 }
 
 function collectCards() {
-  cards.value = Array.from(root.value?.querySelectorAll<HTMLElement>('[data-work-card]') || [])
+  const catalog = root.value?.closest<HTMLElement>('[data-works-catalog]')
+
+  cards.value = Array.from(catalog?.querySelectorAll<HTMLElement>('[data-work-card]') || [])
 }
 
 function cardMatches(card: HTMLElement) {

@@ -1,6 +1,5 @@
 ---
 import type { Page } from '../../../shared/api/content'
-import Icon from '../../../shared/components/Icon.astro'
 
 interface Props {
   siblings: Page[]
@@ -12,12 +11,28 @@ const { siblings } = Astro.props
   <section class="px-4 pb-6 lg:px-6 lg:pb-8 xl:px-8" aria-labelledby="catalog-categories-title">
     <div class="mx-auto max-w-[1280px]">
       <h2 id="catalog-categories-title" class="mb-6 font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl">По форме и задаче</h2>
-      <ul class="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+      <ul class="flex flex-wrap gap-3">
         {siblings.map(sibling => (
           <li>
-            <a href={sibling.path} class="flex h-full min-h-16 items-center justify-between gap-4 rounded-card border border-line bg-surface px-6 py-4 text-lg font-medium hover:border-control-border hover:text-accent">
+            <a
+              href={sibling.path}
+              class="group inline-flex items-center gap-3 rounded-full bg-surface-soft py-2 pl-5 pr-2 text-sm font-medium text-ink transition-colors duration-short hover:bg-line/60"
+            >
               <span class="min-w-0 wrap-break-word">{sibling.h1.split(' на заказ')[0]}</span>
-              <span class="shrink-0 text-accent"><Icon name="arrow-up-right" size={16} /></span>
+              <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface transition-colors duration-short group-hover:bg-brand">
+                <svg
+                  class="text-ink transition-[color,transform] duration-short group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M3 9L9 3M4.5 3H9V7.5" />
+                </svg>
+              </span>
             </a>
           </li>
         ))}

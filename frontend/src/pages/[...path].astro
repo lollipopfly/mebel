@@ -19,7 +19,7 @@ let page: Page | null = null
 let pages: Page[] = []
 let projects: Project[] = []
 let articles: Article[] = []
-let pager: ProjectPage | null = null
+const pager: ProjectPage | null = null
 let routeKind = 'page'
 let status = 200
 const pageNumber = Number(Astro.url.searchParams.get('page') || 1)
@@ -41,12 +41,11 @@ try {
     else if (page.template === 'category') {
       const result = await Promise.all([
         api.categories(),
-        api.projectsPage(pageNumber, path),
+        api.projects(path),
       ])
 
       pages = result[0]
-      pager = result[1]
-      projects = pager.data
+      projects = result[1]
     }
   }
 }

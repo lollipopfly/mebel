@@ -74,6 +74,11 @@ class DatabaseSeeder extends Seeder
         $pages = array_values(array_filter($pages, fn ($page) => $page[2] !== 'category'));
 
         foreach ($categoryPages as $i => [$path, $parent, $template, $title, $h1, $description, $intro]) {
+            $blocks = $topics[$path] ?? [];
+            if (filled($blocks['question'] ?? null) && filled($blocks['answer'] ?? null)) {
+                $blocks['faq'] = [['question' => $blocks['question'], 'answer' => $blocks['answer']]];
+                unset($blocks['question'], $blocks['answer']);
+            }
             $category = Category::firstOrCreate(['path' => $path], [
                 'parent_id' => $categoryIds[$parent] ?? null,
                 'slug' => trim($path, '/'),
@@ -82,7 +87,7 @@ class DatabaseSeeder extends Seeder
                 'crumb' => $pageCrumbs[$path] ?? $h1,
                 'description' => $description,
                 'intro' => $intro,
-                'blocks' => $topics[$path] ?? [],
+                'blocks' => $blocks,
                 'cover' => null,
                 'sort_order' => $i,
                 'published' => true,

@@ -1,0 +1,49 @@
+---
+import type { Project } from '../../../shared/api/content'
+import { WORKS_INITIAL_VISIBLE } from '../../../shared/lib/constants'
+import WorksCatalogChips from './WorksCatalogChips.vue'
+import WorksCatalogList from './WorksCatalogList.astro'
+
+interface DirectionChild {
+  path: string
+  crumb: string
+}
+interface Direction {
+  path: string
+  crumb: string
+  children: DirectionChild[]
+}
+interface Props {
+  projects: Project[]
+  directions: Direction[]
+  initialDirection?: string
+  initialVisible?: number
+  showDirectionTabs?: boolean
+  isBigChips?: boolean
+  portfolio?: boolean
+}
+const {
+  projects,
+  directions,
+  initialDirection = '',
+  initialVisible = WORKS_INITIAL_VISIBLE,
+  showDirectionTabs = true,
+  isBigChips = false,
+  portfolio = false,
+} = Astro.props
+---
+
+<div data-works-catalog class="flex flex-col pb-6 lg:pb-8">
+  <WorksCatalogChips
+    client:load
+    directions={directions}
+    initialDirection={initialDirection}
+    initialVisible={initialVisible}
+    showDirectionTabs={showDirectionTabs}
+    isBigChips={isBigChips}
+  />
+
+  <div class="order-2">
+    <WorksCatalogList projects={projects} portfolio={portfolio} />
+  </div>
+</div>
