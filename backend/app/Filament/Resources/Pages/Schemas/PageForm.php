@@ -112,7 +112,11 @@ class PageForm
                                     ->helperText('Показываются на странице между текстом и формой заявки.')
                                     ->schema([
                                         TextInput::make('question')->label('Вопрос')->required(),
-                                        Textarea::make('answer')->label('Ответ')->required()->rows(3),
+                                        RichEditor::make('answer')->label('Ответ')->required()
+                                            ->toolbarButtons([
+                                                ['bold', 'italic', 'link'],
+                                                ['bulletList', 'orderedList'],
+                                            ]),
                                     ])
                                     ->defaultItems(0)
                                     ->collapsible()

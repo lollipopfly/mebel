@@ -4,7 +4,7 @@
       v-for="(item, index) in props.faqs"
       :key="item.question"
       class="cursor-pointer select-none overflow-hidden rounded-card bg-white p-6 text-ink lg:px-6 lg:py-6"
-      @click="toggle(index)"
+      @click="toggleFromEvent($event, index)"
     >
       <h3>
         <button
@@ -34,9 +34,10 @@
         :class="isOpen(index) ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
       >
         <div class="min-h-0 overflow-hidden">
-          <p class="pr-8 pt-4 text-base font-normal leading-[1.6] text-muted">
-            {{ item.answer }}
-          </p>
+          <div
+            class="pr-8 pt-4 text-base font-normal leading-[1.6] text-muted [&_a]:font-medium [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 [&_a]:transition-colors [&_a:hover]:text-ink [&_li+li]:mt-1 [&_ol]:mt-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-3 [&_ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5"
+            v-html="item.answer"
+          />
         </div>
       </div>
     </article>
@@ -51,6 +52,12 @@ const openItems = ref([0])
 
 function isOpen(index: number) {
   return openItems.value.includes(index)
+}
+
+function toggleFromEvent(event: MouseEvent, index: number) {
+  if ((event.target as HTMLElement | null)?.closest('a'))
+    return
+  toggle(index)
 }
 
 function toggle(index: number) {
