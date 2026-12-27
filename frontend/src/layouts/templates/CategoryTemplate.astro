@@ -21,17 +21,17 @@ interface Props {
   filters: { slug: string, name: string }[]
   pager: ProjectPage | null
   pageNumber: number
+  isSubcategory: boolean
 }
-const { site, page, path, pages, projects, filters, pager, pageNumber } = Astro.props
+const { site, page, path, pages, projects, filters, pager, pageNumber, isSubcategory } = Astro.props
 const brand = site.settings.brand || {}
 const origin = import.meta.env.PUBLIC_SITE_URL || 'http://127.0.0.1:4321'
 const title = pageNumber > 1 && pager ? `${page.title} — страница ${pageNumber}` : page.title
 const cover = page.cover
 const pagePath = page.path
-const isDirection = Boolean(pagePath && pages.some(p => p.parent_path === pagePath))
 const siblings = pages.filter(
   p =>
-    p.parent_path === (isDirection ? pagePath : page.parent_path)
+    p.parent_path === (isSubcategory ? page.parent_path : pagePath)
     && p.path !== pagePath,
 )
 const crumbs = [
@@ -48,7 +48,7 @@ if (page.parent_path && page.parent_path !== '/' && parent) {
 }
 
 crumbs.push({ name: page.crumb, path: page.path })
-const direction = isDirection ? page : parent
+const direction = isSubcategory ? parent : page
 const catalogDetails = getCatalogDetails(page.path || '')
 const selectedFaqs = page.faq
 
@@ -84,14 +84,14 @@ const schema = [
   <Breadcrumbs items={crumbs} />
 
   <CategoryHero page={page} cover={cover}>
-    <SiblingGrid siblings={siblings} />
+    {!isSubcategory && <SiblingGrid siblings={siblings} />}
   </CategoryHero>
 
   <WorksCatalog
     projects={projects}
-    tags={isDirection ? filters : []}
+    tags={filters}
     initialVisible={WORKS_INITIAL_VISIBLE}
-    showFilters={isDirection}
+    showFilters={filters.length > 0}
   />
 
   {catalogDetails && (
@@ -108,8 +108,6 @@ const schema = [
       <EdgeBandingFigure client:visible />
     </div>
   </section> -->
-
-  <!-- <CategoryMaterials page={page} /> -->
 
   <FaqSection faqs={selectedFaqs} intro={page.faq_intro ?? undefined} compact connected={Boolean(catalogDetails)} />
 

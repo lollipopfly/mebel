@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Support\ImageUpload;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -76,7 +77,11 @@ class CategoryForm
                                     ->helperText('Показываются на странице между текстом и формой заявки.')
                                     ->schema([
                                         TextInput::make('question')->label('Вопрос')->required(),
-                                        Textarea::make('answer')->label('Ответ')->required()->rows(3),
+                                        RichEditor::make('answer')->label('Ответ')->required()
+                                            ->toolbarButtons([
+                                                ['bold', 'italic', 'link'],
+                                                ['bulletList', 'orderedList'],
+                                            ]),
                                     ])
                                     ->defaultItems(0)
                                     ->collapsible()

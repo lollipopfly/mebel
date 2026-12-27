@@ -17,6 +17,7 @@ interface Props {
   filters?: { slug: string, name: string }[]
   pager?: ProjectPage | null
   pageNumber?: number
+  isSubcategory?: boolean
 }
 const {
   site,
@@ -27,6 +28,7 @@ const {
   filters = [],
   pager = null,
   pageNumber = 1,
+  isSubcategory = false,
 } = Astro.props
 const template = page.template === 'home'
   ? (path === '/' ? 'home' : 'info')
@@ -46,6 +48,7 @@ const template = page.template === 'home'
     filters={filters}
     pager={pager}
     pageNumber={pageNumber}
+    isSubcategory={isSubcategory}
   />
 )}
 {template === 'info' && <InfoTemplate site={site} page={page} />}

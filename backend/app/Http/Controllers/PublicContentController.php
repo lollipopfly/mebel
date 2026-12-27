@@ -7,6 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Spatie\Honeypot\Honeypot;
 
 class PublicContentController extends Controller
@@ -115,15 +116,28 @@ class PublicContentController extends Controller
         return null;
     }
 
+    private function faqData(array $items): array
+    {
+        return array_map(function ($item): array {
+            $item = (array) $item;
+            $item['answer'] = Str::sanitizeHtml((string) ($item['answer'] ?? ''));
+            return $item;
+        }, $items);
+    }
+
     private function pageData(Page $page): array
     {
         $data = $page->toArray();
         unset($data['body']);
         $data['cover_alt'] = $this->mediaAlt($data['cover']);
         $data['cover'] = $this->mediaUrl($data['cover']);
+        $data['faq'] = $this->faqData((array) ($data['faq'] ?? []));
         $blocks = $data['blocks'] ?? [];
         if (is_array($blocks) && is_string($blocks['body'] ?? null)) {
             $blocks['body'] = $this->richMedia($blocks['body']);
+        }
+        if (is_array($blocks) && array_key_exists('faq', $blocks)) {
+            $blocks['faq'] = $data['faq'];
         }
         $data['blocks'] = (object) $blocks;
         return $data;
@@ -135,6 +149,7 @@ class PublicContentController extends Controller
         if (is_string($blocks['body'] ?? null)) {
             $blocks['body'] = $this->richMedia($blocks['body']);
         }
+        $blocks['faq'] = $this->faqData((array) ($blocks['faq'] ?? []));
 
         return [
             'id' => $category->id,
@@ -148,7 +163,7 @@ class PublicContentController extends Controller
             'description' => $category->description,
             'intro' => $category->intro,
             'blocks' => (object) $blocks,
-            'faq' => (array) ($blocks['faq'] ?? []),
+            'faq' => $blocks['faq'],
             'faq_intro' => $blocks['faq_intro'] ?? null,
             'cover' => $this->mediaUrl($category->cover),
             'cover_alt' => $this->mediaAlt($category->cover),
@@ -218,7 +233,7 @@ class PublicContentController extends Controller
             return [
                 'settings'=>Setting::query()->pluck('value','key'),
                 'reviews'=>Review::query()->where('published',true)->when(app()->isProduction(),fn ($q)=>$q->where('is_demo',false))->orderBy('sort_order')->get(['id','author','city','avatar','rating','subject','body','project_id','is_demo'])->map(fn ($review) => $this->reviewData($review)),
-                'faqs'=>collect(Page::query()->where('path','/')->where('published',true)->first()?->faq ?? [])->map(fn ($item) => ['page_path'=>'/','question'=>$item['question'],'answer'=>$item['answer']])->values()->all(),
+                'faqs'=>collect(Page::query()->where('path','/')->where('published',true)->first()?->faq ?? [])->map(fn ($item) => ['page_path'=>'/','question'=>$item['question'],'answer'=>Str::sanitizeHtml((string) $item['answer'])])->values()->all(),
                 'directions'=>$directions,
             ];
         });
