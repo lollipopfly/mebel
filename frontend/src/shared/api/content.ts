@@ -27,6 +27,7 @@ const projectSchema = z.object({
   title: z.string(),
   summary: z.string(),
   story: z.string().nullable(),
+  preview_video: z.string().nullable().default(null),
   specs: z.record(z.string(), z.unknown()).nullable(),
   images: z.array(z.object({
     src: z.string(),
@@ -34,9 +35,6 @@ const projectSchema = z.object({
     caption: z.string().nullable().optional(),
   })).nullable(),
   price: z.number().nullable(),
-  price_type: z.string(),
-  price_date: z.string().nullable(),
-  price_includes: z.string().nullable(),
   seo_title: z.string().nullable(),
   seo_description: z.string().nullable(),
   direction_label: z.string().nullable().optional().default(null),

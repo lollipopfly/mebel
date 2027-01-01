@@ -2,6 +2,9 @@
 
 namespace App\Filament\Resources\Articles\Schemas;
 
+use App\Filament\Forms\Components\ContentAddress;
+use App\Filament\Forms\Components\SeoCharacterCount;
+use App\Models\Article;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -18,16 +21,17 @@ class ArticleForm
 {
     public static function configure(Schema $schema): Schema
     {
+        $address = new ContentAddress(Article::class, 'title', 'article', '/blog/');
+
         return $schema
             ->components([
                 Grid::make(['default' => 1, 'xl' => 4])
                     ->schema([
                         Grid::make(1)
                             ->schema([
-                                TextInput::make('slug')->label('Адрес (slug)')
-                                    ->required(),
-                                TextInput::make('title')->label('Заголовок')
-                                    ->required(),
+                                $address->source('Заголовок'),
+                                $address->input('Адрес статьи')->prefix('/blog/')->suffix('/'),
+                                $address->manualState(),
                                 Textarea::make('summary')->label('Краткое описание')
                                     ->required()
                                     ->columnSpanFull(),
@@ -38,8 +42,10 @@ class ArticleForm
                                     ->enableToolbarButtons(['attachCuratorMedia']),
                                 CuratorPicker::make('cover')->label('Обложка')->directory('articles')->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240),
                                 TextInput::make('author')->label('Автор'),
-                                TextInput::make('seo_title')->label('SEO заголовок'),
+                                TextInput::make('seo_title')->label('SEO заголовок')
+                                    ->helperText(SeoCharacterCount::title()),
                                 Textarea::make('seo_description')->label('SEO описание')
+                                    ->helperText(SeoCharacterCount::description())
                                     ->columnSpanFull(),
                                 TagsInput::make('related_paths')->label('Связанные разделы')
                                     ->columnSpanFull(),

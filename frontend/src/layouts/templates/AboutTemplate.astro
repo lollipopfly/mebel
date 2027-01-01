@@ -2,7 +2,8 @@
 import type { Page, Site } from '../../shared/api/content'
 import Testimonials from '../../features/home/components/Testimonials.astro'
 import AboutContent from '../../features/info/components/AboutContent.astro'
-import KitchenProcessFigure from '../../features/info/components/KitchenProcessFigure.vue'
+import KitchenProcessGate from '../../features/info/components/KitchenProcessGate.vue'
+import { kitchenFullSvg } from '../../features/info/lib/kitchenScene'
 import ThreeDProjectSection from '../../features/leads/components/ThreeDProjectSection.astro'
 import FaqSection from '../../shared/components/FaqSection.astro'
 import PageLayout from '../PageLayout.astro'
@@ -63,7 +64,9 @@ const schema = [
     </p>
   </div>
 
-  <KitchenProcessFigure client:visible />
+  <KitchenProcessGate client:load>
+    <Fragment set:html={kitchenFullSvg({ contour: 0, doorOpen: 0, highlight: false, hinges: false })} />
+  </KitchenProcessGate>
 
   <FaqSection slot="after" faqs={page.faq} intro={page.faq_intro ?? undefined} compact />
 

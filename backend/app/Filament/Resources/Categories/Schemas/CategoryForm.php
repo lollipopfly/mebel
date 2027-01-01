@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Categories\Schemas;
 
+use App\Filament\Forms\Components\ContentAddress;
+use App\Filament\Forms\Components\SeoCharacterCount;
 use App\Models\Category;
 use App\Support\ImageUpload;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
@@ -12,22 +14,31 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
 class CategoryForm
 {
     public static function configure(Schema $schema): Schema
     {
+        $address = new ContentAddress(
+            Category::class,
+            'h1',
+            'category',
+            prefix: fn (Get $get): ?string => Category::find($get('parent_id'))?->path,
+            fullPath: true,
+        );
+
         return $schema
             ->components([
                 Grid::make(['default' => 1, 'xl' => 4])
                     ->schema([
                         Grid::make(1)
                             ->schema([
-                                TextInput::make('path')->label('Адрес категории')
-                                    ->required()
-                                    ->unique(ignoreRecord: true),
-                                TextInput::make('slug')->label('Slug'),
+                                $address->source('H1 - заголовок на странице'),
+                                $address->input('Адрес категории'),
+                                $address->manualState(),
+                                $address->pathSlug(),
                                 Select::make('parent_id')
                                     ->label('Родительская категория')
                                     ->helperText('Оставьте пустым для верхнего уровня. Поддерживаются два уровня.')
@@ -38,16 +49,18 @@ class CategoryForm
                                         ->pluck('crumb', 'id')
                                         ->all())
                                     ->native(false)
-                                    ->searchable(),
+                                    ->searchable()
+                                    ->live()
+                                    ->afterStateUpdated($address->suggest(...)),
                                 TextInput::make('title')->label('SEO Title')
+                                    ->helperText(SeoCharacterCount::title())
                                     ->required(),
                                 Textarea::make('description')->label('SEO Description')
+                                    ->helperText(SeoCharacterCount::description())
                                     ->required()
                                     ->columnSpanFull(),
                                 CuratorPicker::make('cover')->label('Обложка категории')
                                     ->directory('categories')->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240),
-                                TextInput::make('h1')->label('H1 — заголовок на странице')
-                                    ->required(),
                                 TextInput::make('crumb')->label('Название в хлебных крошках')
                                     ->helperText('Например, «Кухни» или «Угловые кухни».')
                                     ->required(),

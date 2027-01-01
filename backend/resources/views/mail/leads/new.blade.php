@@ -39,6 +39,7 @@
                   'Способ связи' => $contactMethod,
                   'Тип' => $kind,
                   'Форма' => $intent,
+                  'Источник CTA' => $ctaPlacement ?: 'Не указан',
                   'Страница' => $lead->source_path ?: 'Не указана',
                   'Проект' => $projectTitle
                     ? '«'.$projectTitle.'»'.($lead->project_id ? ' (№'.$lead->project_id.')' : '')

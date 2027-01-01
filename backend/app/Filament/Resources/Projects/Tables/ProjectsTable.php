@@ -20,6 +20,12 @@ class ProjectsTable
                 TextColumn::make('slug')
                     ->searchable(),
                 TextColumn::make('kind')
+                    ->label('Направление')
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'kitchen' => 'Кухни',
+                        'wardrobe' => 'Шкафы',
+                        default => $state,
+                    })
                     ->searchable(),
                 TextColumn::make('title')
                     ->searchable(),
@@ -27,11 +33,6 @@ class ProjectsTable
                     ->label('Сверху'),
                 TextColumn::make('price')
                     ->money()
-                    ->sortable(),
-                TextColumn::make('price_type')
-                    ->searchable(),
-                TextColumn::make('price_date')
-                    ->date()
                     ->sortable(),
                 TextColumn::make('seo_title')
                     ->searchable(),

@@ -30,6 +30,7 @@ class NewLeadNotification extends Mailable
             with: [
                 'kind' => $this->kindLabel(),
                 'intent' => $this->intentLabel(),
+                'ctaPlacement' => $this->lead->ctaPlacementLabel(),
                 'projectTitle' => $this->lead->project?->title,
                 'projectUrl' => $this->projectUrl(),
                 'contactMethod' => $this->lead->contact_method === 'messenger' ? 'Мессенджер' : 'Телефон',

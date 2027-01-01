@@ -226,10 +226,9 @@
 
 <script setup lang="ts">
 import type { KView } from '../lib/kitchenModel'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import Button from '../../../shared/components/Button.vue'
 import { stateAt as edgeStateAt } from '../lib/edgeBandingModel'
-import { sceneBack as edgeBack, cameraTransform as edgeCamTransform, sceneDynamic as edgeDynamic, sceneFront as edgeFront, overviewCamera as edgeOverviewCamera, stageCamera as edgeStageCamera } from '../lib/edgeBandingScene'
 import {
   ease,
   K_DURATION,
@@ -257,6 +256,15 @@ import {
 } from '../lib/kitchenScene'
 
 type Mode = 'idle' | 'route' | 'station' | 'final'
+
+interface Props {
+  autostart?: boolean
+}
+
+const props = defineProps<Props>()
+
+type EdgeScene = typeof import('../lib/edgeBandingScene')
+const edgeScene = shallowRef<EdgeScene | null>(null)
 
 const EDGE_DEFS = `<defs>
   <radialGradient id="eb-halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#6b5a45" stop-opacity=".34"/><stop offset="55%" stop-color="#6b5a45" stop-opacity=".15"/><stop offset="100%" stop-color="#6b5a45" stop-opacity="0"/></radialGradient>
@@ -356,8 +364,12 @@ const edgeRunning = computed(() => {
 })
 
 const edgeStageSvg = computed(() => {
-  const base = edgeStageCamera(2)
-  const ov = edgeOverviewCamera()
+  const scene = edgeScene.value
+
+  if (!scene)
+    return ''
+  const base = scene.stageCamera(2)
+  const ov = scene.overviewCamera()
   const pressZoom = base.zoom * (narrow.value ? 1.45 : 1)
   const e = ease(range(activeLocal.value, 0.66, 0.86))
   const cam = {
@@ -365,10 +377,15 @@ const edgeStageSvg = computed(() => {
     fy: base.fy + (ov.fy - base.fy) * e,
     zoom: pressZoom + (ov.zoom - pressZoom) * e,
   }
-  const transform = edgeCamTransform(cam)
-  const inner = `${EDGE_DEFS}<g transform="translate(0 20)"><g transform="${transform}">${edgeBack()}${edgeDynamic(edgeStateAt(activeLocal.value))}${edgeFront(edgeRunning.value)}</g></g>`
+  const transform = scene.cameraTransform(cam)
+  const inner = `${EDGE_DEFS}<g transform="translate(0 20)"><g transform="${transform}">${scene.sceneBack()}${scene.sceneDynamic(edgeStateAt(activeLocal.value))}${scene.sceneFront(edgeRunning.value)}</g></g>`
 
   return wrapSvg(inner.replaceAll('eb-', 'keb-'))
+})
+
+watch(activeView, (view) => {
+  if (view === 'edge' && !edgeScene.value)
+    void import('../lib/edgeBandingScene').then((scene) => { edgeScene.value = scene })
 })
 
 const workshopOpts = computed(() => {
@@ -816,6 +833,8 @@ onMounted(() => {
   media.addEventListener('change', onMediaChange)
   updateNarrow()
   window.addEventListener('resize', updateNarrow)
+  if (props.autostart)
+    startRoute()
 })
 
 onBeforeUnmount(() => {

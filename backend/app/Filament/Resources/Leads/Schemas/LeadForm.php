@@ -34,6 +34,8 @@ class LeadForm
                                     ->default('phone'),
                                 TextInput::make('kind')->label('Тип мебели'),
                                 TextInput::make('form_intent')->label('Контекст формы'),
+                                Placeholder::make('cta_placement')->label('Источник CTA')
+                                    ->content(fn (?Lead $record): string => $record?->ctaPlacementLabel() ?? 'Не указан'),
                                 Textarea::make('message')->label('Сообщение')
                                     ->columnSpanFull(),
                                 TextInput::make('source_path')->label('Страница источника'),

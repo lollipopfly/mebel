@@ -74,7 +74,7 @@ const props = withDefaults(defineProps<Props>(), {
 const baseClasses = 'group inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full border text-sm font-medium leading-none tracking-[-.01em] no-underline transition-[background-color,border-color,color,transform] duration-short ease-gratto-reveal focus-visible:outline-2 focus-visible:outline-offset-3 motion-safe:active:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none'
 
 const stylingClasses: Record<ButtonStyling, string> = {
-  'primary': 'border-brand bg-brand text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark',
+  'primary': 'border-brand bg-brand text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-control [@media(hover:hover)]:hover:bg-control',
   'contrast': 'border-brand bg-brand text-white focus-visible:outline-on-dark [@media(hover:hover)]:hover:border-on-dark [@media(hover:hover)]:hover:bg-on-dark [@media(hover:hover)]:hover:text-dark',
   'dark': 'border-dark bg-dark text-white focus-visible:outline-brand [@media(hover:hover)]:hover:border-brand [@media(hover:hover)]:hover:bg-brand',
   'light': 'border-transparent bg-white text-ink focus-visible:outline-brand [@media(hover:hover)]:hover:border-dark [@media(hover:hover)]:hover:bg-dark [@media(hover:hover)]:hover:text-white',
