@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\ProjectTags\Schemas;
 
+use App\Filament\Forms\Components\ContentAddress;
+use App\Models\ProjectTag;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -10,6 +12,17 @@ use Filament\Schemas\Schema;
 
 class ProjectTagForm
 {
+    public static function nameAndCodeFields(): array
+    {
+        $code = new ContentAddress(ProjectTag::class, 'name', 'tag');
+
+        return [
+            $code->source('Название'),
+            $code->input('Код тега'),
+            $code->manualState(),
+        ];
+    }
+
     public static function configure(Schema $schema): Schema
     {
         return $schema
@@ -18,11 +31,7 @@ class ProjectTagForm
                     ->schema([
                         Grid::make(1)
                             ->schema([
-                                TextInput::make('name')->label('Название')->required(),
-                                TextInput::make('slug')->label('Код (slug)')
-                                    ->required()
-                                    ->unique(ignoreRecord: true)
-                                    ->helperText('Латиницей, без пробелов. Например: mdf-enamel.'),
+                                ...self::nameAndCodeFields(),
                                 Select::make('direction')->label('Направление')
                                     ->options([
                                         'all' => 'Все направления',

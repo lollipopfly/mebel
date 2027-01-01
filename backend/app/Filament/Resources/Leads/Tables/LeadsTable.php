@@ -30,6 +30,10 @@ class LeadsTable
                     ->searchable(),
                 TextColumn::make('form_intent')
                     ->searchable(),
+                TextColumn::make('cta_placement')
+                    ->label('Источник CTA')
+                    ->formatStateUsing(fn (?string $state): ?string => \App\Models\Lead::ctaPlacementLabelFor($state))
+                    ->searchable(),
                 TextColumn::make('source_path')
                     ->searchable(),
                 TextColumn::make('project.title')

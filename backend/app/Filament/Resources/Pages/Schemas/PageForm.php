@@ -3,7 +3,10 @@
 namespace App\Filament\Resources\Pages\Schemas;
 
 use App\Enums\PageTemplate;
+use App\Filament\Forms\Components\ContentAddress;
 use App\Filament\Forms\Components\RichEditor\RichContentCustomBlocks\LeadCtaBlock;
+use App\Filament\Forms\Components\SeoCharacterCount;
+use App\Models\Page;
 use App\Support\ImageUpload;
 use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Awcodes\Curator\Components\Forms\RichEditor\AttachCuratorMediaPlugin;
@@ -23,6 +26,7 @@ class PageForm
 {
     public static function configure(Schema $schema): Schema
     {
+        $address = new ContentAddress(Page::class, 'h1', 'page', fullPath: true);
         $hasBody = fn (Get $get): bool => in_array($get('template'), [
             PageTemplate::Info->value,
             PageTemplate::About->value,
@@ -41,10 +45,10 @@ class PageForm
                     ->schema([
                         Grid::make(1)
                             ->schema([
-                                TextInput::make('path')->label('Адрес страницы')
-                                    ->required()
-                                    ->live(),
-                                TextInput::make('slug')->label('Адрес (slug)'),
+                                $address->source('H1 - заголовок на странице'),
+                                $address->input('Адрес страницы')->live(onBlur: true),
+                                $address->manualState(),
+                                $address->pathSlug(),
                                 Select::make('parent_path')
                                     ->label('Родительский раздел')
                                     ->options(['/' => 'Верхний уровень (корень)'])
@@ -61,18 +65,16 @@ class PageForm
                                     ->default(PageTemplate::Info->value)
                                     ->visible(fn (Get $get): bool => trim((string) $get('path')) !== '/'),
                                 TextInput::make('title')->label('SEO Title')
-                                    ->helperText('Заголовок вкладки браузера и страницы в поиске. Не путайте с H1 на самой странице.')
+                                    ->helperText(SeoCharacterCount::title('Заголовок вкладки браузера и страницы в поиске. Не путайте с H1 на самой странице.'))
                                     ->required(),
                                 Textarea::make('description')->label('SEO Description')
-                                    ->helperText('Описание для поисковых систем. Поисковик может использовать его в сниппете.')
+                                    ->helperText(SeoCharacterCount::description('Описание для поисковых систем. Поисковик может использовать его в сниппете.'))
                                     ->required()
                                     ->columnSpanFull(),
                                 CuratorPicker::make('cover')->label('Обложка страницы и превью ссылки')
                                     ->helperText('На главной влияет только на превью ссылки; на внутренних страницах может показываться и в содержимом.')
                                     ->directory('pages')->acceptedFileTypes(ImageUpload::ALLOWED_TYPES)->maxSize(10240)
                                     ->visible(fn (Get $get): bool => $get('template') !== PageTemplate::Plain->value),
-                                TextInput::make('h1')->label('H1 — заголовок на странице')
-                                    ->required(),
                                 TextInput::make('crumb')->label('Название страницы в хлебных крошках')
                                     ->helperText('Короткий пункт меню: например, «Замер» или «Угловые кухни».')
                                     ->required(),

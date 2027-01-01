@@ -194,6 +194,11 @@ export function useLeadForm(options: Options) {
     if (projectId)
       body.set('project_id', String(projectId))
 
+    const ctaPlacement = options.ctaPlacement?.()
+
+    if (ctaPlacement)
+      body.set('cta_placement', ctaPlacement)
+
     try {
       const response = await fetch('/api/lead', { method: 'POST', body })
       const result = await response.json() as {

@@ -87,6 +87,9 @@ class NotifyLeadByTelegram implements ShouldQueue
 
         $lines[] = "Тип: {$kind}";
         $lines[] = "Форма: {$intent}";
+        if ($lead->ctaPlacementLabel()) {
+            $lines[] = 'Источник CTA: '.$lead->ctaPlacementLabel();
+        }
         $lines[] = 'Страница: '.($lead->source_path ?: 'не указана');
         if ($lead->project) {
             $lines[] = "Проект: «{$lead->project->title}»";

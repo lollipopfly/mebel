@@ -1,10 +1,11 @@
 ---
 import type { Project, Site } from '../../shared/api/content'
 import ThreeDProjectSection from '../../features/leads/components/ThreeDProjectSection.astro'
+import ProjectDetail from '../../features/projects/components/ProjectDetail.astro'
 import Base from '../../layouts/Base.astro'
 import { api, ApiError } from '../../shared/api/content'
 import Breadcrumbs from '../../shared/components/Breadcrumbs.astro'
-import DetailPage from '../../shared/components/DetailPage.astro'
+// import DetailPage from '../../shared/components/DetailPage.astro'
 import ErrorPage from '../../shared/components/ErrorPage.astro'
 
 const path = `/raboty/${Astro.params.slug}/`
@@ -79,7 +80,8 @@ const schema = crumbs.length
     schema={schema}
   >
     <Breadcrumbs items={crumbs} />
-    <DetailPage item={project} />
+    {/* <DetailPage item={project} /> */}
+    <ProjectDetail item={project} directions={site.directions} />
     <ThreeDProjectSection
       path={path}
       honeypot={site.honeypot}

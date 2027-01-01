@@ -1,0 +1,111 @@
+---
+import Icon from '../../../shared/components/Icon.astro'
+import ProjectGallery from './ProjectGallery.vue'
+import ProjectPriceTrigger from './ProjectPriceTrigger.vue'
+
+interface Props {
+  id: number
+  title: string
+  kind?: string | null
+  summary?: string | null
+  images?: { src: string, alt: string, caption?: string | null }[] | null
+  specs?: Record<string, unknown> | null
+  price?: number | null
+  note?: string | null
+}
+
+const props = Astro.props
+const specs = Object.entries(props.specs || {})
+  .map(([key, raw]) => {
+    const entry = raw && typeof raw === 'object' && 'value' in raw
+      ? raw as { label?: unknown, value?: unknown }
+      : null
+
+    return {
+      label: String(entry?.label || key),
+      value: String(entry ? entry.value ?? '' : raw ?? ''),
+    }
+  })
+  .filter(item => item.value !== '')
+---
+
+<article class="min-w-0 overflow-hidden rounded-[28px] bg-surface" data-project-id={props.id}>
+  <div class="p-4 sm:p-6 lg:p-8">
+    <div class="grid grid-cols-1 gap-4 sm:gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-8 lg:gap-y-5">
+      <div class="min-w-0 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:self-start">
+        <ProjectGallery client:load images={props.images || []} />
+      </div>
+      <ul class="flex flex-wrap gap-2 text-xs font-medium leading-4 lg:col-start-2 lg:row-start-1">
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-success px-3 py-1.5 text-white">
+          <span class="shrink-0"><Icon name="shield-check" size={16} /></span>
+          <span>Гарантия</span>
+        </li>
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-surface-soft px-3 py-1.5">
+          <span class="shrink-0 text-muted"><Icon name="ruler" size={16} /></span>
+          <span>По вашим размерам</span>
+        </li>
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-surface-soft px-3 py-1.5">
+          <span class="shrink-0 text-muted"><Icon name="truck" size={16} /></span>
+          <span>Доставка в вашем регионе</span>
+        </li>
+      </ul>
+      <div class="flex min-w-0 flex-col gap-3 lg:contents">
+        <h1 class="font-display text-4xl font-medium leading-[1.05] tracking-[-.03em] text-balance wrap-break-word lg:col-start-2 lg:row-start-2 lg:self-start">
+          {props.title}
+        </h1>
+        <div class="flex min-w-0 flex-col gap-5 border-t border-line pt-3 lg:col-start-2 lg:row-start-3 lg:gap-6 lg:border-t-0 lg:pt-0">
+          <div class="flex min-w-0 flex-col gap-3 lg:gap-5">
+            <div class="flex flex-col gap-1.5">
+              <h2 class="font-mono text-xs font-bold tracking-[.1em] text-muted uppercase">Описание</h2>
+              <p class="text-base leading-7 text-muted">{props.summary}</p>
+            </div>
+            <p class="font-display text-2xl font-medium leading-tight tracking-[-.03em] tabular-nums sm:text-3xl lg:order-first lg:font-light">
+              {props.price ? <>Цена: <span class="whitespace-nowrap">{props.price.toLocaleString('ru-RU')} ₽</span></> : 'По расчёту'}
+            </p>
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-6">
+            {specs.length > 0 && (
+              <div class="flex flex-col gap-3">
+                <h2 class="font-mono text-xs font-bold tracking-[.1em] text-muted uppercase">Характеристики</h2>
+                <dl class="border-t border-line">
+                  {specs.map(spec => (
+                    <div class="grid gap-1 border-b border-line py-3 sm:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] sm:gap-4">
+                      <dt class="text-sm leading-5 wrap-break-word text-muted">{spec.label}</dt>
+                      <dd class="text-sm leading-5 font-medium wrap-break-word">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+            <div class="lg:hidden">
+              <ProjectPriceTrigger
+                client:load
+                projectId={props.id}
+                projectTitle={props.title}
+                kind={props.kind || undefined}
+                styling="primary"
+                multiline
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden items-center justify-between gap-6 bg-dark px-4 py-5 text-on-dark sm:px-6 lg:flex lg:px-8">
+    <p class="min-w-0 max-w-[42ch] text-base leading-6 text-on-dark-muted sm:text-lg">
+      {props.note}
+    </p>
+    <div class="flex shrink-0 flex-wrap items-center gap-3">
+      <ProjectPriceTrigger
+        client:load
+        projectId={props.id}
+        projectTitle={props.title}
+        kind={props.kind || undefined}
+        styling="primary"
+      />
+    </div>
+  </div>
+</article>

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\{Page, Category, Project, ProjectTag, Article, Review, Faq, Setting};
+use App\Support\ProjectSpecs;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -221,33 +222,38 @@ HTML;
             ['shkaf-uteplennaya-lodzhiya','wardrobe','Шкаф для утеплённой лоджии','1200 × 2300 × 500 мм',69000,['/shkafy/','/shkafy/na-balkon/'],'Корпусные секции для утеплённой лоджии, полки и распашные двери'],
         ];
         $projectTags = [
-            ['name' => 'МДФ / эмаль', 'slug' => 'mdf-enamel', 'direction' => 'all', 'sort_order' => 1],
-            ['name' => 'Пластик / HPL', 'slug' => 'plastic-hpl', 'direction' => 'all', 'sort_order' => 2],
-            ['name' => 'До потолка', 'slug' => 'floor-to-ceiling', 'direction' => 'all', 'sort_order' => 3],
-            ['name' => 'Маленькие', 'slug' => 'small', 'direction' => 'kuhni', 'sort_order' => 4],
+            ['name' => 'МДФ', 'slug' => 'mdf', 'direction' => 'all', 'sort_order' => 1],
+            ['name' => 'Эмаль', 'slug' => 'enamel', 'direction' => 'all', 'sort_order' => 2],
+            ['name' => 'Пластик', 'slug' => 'plastic', 'direction' => 'all', 'sort_order' => 3],
+            ['name' => 'HPL', 'slug' => 'hpl', 'direction' => 'all', 'sort_order' => 4],
+            ['name' => 'До потолка', 'slug' => 'floor-to-ceiling', 'direction' => 'all', 'sort_order' => 5],
+            ['name' => 'Маленькие', 'slug' => 'small', 'direction' => 'kuhni', 'sort_order' => 6],
         ];
         foreach ($projectTags as $tag) {
             ProjectTag::firstOrCreate(['slug' => $tag['slug']], [...$tag, 'published' => true]);
         }
         $tagIds = ProjectTag::query()->pluck('id', 'slug');
         $projectTagMap = [
-            'uglovaya-kuhnya-mdf' => ['mdf-enamel'],
-            'pryamaya-kuhnya-studiya' => ['plastic-hpl', 'small'],
-            'malenkaya-uglovaya-kuhnya' => ['mdf-enamel', 'small'],
+            'uglovaya-kuhnya-mdf' => ['mdf', 'enamel'],
+            'pryamaya-kuhnya-studiya' => ['plastic', 'hpl', 'small'],
+            'malenkaya-uglovaya-kuhnya' => ['mdf', 'enamel', 'small'],
             'vstroennyy-shkaf-kupe-prihozhaya' => ['floor-to-ceiling'],
-            'raspashnoy-shkaf-do-potolka' => ['mdf-enamel', 'floor-to-ceiling'],
+            'raspashnoy-shkaf-do-potolka' => ['mdf', 'enamel', 'floor-to-ceiling'],
             'uglovoy-shkaf-spalnya' => ['floor-to-ceiling'],
-            'shkaf-uteplennaya-lodzhiya' => ['plastic-hpl'],
+            'shkaf-uteplennaya-lodzhiya' => ['plastic', 'hpl'],
         ];
         foreach ($projects as $i=>[$slug,$kind,$title,$size,$price,$paths,$materials]) {
-            $project = Project::firstOrCreate(['slug'=>$slug], ['kind'=>$kind,'title'=>$title,'summary'=>"Проект по размерам {$size}. {$materials}.",'story'=>'При проектировании учли размеры помещения, сценарии хранения и расположение мебели. Итоговая комплектация согласуется до изготовления.','specs'=>['Размеры'=>$size,'Материалы и наполнение'=>$materials],'images'=>[['src'=>$slug==='shkaf-uteplennaya-lodzhiya'?'/images/balcony.jpg':($kind==='kitchen'?'/images/kitchen-hero.jpg':'/images/wardrobe.jpg'),'alt'=>$title,'caption'=>'Общий вид мебели'],['src'=>$kind==='kitchen'?'/images/kitchen-detail.jpg':'/images/wardrobe-detail.jpg','alt'=>'Деталь проекта: '.($kind==='kitchen'?'выдвижное хранение кухни':'внутреннее наполнение шкафа'),'caption'=>'Детали хранения']],'price'=>$price,'price_type'=>'historical','price_date'=>'2026-11-09','price_includes'=>'Мебель, согласованная фурнитура, доставка и сборка','published'=>true,'show_on_home'=>in_array($slug,['uglovaya-kuhnya-mdf','pryamaya-kuhnya-studiya','malenkaya-uglovaya-kuhnya','vstroennyy-shkaf-kupe-prihozhaya','raspashnoy-shkaf-do-potolka','uglovoy-shkaf-spalnya'],true),'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
+            $specs = $kind === 'kitchen'
+                ? ProjectSpecs::normalizeKitchen([
+                    'Размер' => in_array($size, ProjectSpecs::SIZES, true) ? $size : ProjectSpecs::SIZES[0],
+                    'Материал фасада' => ProjectSpecs::DEFAULT_FACADE_MATERIAL,
+                ])
+                : ['Размеры'=>$size,'Материалы и наполнение'=>$materials];
+            $project = Project::firstOrCreate(['slug'=>$slug], ['kind'=>$kind,'title'=>$title,'summary'=>"Проект по размерам {$size}. {$materials}.",'story'=>'При проектировании учли размеры помещения, сценарии хранения и расположение мебели. Итоговая комплектация согласуется до изготовления.','specs'=>$specs,'images'=>[['src'=>$slug==='shkaf-uteplennaya-lodzhiya'?'/images/balcony.jpg':($kind==='kitchen'?'/images/kitchen-hero.jpg':'/images/wardrobe.jpg'),'alt'=>$title,'caption'=>'Общий вид мебели'],['src'=>$kind==='kitchen'?'/images/kitchen-detail.jpg':'/images/wardrobe-detail.jpg','alt'=>'Деталь проекта: '.($kind==='kitchen'?'выдвижное хранение кухни':'внутреннее наполнение шкафа'),'caption'=>'Детали хранения']],'price'=>$price,'published'=>true,'show_on_home'=>in_array($slug,['uglovaya-kuhnya-mdf','pryamaya-kuhnya-studiya','malenkaya-uglovaya-kuhnya','vstroennyy-shkaf-kupe-prihozhaya','raspashnoy-shkaf-do-potolka','uglovoy-shkaf-spalnya'],true),'indexable'=>false,'is_demo'=>true,'sort_order'=>$i]);
             $project->categories()->sync(Category::query()->whereIn('path', $paths)->pluck('id')->all());
             $project->tags()->syncWithoutDetaching(
                 collect($projectTagMap[$slug] ?? [])->map(fn ($tagSlug) => $tagIds[$tagSlug] ?? null)->filter()->values()->all()
             );
-            if ($project->is_demo && $project->price_includes === 'Мебель, согласованная фурнитура, доставка и сборка для тестового примера') {
-                $project->update(['price_includes' => 'Мебель, согласованная фурнитура, доставка и сборка']);
-            }
         }
         foreach ([['Анна К.','Саратов','Кухня',5,'Понравилось, что на этапе проекта показали разные варианты хранения. Мы смогли сравнить комплектации и выбрать удобную для нашей семьи.',1],['Дмитрий М.','Энгельс','Шкаф в прихожую',5,'При замере обсудили проход и расположение дверей. В итоге осталось место для обуви и крупной верхней одежды.',4],['Елена С.','Балаково','Монтаж кухни',5,'Перед установкой ещё раз сверили состав заказа. После сборки показали, как регулировать дверцы и ухаживать за поверхностями.',2],['Ольга П.','Саратов','Шкаф-купе',5,'Понравилось, что проект уточнили по месту установки. Шкаф собрали без лишних зазоров, а полки и штанги расположили так, как мы обсуждали.',4]] as $i=>[$author,$city,$subject,$rating,$body,$projectId]) Review::firstOrCreate(['author'=>$author], ['city'=>$city,'subject'=>$subject,'rating'=>$rating,'body'=>$body,'project_id'=>$projectId,'published'=>true,'is_demo'=>true,'sort_order'=>$i]);
         $faqGroups = [

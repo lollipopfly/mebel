@@ -2,9 +2,9 @@
 import type { Project } from '../api/content'
 import type { CtaPlacement } from '../lib/ctaPlacement'
 import { CtaPlacement as CtaPlacementValue } from '../lib/ctaPlacement'
-import { formatRuDateWithSuffix } from '../lib/dates'
 import { srcsetFor } from '../lib/images'
 import ProjectLeadPopupTrigger from './ProjectLeadPopupTrigger.vue'
+import ProjectPreviewVideo from './ProjectPreviewVideo.vue'
 
 interface Props {
   project: Project
@@ -23,18 +23,21 @@ const href = `/raboty/${project.slug}/`
 const image = project.images?.[0]
 const imageSrc = image?.src || '/images/kitchen-hero.jpg'
 const kind = project.direction_label || 'Проект'
-const dimensions = String(project.specs?.['Размеры'] || '')
-const materials = String(project.specs?.['Материалы и наполнение'] || project.summary)
+
+function specValue(key: string) {
+  const entry = project.specs?.[key]
+
+  return entry && typeof entry === 'object' && 'value' in entry ? String(entry.value ?? '') : ''
+}
+
+const dimensions = specValue('size') || String(project.specs?.['Размер'] || project.specs?.['Размеры'] || '')
+const materials = specValue('facade_material') || String(project.specs?.['Материал фасада'] || project.specs?.['Материалы и наполнение'] || project.summary)
 const price = project.price
   ? `${project.price.toLocaleString('ru-RU')} ₽`
   : 'По расчёту'
-const priceDateIso = project.price_type === 'historical'
-  ? project.price_date?.slice(0, 10) || ''
-  : ''
-const priceDate = formatRuDateWithSuffix(priceDateIso)
 ---
 
-<article class="group relative isolate flex h-full min-w-0 flex-col rounded-[20px] bg-surface p-2">
+<article class="group relative isolate flex h-full min-w-0 flex-col rounded-[20px] bg-surface p-2" data-project-preview-card>
   <span
     class="pointer-events-none absolute inset-0 -z-10 rounded-[20px] bg-dark opacity-0 transition-opacity duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:opacity-100"
     aria-hidden="true"
@@ -56,8 +59,9 @@ const priceDate = formatRuDateWithSuffix(priceDateIso)
       height="1200"
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : undefined}
-      class="size-full object-cover transition-transform duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:motion-safe:group-hover:scale-[1.025]"
+      class="size-full object-cover"
     />
+    {project.preview_video && <ProjectPreviewVideo client:load src={project.preview_video} />}
     <span class="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-2.5 py-[7px] font-mono text-xs uppercase leading-[1.2] tracking-[.1em] text-muted backdrop-blur-sm">
       <span class="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
       {kind}
@@ -76,12 +80,6 @@ const priceDate = formatRuDateWithSuffix(priceDateIso)
       <p class="text-xl leading-[1.2] tracking-[-.02em] tabular-nums text-ink transition-colors duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-on-dark">
         {price}
       </p>
-      {priceDate && (
-        <p class="mt-1 text-xs leading-[1.45] text-muted transition-colors duration-short ease-gratto-quick motion-reduce:transition-none [@media(hover:hover)]:group-hover:text-on-dark-muted">
-          Цена на <time datetime={priceDateIso}>{priceDate}</time>
-        </p>
-      )}
-
       <div class="mt-4 flex items-center justify-between gap-4">
         <ProjectLeadPopupTrigger
           client:load

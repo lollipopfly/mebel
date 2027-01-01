@@ -9,13 +9,15 @@
       <div
         id="home-testimonials-track"
         ref="slider"
-        class="keen-slider overflow-hidden"
+        class="keen-slider flex overflow-hidden"
+        :class="!ready && 'gap-4 lg:gap-5 xl:gap-6'"
         aria-live="off"
       >
         <div
           v-for="(review, index) in props.reviews"
           :key="review.id"
-          class="keen-slider__slide flex h-auto min-w-0"
+          class="keen-slider__slide flex h-auto min-w-0 shrink-0"
+          :class="!ready && (props.reviews.length > 1 ? 'basis-full lg:basis-[calc((100%-20px)/2)] xl:basis-[calc((100%-48px)/3)]' : 'basis-full')"
           role="group"
           aria-roledescription="слайд"
           :aria-label="`${index + 1} из ${props.reviews.length}`"
@@ -150,12 +152,13 @@ onMounted(() => {
         },
       },
     },
+    created() {
+      ready.value = true
+    },
     slideChanged(keen) {
       current.value = keen.track.details.rel
     },
   })
-
-  ready.value = true
 })
 
 onBeforeUnmount(() => instance?.destroy())

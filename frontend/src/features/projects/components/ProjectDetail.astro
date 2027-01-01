@@ -1,0 +1,62 @@
+---
+import type { Project, Site } from '../../../shared/api/content'
+import ProjectCard from './ProjectCard.astro'
+
+interface Props {
+  item: Project
+  directions: Site['directions']
+}
+
+const { item, directions } = Astro.props
+const categoryPaths = new Set(item.category_paths)
+const relatedCategories = directions
+  .flatMap(direction => [direction, ...direction.children])
+  .filter(category => categoryPaths.has(category.path))
+const note = item.direction_label === 'Кухни'
+  ? 'Изготовим кухню по вашим размерам'
+  : item.direction_label === 'Шкафы'
+    ? 'Изготовим шкаф по вашим размерам'
+    : 'Изготовим мебель по вашим размерам'
+---
+
+<section class="px-4 pt-6 pb-1 sm:px-6 sm:pb-0 lg:px-8 lg:pt-10 lg:pb-8 xl:pt-12" data-project-id={item.id}>
+  <div class="mx-auto flex max-w-[1280px] flex-col gap-10 lg:gap-14">
+    <ProjectCard
+      id={item.id}
+      title={item.title}
+      kind={item.direction_label}
+      summary={item.summary}
+      images={item.images}
+      specs={item.specs}
+      price={item.price}
+      note={note}
+    />
+    {(item.story || relatedCategories.length > 0) && (
+      <div class="flex flex-col gap-4 rounded-[28px] bg-surface p-4 sm:p-6 lg:p-8">
+        {item.story && (
+          <section class="flex flex-col gap-4" aria-labelledby="project-story-title">
+            <h2 id="project-story-title" class="font-display text-3xl font-[350] leading-[1.12] tracking-[-.035em] lg:text-4xl xl:text-5xl">О проекте</h2>
+            <p class="w-full text-base leading-7 whitespace-pre-line text-muted">{item.story}</p>
+          </section>
+        )}
+        {relatedCategories.length > 0 && (
+          <nav
+            class:list={['flex flex-col gap-1', item.story && 'border-t border-line pt-4']}
+            aria-labelledby="project-categories-title"
+          >
+            <p id="project-categories-title" class="text-sm font-medium text-muted">Смотрите также</p>
+            <ul class="flex flex-wrap gap-x-5 gap-y-1">
+              {relatedCategories.map(category => (
+                <li>
+                  <a class="inline-flex min-h-11 items-center underline underline-offset-4 lg:min-h-8" href={category.path}>
+                    {category.crumb}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    )}
+  </div>
+</section>

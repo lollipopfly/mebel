@@ -9,6 +9,9 @@ Email: {{ $lead->email ?: 'Не указан' }}
 Способ связи: {{ $contactMethod }}
 Тип: {{ $kind }}
 Форма: {{ $intent }}
+@if ($ctaPlacement)
+Источник CTA: {{ $ctaPlacement }}
+@endif
 Страница: {{ $lead->source_path ?: 'Не указана' }}
 URL страницы: {{ $sourceUrl }}
 Проект: {{ $projectTitle ? '«'.$projectTitle.'»'.($lead->project_id ? ' (№'.$lead->project_id.')' : '') : 'Не указан' }}
